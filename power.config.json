@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "appId": "b881f77c-b311-4d9d-8d52-d590c580a924",
+  "appDisplayName": "HomeCare",
+  "region": "prod",
+  "environmentId": "cd78a59b-e16f-e4aa-b0a1-8e450a70ed56",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "5cfaa9b0-306a-458b-8ab0-64764710b51f": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "dataSources": [
+        "commondataserviceforapps"
+      ],
+      "authenticationType": "Oauth",
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "securityroles": {
+          "entitySetName": "roles",
+          "logicalName": "role",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}

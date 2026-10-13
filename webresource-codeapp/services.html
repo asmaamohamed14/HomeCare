@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Services | HomeCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── Design tokens ported verbatim from the code app's theme.css ── */
+        :root {
+            --gold-600: #2B160A;
+            --gold-500: #A5845B;
+            --gold-400: #F0C893;
+            --gold-300: #DFC6A9;
+            --gold-200: #E6DBCD;
+            --gold-100: #F8E5CA;
+            --gold-50: #FBF8F5;
+            --green-600: #2E372D;
+            --green-500: #49604C;
+            --green-400: #A3B189;
+            --green-300: #A4A996;
+            --green-200: #D0DECE;
+            --green-100: #F6F7F0;
+            --primary: var(--gold-500);
+            --primary-dark: var(--gold-600);
+            --primary-light: var(--gold-50);
+            --secondary: var(--green-500);
+            --accent: var(--gold-400);
+            --bg: #F7F4EE;
+            --card-bg: #ffffff;
+            --text-main: #211C1E;
+            --text-muted: #7A6F66;
+            --border: #E8E0D3;
+            --border-hover: #D8CBB4;
+            --surface-hover: #FBF8F2;
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(33, 28, 30, 0.06);
+            --shadow-md: 0 4px 12px rgba(33, 28, 30, 0.07);
+            --shadow-lg: 0 12px 32px rgba(33, 28, 30, 0.12);
+            --shadow-gold: 0 6px 20px rgba(165, 132, 91, 0.22);
+            --gold-gradient: linear-gradient(135deg, #A5845B, #F0C893);
+            --green-gradient: linear-gradient(135deg, #2E372D, #49604C);
+            --grad-card: linear-gradient(180deg, #FFFFFF 0%, #F9F3ED 100%);
+            --alert-red: #B23A3A;
+            --alert-red-light: rgba(178, 58, 58, 0.10);
+            --warning: #92400E;
+            --warning-bg: rgba(201, 138, 30, 0.12);
+            --success: #49604C;
+            --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --sans: 'Outfit', -apple-system, sans-serif;
+            --body: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; font-family: var(--body); }
+        html, body { overflow-x: hidden; }
+        body {
+            margin: 0;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 6% -8%, rgba(160, 133, 97, 0.10), transparent 42%),
+                radial-gradient(circle at 100% 0%, rgba(73, 96, 76, 0.07), transparent 38%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 { margin: 0; font-weight: 700; font-family: var(--sans); }
+        .btn, label, .badge, th, .pp-nav-tab { font-family: var(--sans); }
+        img, svg { max-width: 100%; }
+        @keyframes contentFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes sp-modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes sp-modalPopIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+        .sp { max-width: 1400px; margin: 0 auto; }
+
+        /* Tab switcher (Cash / Credit) — from PatientPortal.css */
+        .pp-tabswitch { padding: 0 0 12px 0; display: flex; justify-content: flex-start; }
+        .pp-main-nav {
+            display: flex; gap: 8px; background: var(--card-bg); padding: 6px;
+            border-radius: var(--radius-lg); border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm); width: 100%; max-width: 420px;
+        }
+        .pp-nav-tab {
+            background: transparent; border: none; padding: 10px 16px; border-radius: var(--radius-md);
+            font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            white-space: nowrap; flex: 1 1 0; min-width: 0;
+        }
+        .pp-nav-tab-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+        .pp-nav-tab:hover { color: var(--primary); background: var(--gold-50); }
+        .pp-nav-tab:active { transform: scale(0.96); }
+        .pp-nav-tab.active { background: var(--gold-gradient); color: white; box-shadow: var(--shadow-sm); }
+        .pp-nav-tab.pp-nav-tab-credit.active { background: var(--green-gradient); }
+        .pp-nav-count { background: rgba(160, 133, 97, 0.14); color: var(--primary); font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 99px; }
+        .pp-nav-tab.active .pp-nav-count { background: rgba(255, 255, 255, 0.25); color: white; }
+
+        /* Header */
+        .header {
+            background: var(--gold-gradient); padding: 30px 40px; border-radius: var(--radius-lg);
+            margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; box-shadow: var(--shadow-lg); color: white; gap: 24px;
+        }
+        .header.credit { background: var(--green-gradient); }
+        .header-title { flex-shrink: 0; }
+        .header-title h1 { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+        .header-title p { color: rgba(255, 255, 255, 0.85); font-size: 14px; margin-top: 4px; }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .search-wrapper { position: relative; flex-grow: 1; min-width: 220px; }
+        .search-input { width: 100%; padding: 12px 16px 12px 36px; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 14px; outline: none; background: #fff; color: var(--text-main); }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 14px; }
+
+        .btn {
+            padding: 12px 24px; border-radius: 999px; border: none; font-weight: 600; font-size: 14px;
+            cursor: pointer; display: flex; align-items: center; gap: 8px; justify-content: center;
+            min-height: 44px; touch-action: manipulation;
+            background: rgba(255, 255, 255, 0.2); color: white; border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn:hover { background: rgba(255, 255, 255, 0.3); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-close {
+            background: none; border: none; border-radius: 50%; font-size: 20px; cursor: pointer;
+            color: var(--text-muted); min-width: 40px; min-height: 40px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .btn-close:hover { color: var(--primary); background: rgba(160, 133, 97, 0.12); }
+
+        /* Content card + table */
+        .content-card {
+            background: var(--grad-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px;
+            animation: contentFadeIn 0.4s var(--ds-ease);
+        }
+        .content-card-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--border); }
+        .content-card-toolbar .result-count { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .table-empty-icon { font-size: 24px; opacity: 0.3; margin-bottom: 12px; }
+        .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-container::-webkit-scrollbar { height: 6px; }
+        .table-container::-webkit-scrollbar-track { background: var(--gold-50); }
+        .table-container::-webkit-scrollbar-thumb { background: var(--gold-300); border-radius: 3px; }
+
+        table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        th { background: var(--gold-50); text-align: left; padding: 13px 24px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-dark); border-bottom: 2px solid var(--gold-200); white-space: nowrap; }
+        td { padding: 15px 24px; border-bottom: 1px solid var(--gold-50); font-size: 13px; color: var(--text-main); vertical-align: middle; }
+        tbody tr { cursor: pointer; transition: background .15s; }
+        tbody tr:not(.sp-group-header-row):nth-child(even) { background: rgba(160, 133, 97, 0.045); }
+        tbody tr:not(.sp-group-header-row):hover { background: var(--gold-50); box-shadow: inset 4px 0 0 var(--primary); }
+        .wrap-cell { white-space: normal; }
+
+        /* Pagination */
+        .content-card.pagination-card { margin-top: 14px; }
+        .content-card.pagination-card > .pagination { border-top: none; }
+        .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--border); }
+        .pagination-summary { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+        .pagination-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+        .pagination-nav::-webkit-scrollbar { display: none; }
+        .pagination-btn { flex: 0 0 auto; min-width: 34px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--text-main); font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .pagination-btn:hover:not(:disabled):not(.active) { background: var(--gold-50); border-color: var(--gold-300); }
+        .pagination-btn.active { background: var(--gold-gradient); border-color: transparent; color: #fff; box-shadow: var(--shadow-sm); cursor: default; }
+        .pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .pagination-gap { padding: 0 2px; color: var(--text-muted); font-weight: 700; user-select: none; }
+
+        /* ── ServicesPortal.css (de-scoped from @scope(.sp)) ── */
+        .sp-notice { background: var(--gold-50); color: var(--gold-600); font-size: 13px; font-weight: 700; text-align: center; padding: 12px; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--gold-100); }
+
+        .summary-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+        .summary-chip { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; font: inherit; color: inherit; transition: transform 0.15s var(--ds-ease), box-shadow 0.15s var(--ds-ease), border-color 0.15s var(--ds-ease); }
+        .summary-chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .summary-chip--static, .summary-chip--static:hover { cursor: default; transform: none; box-shadow: none; }
+        .summary-chip.active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        .summary-chip-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+        .summary-chip-icon.icon-neutral { background: var(--gold-100); color: var(--primary-dark); }
+        .summary-chip-icon.icon-stable { background: var(--green-100); color: var(--green-500); }
+        .summary-chip-icon + div { min-width: 0; }
+        .summary-chip .label { display: block; font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.04em; }
+        .summary-chip .value { font-family: var(--mono); font-size: 19px; font-weight: 800; color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .sp-group-header-row { background: linear-gradient(135deg, var(--gold-50) 0%, var(--card-bg) 130%); cursor: pointer; user-select: none; transition: background .18s var(--ds-ease); }
+        .sp-group-header-row:hover { background: linear-gradient(135deg, var(--gold-100) 0%, var(--card-bg) 130%); }
+        .sp-group-header-row.credit { background: linear-gradient(135deg, var(--green-100) 0%, var(--card-bg) 130%); }
+        .sp-group-header-row.credit:hover { background: linear-gradient(135deg, #cfe0cd 0%, var(--card-bg) 130%); }
+        .sp-group-header-row td { padding: 16px !important; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+        .sp-group-header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; white-space: normal; }
+        .sp-fold-icon { font-size: 11px; color: var(--primary); transition: transform 0.2s var(--ds-ease); flex-shrink: 0; }
+        .sp-fold-icon.collapsed { transform: rotate(-90deg); }
+        .sp-group-header-main { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 220px; }
+        .sp-group-avatar { width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--gold-gradient); color: white; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 3px 8px rgba(160, 133, 97, 0.32); }
+        .sp-group-header-row.credit .sp-group-avatar { background: var(--green-gradient); box-shadow: 0 3px 8px rgba(73, 96, 76, 0.28); }
+        .sp-group-header-title { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 0 1 auto; }
+        .sp-group-patient-name { font-weight: 800; font-size: 15px; color: var(--text-main); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; unicode-bidi: plaintext; }
+        .sp-group-header-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+        .sp-group-visit-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--text-muted); background: var(--card-bg); border: 1px solid var(--border); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+        .sp-credit-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--green-600); background: var(--green-100); padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+        .sp-group-header-meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+        .sp-money-total { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 800; color: var(--gold-600); font-size: 12px; background: white; border: 1px solid var(--gold-200); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+        .sp-group-count-chip { font-size: 11px; font-weight: 800; color: var(--gold-600); background: var(--gold-100); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+
+        .sp-modal-overlay { position: fixed; inset: 0; background: rgba(45, 36, 30, 0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; animation: sp-modalFadeIn 0.2s var(--ds-ease); }
+        .sp-modal-overlay.open { display: flex; }
+        .sp-modal-box { background: var(--grad-card); border-radius: var(--radius-xl); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: sp-modalPopIn 0.3s var(--ds-ease); }
+        .sp-modal-header { padding: 14px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--gold-50); border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+        .sp-modal-header h2 { margin: 0; font-size: 16px; }
+        .sp-modal-header p { margin: 3px 0 0 0; font-size: 12px; color: var(--text-muted); }
+        .sp-modal-body { padding: 18px 24px; }
+        .sp-lock-notice { display: flex; align-items: center; gap: 8px; background: var(--warning-bg); color: var(--warning); font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: var(--radius-md); margin-bottom: 20px; }
+        .sp-detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .sp-detail-item { background: var(--bg); padding: 12px; border-radius: 8px; min-width: 0; }
+        .sp-detail-item label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 4px; }
+        .sp-detail-item .value { font-size: 14px; color: var(--text-main); font-weight: 600; font-family: var(--mono); word-break: break-word; }
+
+        /* Responsive — data table → stacked mobile cards (theme.css).
+           Breakpoint is 1024px, not 768px: the Power Apps model-driven form iframe
+           reports a viewport wider than its visible area, so a 768px query never
+           fires there and the wide 4-column table would show a horizontal scroller.
+           In the stacked layout nothing needs to scroll sideways, so the
+           .table-container scrollbar is switched off and long names/labels wrap. */
+        @media (max-width: 1024px) {
+            body { padding: 12px; }
+            .header { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+            .header-title h1 { font-size: 20px; }
+            .header-actions { flex-direction: column; width: 100%; gap: 8px; }
+            .header-actions .btn { width: 100%; }
+            .search-wrapper { width: 100%; }
+            .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .summary-chip .value { font-size: 16px; }
+            .sp-detail-grid { grid-template-columns: 1fr; }
+            .sp-group-header-meta { flex-basis: 100%; justify-content: flex-start; margin-left: 52px; }
+
+            .table-container { overflow-x: hidden; }
+            .records-table, .records-table thead, .records-table tbody, .records-table th, .records-table td, .records-table tr { display: block; max-width: 100%; }
+            .records-table thead { display: none; }
+            .sp-group-header-inner, .sp-group-header-main, .sp-group-header-title, .sp-group-header-sub { min-width: 0; max-width: 100%; }
+            .sp-group-patient-name { white-space: normal; overflow-wrap: anywhere; }
+            .sp-group-visit-label { white-space: normal; overflow-wrap: anywhere; }
+            .records-table tr:not(.sp-group-header-row) {
+                border: 1px solid var(--border); border-radius: var(--radius-lg);
+                margin: 10px 12px !important; padding: 4px 16px !important;
+                background: var(--card-bg); box-shadow: var(--shadow-sm); overflow: hidden;
+            }
+            .records-table tr.sp-group-header-row { margin: 16px 0 0 !important; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+            .records-table tbody tr:nth-child(even) { background: var(--card-bg); }
+            .records-table td { border-bottom: none; padding: 11px 0; font-size: 14px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px; }
+            .records-table tr:not(.sp-group-header-row) td + td { border-top: 1px solid var(--border); }
+            .records-table td::before { content: attr(data-label); font-weight: 700; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+            .records-table td[colspan] { display: block; text-align: center; padding: 32px 16px; }
+            .records-table td[colspan]::before { display: none; }
+            .records-table td.sp-group-cell::before { display: none; }
+            .records-table td.sp-group-cell { padding: 14px 12px; }
+        }
+        @media (max-width: 480px) {
+            .summary-strip { grid-template-columns: 1fr; }
+            .pagination { padding: 12px 14px; justify-content: center; }
+            .pagination-summary { width: 100%; text-align: center; }
+            .pagination-nav { justify-content: center; }
+        }
+
+        .row-hidden { display: none !important; }
+
+        /* Skeleton loader — shown in the table body while a credit search is running
+           (code app: <SkeletonRows> under `visitIdSearchLoading`). */
+        @keyframes sk-shimmer { to { background-position: 340px 0; } }
+        .records-table tr.sk-row { cursor: default; }
+        .records-table tr.sk-row:hover { background: none; box-shadow: none; }
+        .sk-bar {
+            height: 12px; border-radius: 6px; background-color: var(--gold-50);
+            background-image: linear-gradient(90deg, rgba(160,133,97,0) 0, rgba(160,133,97,0.18) 45%, rgba(160,133,97,0) 90%);
+            background-size: 340px 100%; background-repeat: no-repeat;
+            animation: sk-shimmer 1.15s infinite linear;
+        }
+        .records-table tr.sk-row td::before { display: none; }
+    </style>
+    <script src="hc_PortalNav"></script>
+</head>
+
+<body data-portal="services">
+    <div class="sp">
+        <!-- Cash / Credit primary switcher -->
+        <div class="pp-tabswitch">
+            <div class="pp-main-nav">
+                <button type="button" id="stabCash" class="pp-nav-tab active" onclick="setServiceTab('cash')">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    <span class="pp-nav-tab-label">Cash Services</span>
+                    <span id="stabCashCount" class="pp-nav-count" style="display:none;">0</span>
+                </button>
+                <button type="button" id="stabCredit" class="pp-nav-tab pp-nav-tab-credit" onclick="setServiceTab('credit')">
+                    <i class="fa-solid fa-truck-medical"></i>
+                    <span class="pp-nav-tab-label">Credit Services</span>
+                    <span id="stabCreditCount" class="pp-nav-count" style="display:none;">0</span>
+                </button>
+            </div>
+        </div>
+
+        <header class="header" id="pageHeader">
+            <div class="header-title">
+                <h1><i class="fa-solid fa-file-invoice-dollar" style="color:#fff;"></i> Services</h1>
+                <p>Clinical service documentation, grouped by visit</p>
+            </div>
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search" class="search-input" placeholder="Search by patient, service, or visit ID…" onkeyup="handleSearchInput()">
+            </div>
+            <div class="header-actions">
+                <button class="btn" id="btnRefresh" onclick="refreshActive()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+        </header>
+
+        <div id="spNotice" class="sp-notice" style="display:none;"></div>
+
+        <!-- Added / Cancelled / Revenue -->
+        <div class="summary-strip">
+            <button type="button" id="chipAdded" class="summary-chip active" onclick="setTab('added')">
+                <div class="summary-chip-icon icon-stable"><i class="fa-solid fa-circle-check"></i></div>
+                <div><span class="label">Added</span><div class="value" id="statAdded">0</div></div>
+            </button>
+            <button type="button" id="chipCancelled" class="summary-chip" onclick="setTab('cancelled')">
+                <div class="summary-chip-icon icon-neutral"><i class="fa-solid fa-ban"></i></div>
+                <div><span class="label">Cancelled</span><div class="value" id="statCancelled">0</div></div>
+            </button>
+            <button type="button" class="summary-chip summary-chip--static">
+                <div class="summary-chip-icon icon-neutral"><i class="fa-solid fa-sack-dollar"></i></div>
+                <div><span class="label">Revenue</span><div class="value" id="statRevenue">---</div></div>
+            </button>
+        </div>
+
+        <div class="content-card">
+            <div class="content-card-toolbar">
+                <div class="result-count" id="resultCount">Loading services…</div>
+                <button class="btn-close" title="Collapse / expand all" onclick="toggleAllGroups()"><i class="fa-solid fa-layer-group" id="toggleAllIcon"></i></button>
+            </div>
+            <div class="table-container">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Patient Share</th>
+                        </tr>
+                    </thead>
+                    <tbody id="body">
+                        <tr><td colspan="4" style="text-align:center; padding:40px; color:var(--text-muted);">
+                            <i class="fa-solid fa-spinner fa-spin" style="font-size:18px; color:var(--gold-400); display:block; margin-bottom:10px;"></i>
+                            Loading services…
+                        </td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="content-card pagination-card" id="paginationCard" style="display:none;">
+            <div class="pagination">
+                <span class="pagination-summary" id="paginationSummary"></span>
+                <div class="pagination-nav" id="paginationNav"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Read-only service detail modal -->
+    <div class="sp-modal-overlay" id="spModal" onclick="if(event.target===this) closeModal()">
+        <div class="sp-modal-box">
+            <div class="sp-modal-header">
+                <div>
+                    <h2 id="spModalTitle">Service Details</h2>
+                    <p id="spModalSub">Visit</p>
+                </div>
+                <button class="btn-close" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="sp-modal-body">
+                <div class="sp-lock-notice"><i class="fa-solid fa-lock"></i> This service record is read-only.</div>
+                <div class="sp-detail-grid" id="spDetailGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─────────────────────────────────────────────────────────────────
+        //  Data layer: parent.Xrm.WebApi  (this is a Dynamics web resource)
+        //  Behaviour mirrors the code app's ServicesPortal.tsx.
+        // ─────────────────────────────────────────────────────────────────
+        const TABLE_GUESSES = ["ipd_services", "ipd_service", "ipd_serviceses"];
+
+        let TAB = "added";                 // added | cancelled
+        let VISIT_ID = null;               // from ?visitId= URL param
+        const SERVICE_VISIT_LABEL_MAP = {};
+
+        // Same scope the code app's CASH_VISIT_FILTER uses (server-side; ipd_floor is a
+        // plain text column so contains() is reliable): virtual / 10th-floor Cash visits,
+        // non-AHJ, not yet financially discharged.
+        const CASH_VISIT_FILTER =
+            "(contains(ipd_floor,'Virtual') or contains(ipd_floor,'virtual') or contains(ipd_floor,'VIRTUAL') or contains(ipd_floor,'10-FLOOR') or contains(ipd_floor,'10-floor')) and ipd_bu ne 'AHJ' and ipd_visitbu ne 'AHJ' and ipd_financialdischargedate eq null";
+
+        let CREDIT_DIRECTORY = null;       // bulk credit-visit patient directory (lazy)
+        let CREDIT_DIRECTORY_PROMISE = null;
+
+        let SERVICE_TAB = "cash";          // cash | credit
+        let CASH_CACHE = null;
+        let CREDIT_CACHE = null;
+        let CREDIT_LOADED = false;
+        let ALL = [];                      // active list (points at cash or credit)
+
+        const SP_PAGE_SIZE = 15;
+        let SP_PAGE = 1;
+        let SP_RESET_KEY = "";
+
+        // Credit search results — kept SEPARATE from CREDIT_CACHE (the bulk list),
+        // exactly like the code app's visitIdSearchServices / visitIdSearchTerm: they
+        // are folded into the rendered list ONLY while the search box value still
+        // normalises to the same key they were fetched for (see creditSearchKey).
+        // Changing or clearing the search just stops including them — no imperative
+        // cleanup, no permanent mutation of the bulk cache.
+        let CREDIT_SEARCH_SERVICES = [];
+        let CREDIT_SEARCH_TERM = null;
+        let CREDIT_SEARCHING = false;      // a credit search fetch is in flight
+
+        // Per-visit collapse state (code app: collapsedGroups). Every group starts
+        // collapsed; a group produced by a credit search starts expanded.
+        const SP_COLLAPSED = new Set();    // visit keys currently collapsed
+        const SP_SEEN_KEYS = new Set();    // visit keys we've already defaulted
+        const SP_FORCE_EXPAND = new Set(); // visit keys that must render expanded
+
+        function resetGroupState() {
+            SP_SEEN_KEYS.clear();
+            SP_COLLAPSED.clear();
+            SP_FORCE_EXPAND.clear();
+            // Keep any active credit-search groups expanded across a reload/tab switch
+            // (code app: synthetic keys are absent from creditVisitMap, so the
+            // collapse-all reset never touches them).
+            CREDIT_SEARCH_SERVICES.forEach(s => { if (s._syntheticVisitKey) SP_FORCE_EXPAND.add(s._syntheticVisitKey); });
+        }
+
+        // `logicals` lists both the singular logical name and the plural set name —
+        // orgs differ, and the code app's data sources use the "…s" form. webApiFirst()
+        // tries them in order.
+        const AMB_ENTITIES = {
+            cairo: { logicals: ["vrt_visitmgtvisits", "vrt_visitmgtvisit"],     names: ["vrt_visitmgtvisits", "vrt_visitmgtvisit"],     idField: "vrt_visitmgtvisitid" },
+            alex:  { logicals: ["vrt_visitmgtvisit_ancs", "vrt_visitmgtvisit_anc"], names: ["vrt_visitmgtvisit_ancs", "vrt_visitmgtvisit_anc"], idField: "vrt_visitmgtvisit_ancid" }
+        };
+        const CREDIT_SERVICE_ENTITIES = {
+            cairo: { site: "amh", logicals: ["vrt_visitmgtvisitservice_amhs", "vrt_visitmgtvisitservice_amh"], idField: "vrt_visitmgtvisitservice_amhid" },
+            alex:  { site: "anc", logicals: ["vrt_visitmgtvisitservice_ancs", "vrt_visitmgtvisitservice_anc"], idField: "vrt_visitmgtvisitservice_ancid" }
+        };
+        const AMB_LOOKUP_BY_KEY = {};
+        const CREDIT_SERVICE_RECORDS = {};
+
+        // ── helpers ─────────────────────────────────────────────────────
+        function v(r, key, forDisplay = false) {
+            if (!r) return "";
+            if (key.includes(".")) {
+                const parts = key.split(".");
+                if (r[parts[0]] && typeof r[parts[0]] === "object") return v(r[parts[0]], parts[1], forDisplay);
+            }
+            if (forDisplay) {
+                const fmt = `${key}@OData.Community.Display.V1.FormattedValue`;
+                if (r[fmt] !== undefined) return r[fmt];
+            }
+            const k = Object.keys(r).find(x => x.toLowerCase() === key.toLowerCase());
+            let val = k ? r[k] : (r[key] !== undefined ? r[key] : "");
+            if (forDisplay && typeof val === "string" && val.length > 30 && val.includes("-")) return val.split("-")[0] + "...";
+            return val;
+        }
+        function money(val) {
+            if (val === null || val === undefined || val === "") return "---";
+            const n = parseFloat(val);
+            if (isNaN(n)) return "---";
+            return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function formatDate(val) { return val ? new Date(val).toLocaleDateString() : "---"; }
+        function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+        function firstNonEmpty(...vals) {
+            for (const x of vals) {
+                if (x === null || x === undefined) continue;
+                const t = String(x).trim();
+                if (t !== "") return t;
+            }
+            return "";
+        }
+        function initials(name) {
+            const p = String(name || "").trim().split(/\s+/).filter(Boolean);
+            if (!p.length) return "?";
+            return (p.length === 1 ? p[0].slice(0, 2) : p[0][0] + p[p.length - 1][0]).toUpperCase();
+        }
+
+        function parseQueryParams() {
+            try {
+                const params = parent?.Xrm?.Utility?.getGlobalContext()?.getQueryStringParameters?.() || {};
+                const rawVisit = params["visitId"] || params["visitid"] || params["VisitID"] || "";
+                const nVisit = parseInt(String(rawVisit).trim(), 10);
+                VISIT_ID = Number.isFinite(nVisit) ? nVisit : null;
+                if (!VISIT_ID && rawVisit.includes("-")) VISIT_ID = rawVisit.toLowerCase().replace(/[{}]/g, "");
+            } catch (e) { console.warn("Query parse error", e); }
+        }
+
+        async function resolveServicesTable() {
+            if (window.VALID_TABLE) return window.VALID_TABLE;
+            for (const guess of TABLE_GUESSES) {
+                try { await parent.Xrm.WebApi.retrieveMultipleRecords(guess, "?$top=1"); window.VALID_TABLE = guess; return guess; }
+                catch (e) { /* next */ }
+            }
+            return null;
+        }
+
+        // Runs the same query against each candidate table name, returns the first that
+        // succeeds. Throws the last error if all fail. (Dataverse orgs vary between the
+        // singular logical name and the plural set name for these tables.)
+        async function webApiFirst(tables, query) {
+            let lastErr;
+            for (const t of tables) {
+                try { return await parent.Xrm.WebApi.retrieveMultipleRecords(t, query); }
+                catch (e) { lastErr = e; }
+            }
+            throw lastErr || new Error("All table names failed: " + tables.join(", "));
+        }
+
+        // Discover the ipd_service -> ambulance-visit lookup field via metadata
+        // (mirrors the code app's resolveCreditVisitLookupField). Matches either
+        // the singular or plural entity name.
+        async function resolveAmbulanceLookupFor(tableLogical, key) {
+            const cacheKey = `${tableLogical}:${key}`;
+            if (AMB_LOOKUP_BY_KEY[cacheKey]) return AMB_LOOKUP_BY_KEY[cacheKey];
+            const wanted = AMB_ENTITIES[key].names.map(n => n.toLowerCase());
+            const result = { field: null };
+            for (const tn of [tableLogical, ...TABLE_GUESSES]) {
+                try {
+                    const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='${tn}')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity`;
+                    const resp = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                    if (!resp.ok) continue;
+                    const json = await resp.json();
+                    const rel = (json.value || []).find(r => wanted.includes((r.ReferencedEntity || "").toLowerCase()));
+                    if (rel) { result.field = rel.ReferencingAttribute; break; }
+                } catch (e) { /* try next table-name form */ }
+            }
+            if (!result.field) console.warn(`No ipd_service -> ${key} ambulance-visit lookup field found in metadata.`);
+            AMB_LOOKUP_BY_KEY[cacheKey] = result;
+            return result;
+        }
+
+        // ── tab switching ───────────────────────────────────────────────
+        function setTab(tab) {
+            TAB = tab;
+            document.getElementById("chipAdded").classList.toggle("active", tab === "added");
+            document.getElementById("chipCancelled").classList.toggle("active", tab === "cancelled");
+            applyFilters();
+        }
+
+        function setServiceTab(tab) {
+            if (tab === SERVICE_TAB) return;
+            SERVICE_TAB = tab;
+            document.getElementById("stabCash").classList.toggle("active", tab === "cash");
+            document.getElementById("stabCredit").classList.toggle("active", tab === "credit");
+            document.getElementById("pageHeader").classList.toggle("credit", tab === "credit");
+            resetGroupState();
+            if (tab === "cash") {
+                ALL = Array.isArray(CASH_CACHE) ? [...CASH_CACHE] : [];
+                applyFilters();
+                if (!Array.isArray(CASH_CACHE)) loadCash();
+            } else {
+                ALL = Array.isArray(CREDIT_CACHE) ? [...CREDIT_CACHE] : [];
+                applyFilters();
+                if (!CREDIT_LOADED) loadCreditTab();
+                getCreditDirectory().catch(() => {});  // warm the name-search directory
+            }
+        }
+
+        function refreshActive() {
+            if (SERVICE_TAB === "credit") { CREDIT_LOADED = false; loadCreditTab(); }
+            else loadCash();
+        }
+
+        function setPrimaryTabCount(which, n) {
+            const el = document.getElementById(which === "cash" ? "stabCashCount" : "stabCreditCount");
+            if (!el) return;
+            if (n > 0) { el.textContent = String(n); el.style.display = "inline-block"; }
+            else el.style.display = "none";
+        }
+
+        function showNotice(msg) {
+            const el = document.getElementById("spNotice");
+            if (!msg) { el.style.display = "none"; return; }
+            el.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${esc(msg)}`;
+            el.style.display = "block";
+        }
+
+        // ── CASH load ───────────────────────────────────────────────────
+        async function loadCash() {
+            const tbody = document.getElementById("body");
+            showNotice(null);
+            resetGroupState();
+            // Stale-while-revalidate (mirrors the code app's pageSnapshot): show the
+            // last cash list instantly, then always refetch below and replace it.
+            const cashSnap = window.hcReadSnapshot && window.hcReadSnapshot("services:cash");
+            if (Array.isArray(cashSnap)) { CASH_CACHE = cashSnap; if (SERVICE_TAB === "cash") applyFilters(); }
+            else if (SERVICE_TAB === "cash") tbody.innerHTML = spinnerRow("Syncing services…");
+            try {
+                const select = ["ipd_serviceid","ipd_name","ipd_servicename","ipd_externalserviceid","ipd_servicecreateddate","ipd_price","ipd_quantity","ipd_patientshare","ipd_servicetaxdue","ipd_companyshare","ipd_packageshare","_ipd_visitid_value","statecode","createdon"].join(",");
+                let virtualVisitIds = [], visitMap = {};
+                if (VISIT_ID !== null) {
+                    virtualVisitIds.push(VISIT_ID);
+                } else {
+                    const vsel = "ipd_visitid,ipd_name,ipd_floor,ipd_bu,ipd_visitbu,sickleav_patientname,_ipd_patient_value";
+                    let vRes = null;
+                    // Server-side scope filter first (matches the code app); if the org's
+                    // ipd_floor turns out not to support contains(), fall back to a broad
+                    // non-AHJ pull + client-side "virtual/10-floor" match.
+                    try {
+                        vRes = await webApiFirst(["ipd_visit", "ipd_visits"],
+                            `?$select=${vsel}&$filter=${encodeURIComponent(CASH_VISIT_FILTER)}&$orderby=createdon desc&$top=5000`);
+                    } catch (e) {
+                        console.warn("Server-side cash visit filter failed; falling back to client-side match.", e);
+                        const broad = `(ipd_bu ne 'AHJ' or ipd_bu eq null) and (ipd_visitbu ne 'AHJ' or ipd_visitbu eq null)`;
+                        vRes = await webApiFirst(["ipd_visit", "ipd_visits"],
+                            `?$select=${vsel}&$filter=${encodeURIComponent(broad)}&$orderby=createdon desc&$top=5000`);
+                        if (vRes && vRes.entities) {
+                            vRes.entities = vRes.entities.filter(vi => {
+                                const fVal = (vi.ipd_floor || vi["ipd_floor@OData.Community.Display.V1.FormattedValue"] || "").toString().toLowerCase();
+                                return fVal.includes("virtual") || fVal.includes("10-floor");
+                            });
+                        }
+                    }
+                    if (vRes && vRes.entities) {
+                        if (vRes.entities.length >= 5000) showNotice("Showing the most recent 5,000 non-AHJ visits. Use search to find older entries.");
+                        vRes.entities.forEach(vi => {
+                            virtualVisitIds.push(vi.ipd_visitid);
+                            visitMap[vi.ipd_visitid] = {
+                                name: vi.ipd_visitbu || vi.ipd_name || vi.ipd_visitid,
+                                patientId: (vi["_ipd_patient_value"] || "").toLowerCase(),
+                                patientName: vi.sickleav_patientname || vi["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] || "Unknown Patient"
+                            };
+                        });
+                        // Resolve real patient names from ipd_patients (code app parity) —
+                        // sickleav_patientname / the formatted lookup value are the fallback.
+                        const pids = [...new Set(Object.values(visitMap).map(x => x.patientId).filter(Boolean))];
+                        for (let i = 0; i < pids.length; i += 30) {
+                            const chunk = pids.slice(i, i + 30);
+                            const pf = chunk.map(id => `ipd_patientid eq ${id}`).join(" or ");
+                            try {
+                                const pr = await webApiFirst(["ipd_patient", "ipd_patients"],
+                                    `?$select=ipd_patientid,ipd_patientname&$filter=${encodeURIComponent(pf)}`);
+                                const nameById = {};
+                                (pr.entities || []).forEach(p => { nameById[(p.ipd_patientid || "").toLowerCase()] = p.ipd_patientname; });
+                                Object.values(visitMap).forEach(x => {
+                                    if (x.patientId && nameById[x.patientId]) x.patientName = nameById[x.patientId];
+                                });
+                            } catch (e) { console.warn("patient name batch failed", e); }
+                        }
+                    }
+                }
+
+                let allServices = [];
+                if (virtualVisitIds.length > 0) {
+                    const CHUNK = 30;
+                    for (let i = 0; i < virtualVisitIds.length; i += CHUNK) {
+                        const chunk = virtualVisitIds.slice(i, i + CHUNK);
+                        const filters = chunk.map(id => `_ipd_visitid_value eq ${String(id).includes('-') ? "'" + id + "'" : id}`).join(" or ");
+                        const q = `?$select=${select}&$filter=${filters}&$orderby=createdon desc&$top=5000`;
+                        let table = window.VALID_TABLE || (await resolveServicesTable()) || TABLE_GUESSES[0];
+                        let res;
+                        try { res = await parent.Xrm.WebApi.retrieveMultipleRecords(table, q); }
+                        catch (e) { console.warn("cash chunk failed", e); continue; }
+                        window.VALID_TABLE = table;
+                        (res.entities || []).forEach(s => {
+                            const vid = s._ipd_visitid_value;
+                            if (VISIT_ID === null && vid && visitMap[vid]) {
+                                s.ipd_VisitID = { ipd_visitid: vid, ipd_name: visitMap[vid].name, patientName: visitMap[vid].patientName };
+                            } else if (VISIT_ID !== null) {
+                                s.ipd_VisitID = { ipd_visitid: vid || String(VISIT_ID), ipd_name: "Visit #" + VISIT_ID, patientName: "Patient Context Unknown" };
+                            }
+                        });
+                        allServices = allServices.concat(res.entities || []);
+                        CASH_CACHE = allServices;   // paint progressively as chunks land
+                        if (SERVICE_TAB === "cash") applyFilters();
+                    }
+                }
+                CASH_CACHE = allServices;
+                if (window.hcWriteSnapshot) window.hcWriteSnapshot("services:cash", CASH_CACHE);
+                setPrimaryTabCount("cash", allServices.length);
+                if (SERVICE_TAB === "cash") applyFilters();
+            } catch (e) {
+                console.error("Load cash services error", e);
+                // Failed revalidation keeps the stale snapshot; only a cold load shows the error.
+                if (SERVICE_TAB === "cash" && !Array.isArray(cashSnap)) document.getElementById("body").innerHTML = errorRow(e.message);
+            }
+        }
+
+        // ── CREDIT bulk load (Credit tab) — mirrors loadCreditAmhServices/AncServices ──
+        async function loadCreditTab() {
+            const tbody = document.getElementById("body");
+            resetGroupState();
+            // Stale-while-revalidate (mirrors the code app's pageSnapshot): show the
+            // last credit list instantly, then always refetch below and replace it.
+            const creditSnap = window.hcReadSnapshot && window.hcReadSnapshot("services:credit");
+            if (Array.isArray(creditSnap)) {
+                CREDIT_CACHE = creditSnap;
+                creditSnap.forEach(s => { if (s && s.ipd_serviceid) CREDIT_SERVICE_RECORDS[s.ipd_serviceid] = s; });
+                if (SERVICE_TAB === "credit") applyFilters();
+            } else if (SERVICE_TAB === "credit") {
+                tbody.innerHTML = spinnerRow("Loading credit services…");
+            }
+            try {
+                const servicesTable = (await resolveServicesTable()) || TABLE_GUESSES[0];
+                const select = ["ipd_serviceid","ipd_name","ipd_servicename","ipd_externalserviceid","ipd_servicecreateddate","ipd_price","ipd_quantity","ipd_patientshare","ipd_servicetaxdue","ipd_companyshare","ipd_packageshare","statecode","createdon"].join(",");
+                const collected = [];
+                for (const region of ["cairo", "alex"]) {
+                    const lk = await resolveAmbulanceLookupFor(servicesTable, region);
+                    if (!lk || !lk.field) { console.warn(`No ipd_service -> ${region} lookup; skipping credit bulk for ${region}.`); continue; }
+                    const valueKey = `_${lk.field}_value`;
+                    let res;
+                    try {
+                        res = await parent.Xrm.WebApi.retrieveMultipleRecords(servicesTable,
+                            `?$select=${select},${valueKey}&$filter=${valueKey} ne null&$orderby=createdon desc&$top=5000`);
+                    } catch (e) { console.warn(`Credit bulk fetch failed for ${region}:`, e); continue; }
+                    const rows = res.entities || [];
+                    if (!rows.length) continue;
+                    const ent = AMB_ENTITIES[region];
+                    const guids = [...new Set(rows.map(s => s[valueKey]).filter(Boolean))];
+                    const guidInfo = {};
+                    for (let i = 0; i < guids.length; i += 20) {
+                        const chunk = guids.slice(i, i + 20);
+                        const filterExpr = chunk.map(g => `${ent.idField} eq ${g}`).join(" or ");
+                        try {
+                            const r2 = await webApiFirst(ent.logicals,
+                                `?$select=${ent.idField},vrt_patientenname,vrt_patientarname,vrt_patientcode&$filter=${encodeURIComponent(filterExpr)}`);
+                            (r2.entities || []).forEach(vis => {
+                                guidInfo[(vis[ent.idField] || "").toLowerCase()] = {
+                                    // code app: firstNonEmpty(vrt_patientenname, vrt_patientarname, 'Credit Patient')
+                                    patientName: firstNonEmpty(vis.vrt_patientenname, vis.vrt_patientarname, "Credit Patient"),
+                                    patientCode: vis.vrt_patientcode || ""
+                                };
+                            });
+                        } catch (e) { console.warn(`Credit visit batch lookup failed for ${region}:`, e); }
+                    }
+                    rows.forEach(s => {
+                        const ambId = s[valueKey];
+                        const info = guidInfo[(ambId || "").toLowerCase()] || null;
+                        s.ipd_VisitID = {
+                            ipd_visitid: ambId || ("credit-" + s.ipd_serviceid),
+                            // code app: firstNonEmpty(amb?.vrt_patientcode, ambId)
+                            ipd_name: firstNonEmpty(info && info.patientCode, ambId),
+                            patientName: info ? info.patientName : "Credit Patient"
+                        };
+                        s.__isCredit = true; s.__region = region;
+                        CREDIT_SERVICE_RECORDS[s.ipd_serviceid] = s;
+                        collected.push(s);
+                    });
+                }
+                CREDIT_CACHE = collected;
+                CREDIT_LOADED = true;
+                if (window.hcWriteSnapshot) window.hcWriteSnapshot("services:credit", CREDIT_CACHE);
+                setPrimaryTabCount("credit", collected.length);
+                if (SERVICE_TAB === "credit") applyFilters();
+            } catch (e) {
+                console.error("Load credit services error", e);
+                CREDIT_LOADED = true;
+                // Failed revalidation keeps the stale snapshot; only a cold load shows the error.
+                if (SERVICE_TAB === "credit" && !Array.isArray(creditSnap)) document.getElementById("body").innerHTML = errorRow(e.message);
+            }
+        }
+
+        // ── CREDIT search (Credit tab only) — faithful port of searchCreditServices ──
+        // A plain number = Visit-ID: look up the VISIT by vrt_externalprimarykey
+        // (both the integer and the ".00" form) in each region, top 1 — if no visit
+        // matches, show nothing. A >=3-char text term is matched against a bulk credit-
+        // visit directory (patient name/code). Then each matched visit's services are
+        // pulled from vrt_visitmgtvisitservice_amh(s)/_anc(s) by vrt_visitid, and
+        // normalised onto the ipd_* shape via toSyntheticService().
+        let CREDIT_SEARCH_DEBOUNCE = null;
+        let LAST_CREDIT_SEARCH_KEY = null;
+        function creditSearchKey(raw) {
+            const trimmed = String(raw || "").trim();
+            const stripped = trimmed.replace(/,/g, "");
+            return /^\d+(\.\d+)?$/.test(stripped) ? stripped : trimmed;
+        }
+        function handleSearchInput() {
+            applyFilters();
+            if (SERVICE_TAB !== "credit") return;
+            if (CREDIT_SEARCH_DEBOUNCE) clearTimeout(CREDIT_SEARCH_DEBOUNCE);
+            const key = creditSearchKey(document.getElementById("search").value);
+            const isNumeric = /^\d+(\.\d+)?$/.test(key);
+            if (!(key.length > 0 && (isNumeric || key.length >= 3))) return;
+            if (key === LAST_CREDIT_SEARCH_KEY) return;
+            CREDIT_SEARCH_DEBOUNCE = setTimeout(() => {
+                LAST_CREDIT_SEARCH_KEY = key;
+                searchCreditServices(key).catch(e => console.warn("credit search failed:", e));
+            }, 400);
+        }
+
+        // Bulk credit-visit directory (both regions), loaded once — the ISV connector
+        // behind these tables times out on live server-side text filters, so name/code
+        // search runs client-side against this list (same trade-off as the code app;
+        // only the most recent 5,000 visits per region are searchable this way).
+        function getCreditDirectory() {
+            if (CREDIT_DIRECTORY) return Promise.resolve(CREDIT_DIRECTORY);
+            if (CREDIT_DIRECTORY_PROMISE) return CREDIT_DIRECTORY_PROMISE;
+            CREDIT_DIRECTORY_PROMISE = (async () => {
+                const entries = [];
+                for (const region of ["cairo", "alex"]) {
+                    const ent = AMB_ENTITIES[region];
+                    try {
+                        const res = await webApiFirst(ent.logicals,
+                            `?$select=vrt_patientenname,vrt_patientarname,vrt_patientcode,vrt_externalprimarykey&$orderby=vrt_createddate desc&$top=5000`);
+                        (res.entities || []).forEach(r => {
+                            const n = r.vrt_externalprimarykey;
+                            if (n == null || !Number.isFinite(n)) return;
+                            entries.push({
+                                n, region,
+                                patientName: firstNonEmpty(r.vrt_patientenname, r.vrt_patientarname),
+                                patientCode: r.vrt_patientcode || "",
+                                blob: `${r.vrt_patientenname || ""} ${r.vrt_patientarname || ""} ${r.vrt_patientcode || ""}`.toLowerCase()
+                            });
+                        });
+                    } catch (e) { console.warn(`Credit directory fetch failed for ${region}:`, e); }
+                }
+                CREDIT_DIRECTORY = entries;
+                return entries;
+            })();
+            return CREDIT_DIRECTORY_PROMISE;
+        }
+
+        // vrt_visitmgtvisitservice_amh(s)/_anc(s) row -> the ipd_* shape render() expects.
+        function toSyntheticService(rec, cfg, visitKey, match) {
+            const name = rec.vrt_serviceenname || rec.vrt_servicearname || "Service";
+            const s = {
+                ipd_serviceid: `${cfg.site}-${rec[cfg.idField]}`,
+                ipd_name: name,
+                ipd_servicename: name,
+                ipd_externalserviceid: rec.vrt_serviceid,
+                ipd_servicecreateddate: rec.vrt_documentdate || rec.vrt_createddate,
+                ipd_price: rec.vrt_price,
+                ipd_quantity: rec.vrt_quantity,
+                ipd_patientshare: rec.vrt_patientshare,
+                ipd_servicetaxdue: rec.vrt_servicetaxdue,
+                ipd_companyshare: rec.vrt_companyshare,
+                ipd_packageshare: rec.vrt_packageshare,
+                statecode: rec.vrt_isdeleted ? 1 : 0,
+                vrt_visitid: rec.vrt_visitid,
+                _syntheticVisitKey: visitKey,
+                __isCredit: true,
+                __region: cfg.site,
+                ipd_VisitID: {
+                    ipd_visitid: visitKey,
+                    ipd_name: firstNonEmpty(match && match.patientCode, match ? String(match.n) : String(rec.vrt_visitid)),
+                    patientName: firstNonEmpty(match && match.patientName, "Credit Patient")
+                }
+            };
+            CREDIT_SERVICE_RECORDS[s.ipd_serviceid] = s;
+            return s;
+        }
+
+        async function searchCreditServices(key) {
+            const isNumeric = /^\d+(\.\d+)?$/.test(key);
+            CREDIT_SEARCHING = true;
+            if (SERVICE_TAB === "credit") applyFilters();   // repaint the "searching…" hint
+            try {
+                let matches = [];  // { n, region, patientName, patientCode }
+
+                if (isNumeric) {
+                    const n = Number(key);
+                    if (!Number.isFinite(n)) return;
+                    // Guard against a pasted number so large .toFixed(2) goes exponential.
+                    if (!Number.isSafeInteger(n) && n > 1e15) return;
+                    const nFixed = n.toFixed(2);
+                    const results = await Promise.all(["cairo", "alex"].map(async region => {
+                        const ent = AMB_ENTITIES[region];
+                        try {
+                            const r = await webApiFirst(ent.logicals,
+                                `?$select=vrt_patientenname,vrt_patientarname,vrt_patientcode,vrt_externalprimarykey&$filter=vrt_externalprimarykey eq ${n} or vrt_externalprimarykey eq ${nFixed}&$top=1`);
+                            return { region, vis: (r.entities || [])[0] || null };
+                        } catch (e) { console.warn(`${region} numeric visit lookup failed:`, e); return { region, vis: null }; }
+                    }));
+                    // If BOTH regions resolve a visit for this number, that's two distinct
+                    // real visits sharing a coincidental number — keep them separate.
+                    results.forEach(({ region, vis }) => {
+                        if (!vis) return;
+                        matches.push({ n, region, patientName: firstNonEmpty(vis.vrt_patientenname, vis.vrt_patientarname), patientCode: vis.vrt_patientcode || "" });
+                    });
+                } else {
+                    if (key.length < 3) return;
+                    const dir = await getCreditDirectory();
+                    const lower = key.toLowerCase();
+                    matches = dir.filter(e => e.blob.includes(lower)).slice(0, 25)
+                        .map(e => ({ n: e.n, region: e.region, patientName: e.patientName, patientCode: e.patientCode }));
+                }
+
+                if (matches.length === 0) {
+                    // code app: sets empty results + term so the "no results" state shows,
+                    // rather than leaving stale results on screen.
+                    CREDIT_SEARCH_SERVICES = [];
+                    CREDIT_SEARCH_TERM = key;
+                    SP_FORCE_EXPAND.clear();
+                    if (SERVICE_TAB === "credit") applyFilters();
+                    return;
+                }
+
+                const byRegion = { cairo: [], alex: [] };
+                matches.forEach(m => byRegion[m.region].push(m));
+                const collected = [];
+                for (const region of ["cairo", "alex"]) {
+                    const ms = byRegion[region];
+                    if (!ms.length) continue;
+                    const cfg = CREDIT_SERVICE_ENTITIES[region];
+                    const numbers = [...new Set(ms.map(m => m.n))];
+                    for (let i = 0; i < numbers.length; i += 90) {
+                        const chunk = numbers.slice(i, i + 90);
+                        const filterExpr = chunk.map(x => `vrt_visitid eq ${x}`).join(" or ");
+                        let res;
+                        try {
+                            res = await webApiFirst(cfg.logicals,
+                                `?$select=${cfg.idField},vrt_visitid,vrt_serviceenname,vrt_servicearname,vrt_serviceid,vrt_price,vrt_quantity,vrt_patientshare,vrt_servicetaxdue,vrt_companyshare,vrt_packageshare,vrt_isdeleted,vrt_documentdate,vrt_createddate&$filter=${encodeURIComponent(filterExpr)}&$top=500`);
+                        } catch (e) { console.warn(`${region} credit service fetch failed:`, e); continue; }
+                        (res.entities || []).forEach(rec => {
+                            const m = ms.find(x => Number(x.n) === Number(rec.vrt_visitid)) || null;
+                            collected.push(toSyntheticService(rec, cfg, `svcvisit:${cfg.site}:${rec.vrt_visitid}`, m));
+                        });
+                    }
+                }
+
+                // Replace (not append) — mirrors setVisitIdSearchServices/Visits. These
+                // are folded into the list by applyFilters only while the search key matches.
+                CREDIT_SEARCH_SERVICES = collected;
+                CREDIT_SEARCH_TERM = key;
+                // Newly-found groups render expanded (code app removes them from collapsedGroups).
+                SP_FORCE_EXPAND.clear();
+                collected.forEach(s => {
+                    const vk = s._syntheticVisitKey;
+                    SP_FORCE_EXPAND.add(vk);
+                    SP_SEEN_KEYS.delete(vk);
+                    SP_COLLAPSED.delete(vk);
+                });
+                if (SERVICE_TAB === "credit") applyFilters();
+            } finally {
+                CREDIT_SEARCHING = false;
+                if (SERVICE_TAB === "credit") applyFilters();
+            }
+        }
+
+        // ── filter + stats ─────────────────────────────────────────────
+        // Added / Cancelled / Revenue across the whole merged list — NOT narrowed by
+        // the Added/Cancelled toggle or the search box (code app: the `stats` memo runs
+        // over `allServices`).
+        function updateStats(list) {
+            let added = 0, cancelled = 0, revenue = 0;
+            (Array.isArray(list) ? list : []).forEach(r => {
+                if (Number(v(r, "statecode")) === 1) cancelled++;
+                else { added++; revenue += parseFloat(v(r, "ipd_price")) || 0; }
+            });
+            document.getElementById("statAdded").textContent = added;
+            document.getElementById("statCancelled").textContent = cancelled;
+            document.getElementById("statRevenue").textContent = money(revenue);
+        }
+
+        function applyFilters() {
+            const rawSearch = document.getElementById("search").value || "";
+            const q = rawSearch.trim().toLowerCase();
+            const terms = q ? q.split(/\s+/) : [];
+
+            // Bulk list for the active tab. The Cash tab never shows credit data and
+            // vice versa (code app: tabServices).
+            const base = SERVICE_TAB === "credit"
+                ? (Array.isArray(CREDIT_CACHE) ? CREDIT_CACHE : [])
+                : (Array.isArray(CASH_CACHE) ? CASH_CACHE : []);
+
+            // Fold in credit search results only while the search box still normalises
+            // to the key they were fetched for (code app: visitIdSearchActive).
+            const searchActive = SERVICE_TAB === "credit"
+                && CREDIT_SEARCH_TERM !== null
+                && CREDIT_SEARCH_TERM === creditSearchKey(rawSearch)
+                && CREDIT_SEARCH_SERVICES.length > 0;
+            const merged = searchActive ? base.concat(CREDIT_SEARCH_SERVICES) : base;
+            ALL = merged;   // openModal looks records up here
+
+            updateStats(merged);
+            setPrimaryTabCount("cash", Array.isArray(CASH_CACHE) ? CASH_CACHE.length : 0);
+            setPrimaryTabCount("credit", Array.isArray(CREDIT_CACHE) ? CREDIT_CACHE.length : 0);
+
+            const resetKey = `${SERVICE_TAB}|${rawSearch}`;
+            if (resetKey !== SP_RESET_KEY) { SP_RESET_KEY = resetKey; SP_PAGE = 1; }
+
+            const list = merged.filter(r => {
+                const cancelled = Number(v(r, "statecode")) === 1;
+                if (TAB === "cancelled" ? !cancelled : cancelled) return false;
+                if (VISIT_ID !== null) {
+                    const rv = v(r, "_ipd_visitid_value") || v(r, "vrt_visitid");
+                    if (String(rv) !== String(VISIT_ID)) return false;
+                }
+                if (terms.length === 0) return true;
+                // Credit search-result rows were already server-filtered to the exact
+                // visit — re-matching them against the term as a substring would wrongly
+                // drop them once a visit resolves to a patient code (code app parity).
+                if (r._syntheticVisitKey) return true;
+                const hay = [
+                    v(r, "ipd_VisitID.ipd_name"), v(r, "ipd_VisitID.patientName"),
+                    v(r, "ipd_name"), v(r, "ipd_servicename"),
+                    r.ipd_externalserviceid != null ? String(r.ipd_externalserviceid) : ""
+                ].map(x => String(x ?? "").toLowerCase());
+                return terms.every(t => hay.some(h => h.includes(t)));
+            });
+            render(list);
+        }
+
+        function serviceRowId(r) {
+            return v(r, "ipd_serviceid") || v(r, CREDIT_SERVICE_ENTITIES.cairo.idField) || v(r, CREDIT_SERVICE_ENTITIES.alex.idField) || v(r, "id");
+        }
+
+        // Collapse-all / expand-all (web-resource convenience — the code app has no such
+        // button). If anything on the page is currently expanded, collapse everything;
+        // otherwise expand everything. State is synced for the groups on the current page.
+        function toggleAllGroups() {
+            const anyOpen = !!document.querySelector('#body tr[class*="group-row-"]:not(.row-hidden)');
+            document.querySelectorAll('#body tr[class*="group-row-"]').forEach(r => r.classList.toggle("row-hidden", anyOpen));
+            document.querySelectorAll('#body .sp-fold-icon').forEach(i => i.classList.toggle("collapsed", anyOpen));
+            document.querySelectorAll('#body .sp-group-header-row').forEach(hr => {
+                const vid = hr.getAttribute("data-vid");
+                if (!vid) return;
+                if (anyOpen) SP_COLLAPSED.add(vid); else SP_COLLAPSED.delete(vid);
+            });
+        }
+
+        function spinnerRow(msg) {
+            return `<tr><td colspan="4" style="text-align:center; padding:40px; color:var(--text-muted);">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size:18px; color:var(--gold-400); display:block; margin-bottom:10px;"></i>${esc(msg)}</td></tr>`;
+        }
+        function errorRow(msg) {
+            return `<tr><td colspan="4" style="text-align:center; padding:48px 20px; color:var(--alert-red);">
+                <i class="fa-solid fa-triangle-exclamation" style="font-size:22px; display:block; margin-bottom:8px;"></i>Error loading services: ${esc(msg)}</td></tr>`;
+        }
+        function skeletonRows(n) {
+            let h = "";
+            for (let i = 0; i < n; i++) {
+                h += `<tr class="sk-row">
+                    <td data-label="Service"><div class="sk-bar" style="width:68%;"></div><div class="sk-bar" style="width:38%; margin-top:7px;"></div></td>
+                    <td data-label="Price"><div class="sk-bar" style="width:58%;"></div></td>
+                    <td data-label="Qty"><div class="sk-bar" style="width:34%;"></div></td>
+                    <td data-label="Patient Share"><div class="sk-bar" style="width:58%;"></div></td>
+                </tr>`;
+            }
+            return h;
+        }
+
+        function render(rows) {
+            const tbody = document.getElementById("body");
+            const rc = document.getElementById("resultCount");
+            const searching = SERVICE_TAB === "credit" && CREDIT_SEARCHING;
+
+            if ((!rows || rows.length === 0) && !searching) {
+                renderPagination(0);
+                rc.textContent = "0 services";
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:40px; color:var(--text-muted);">
+                    <div class="table-empty-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div>No services found.</div></td></tr>`;
+                return;
+            }
+
+            // group by visit
+            const groups = {};
+            (rows || []).forEach(r => {
+                const vid = v(r, "ipd_VisitID.ipd_visitid") || "unknown";
+                if (!groups[vid]) groups[vid] = {
+                    visitLabel: v(r, "ipd_VisitID.ipd_name") || "Unknown Visit",
+                    patientName: v(r, "ipd_VisitID.patientName") || "Unknown Patient",
+                    isCredit: !!r.__isCredit,
+                    services: [], totalPatientShare: 0
+                };
+                groups[vid].services.push(r);
+                groups[vid].totalPatientShare += parseFloat(v(r, "ipd_patientshare")) || 0;
+            });
+
+            const groupList = Object.entries(groups);
+            const svcCount = groupList.reduce((n, [, g]) => n + g.services.length, 0);
+            const onePlural = groupList.length === 1 && groupList[0] && groupList[0][1].services.length === 1 ? "" : "s";
+            rc.textContent = (groupList.length === 0 ? "0 services" :
+                `${svcCount} service${onePlural} across ${groupList.length} visit${groupList.length !== 1 ? "s" : ""}`)
+                + (searching ? " · searching credit records for this Visit ID…" : "");
+
+            // Credit search in flight — swap the body for shimmer rows (code app:
+            // <SkeletonRows> while visitIdSearchLoading), keep the pagination bar as-is.
+            if (searching) {
+                renderPagination(groupList.length);
+                tbody.innerHTML = skeletonRows(6);
+                return;
+            }
+
+            renderPagination(groupList.length);
+            const pageCount = Math.max(1, Math.ceil(groupList.length / SP_PAGE_SIZE));
+            const page = Math.min(Math.max(SP_PAGE, 1), pageCount);
+            const pageGroups = groupList.slice((page - 1) * SP_PAGE_SIZE, page * SP_PAGE_SIZE);
+
+            let html = "";
+            for (const [vid, g] of pageGroups) {
+                const safe = String(vid).replace(/[^a-zA-Z0-9]/g, "");
+                // Default every newly-seen group to collapsed, unless a credit search
+                // just produced it (code app: collapsedGroups seeded from visitMap keys,
+                // minus the freshly-found search keys).
+                if (!SP_SEEN_KEYS.has(vid)) {
+                    SP_SEEN_KEYS.add(vid);
+                    if (!SP_FORCE_EXPAND.has(vid)) SP_COLLAPSED.add(vid);
+                }
+                const collapsed = SP_COLLAPSED.has(vid);
+                html += `
+                <tr class="sp-group-header-row${g.isCredit ? " credit" : ""}" data-vid="${esc(vid)}" onclick="toggleGroup('${safe}', this)">
+                    <td class="sp-group-cell" colspan="4">
+                        <div class="sp-group-header-inner">
+                            <div class="sp-group-header-main">
+                                <i class="fa-solid fa-chevron-down sp-fold-icon${collapsed ? " collapsed" : ""}"></i>
+                                <div class="sp-group-avatar"><i class="fa-solid ${g.isCredit ? "fa-truck-medical" : "fa-user"}"></i></div>
+                                <div class="sp-group-header-title">
+                                    <span class="sp-group-patient-name">${esc(g.patientName)}</span>
+                                    <div class="sp-group-header-sub">
+                                        <span class="sp-group-visit-label">Visit #${esc(g.visitLabel)}</span>
+                                        ${g.isCredit ? '<span class="sp-credit-tag">Credit</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sp-group-header-meta">
+                                <span class="sp-money-total" title="Total patient share">${money(g.totalPatientShare)}</span>
+                                <span class="sp-group-count-chip">${g.services.length} service${g.services.length === 1 ? "" : "s"}</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>`;
+
+                g.services.forEach(r => {
+                    const id = serviceRowId(r);
+                    SERVICE_VISIT_LABEL_MAP[id] = g.visitLabel;
+                    const name = v(r, "ipd_name") || v(r, "ipd_servicename") || "---";
+                    const meta = [
+                        r.ipd_servicecreateddate ? formatDate(r.ipd_servicecreateddate) : null,
+                        r.ipd_externalserviceid != null && r.ipd_externalserviceid !== "" ? `ID: ${esc(r.ipd_externalserviceid)}` : null
+                    ].filter(Boolean).join(" · ");
+                    html += `
+                    <tr class="group-row-${safe}${collapsed ? " row-hidden" : ""}" onclick="openModal('${id}')">
+                        <td data-label="Service" class="wrap-cell">
+                            <div style="font-weight:700;">${esc(name)}</div>
+                            ${meta ? `<div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${meta}</div>` : ""}
+                        </td>
+                        <td data-label="Price" style="font-weight:700; font-family:var(--mono);">${money(v(r, "ipd_price"))}</td>
+                        <td data-label="Qty">${v(r, "ipd_quantity") ?? "---"}</td>
+                        <td data-label="Patient Share" style="font-family:var(--mono);">${money(v(r, "ipd_patientshare"))}</td>
+                    </tr>`;
+                });
+            }
+            tbody.innerHTML = html;
+        }
+
+        function toggleGroup(safe, headerEl) {
+            const rows = document.querySelectorAll('.group-row-' + safe);
+            const hidden = rows.length && rows[0].classList.contains("row-hidden");
+            rows.forEach(r => r.classList.toggle("row-hidden", !hidden));
+            const icon = headerEl.querySelector(".sp-fold-icon");
+            if (icon) icon.classList.toggle("collapsed", !hidden);
+            const vid = headerEl.getAttribute("data-vid");
+            if (vid) { if (hidden) SP_COLLAPSED.delete(vid); else SP_COLLAPSED.add(vid); }
+        }
+        window.toggleGroup = toggleGroup;
+
+        // ── pagination bar ─────────────────────────────────────────────
+        function spSetPage(p) { SP_PAGE = p; applyFilters(); }
+        window.spSetPage = spSetPage;
+        function renderPagination(totalGroups) {
+            const card = document.getElementById("paginationCard");
+            const nav = document.getElementById("paginationNav");
+            const summary = document.getElementById("paginationSummary");
+            if (totalGroups === 0) { card.style.display = "none"; return; }
+            card.style.display = "block";
+            const pageCount = Math.max(1, Math.ceil(totalGroups / SP_PAGE_SIZE));
+            const page = Math.min(Math.max(SP_PAGE, 1), pageCount);
+            const start = (page - 1) * SP_PAGE_SIZE + 1;
+            const end = Math.min(page * SP_PAGE_SIZE, totalGroups);
+            summary.textContent = `${start.toLocaleString()}–${end.toLocaleString()} of ${totalGroups.toLocaleString()} visit${totalGroups === 1 ? "" : "s"}`;
+            if (pageCount <= 1) { nav.innerHTML = ""; return; }
+            const win = [];
+            if (pageCount <= 5) { for (let i = 1; i <= pageCount; i++) win.push(i); }
+            else {
+                win.push(1);
+                const s = Math.max(2, page - 1), e = Math.min(pageCount - 1, page + 1);
+                if (s > 2) win.push("gap");
+                for (let i = s; i <= e; i++) win.push(i);
+                if (e < pageCount - 1) win.push("gap");
+                win.push(pageCount);
+            }
+            let h = `<button class="pagination-btn" ${page <= 1 ? "disabled" : ""} onclick="spSetPage(${page - 1})"><i class="fa-solid fa-chevron-left"></i></button>`;
+            win.forEach(p => { h += p === "gap" ? `<span class="pagination-gap">…</span>` : `<button class="pagination-btn${p === page ? " active" : ""}" onclick="spSetPage(${p})">${p}</button>`; });
+            h += `<button class="pagination-btn" ${page >= pageCount ? "disabled" : ""} onclick="spSetPage(${page + 1})"><i class="fa-solid fa-chevron-right"></i></button>`;
+            nav.innerHTML = h;
+        }
+
+        // ── read-only detail modal ─────────────────────────────────────
+        function detailItem(label, value) {
+            return `<div class="sp-detail-item"><label>${esc(label)}</label><div class="value">${esc(value)}</div></div>`;
+        }
+        async function openModal(id) {
+            let r = CREDIT_SERVICE_RECORDS[id] || (Array.isArray(ALL) ? ALL.find(x => serviceRowId(x) === id) : null);
+            if (!r) {
+                try {
+                    const table = window.VALID_TABLE || (await resolveServicesTable()) || TABLE_GUESSES[0];
+                    const res = await parent.Xrm.WebApi.retrieveRecord(table, id, "?$select=*");
+                    r = res;
+                } catch (e) { console.warn("open detail failed", e); }
+            }
+            if (!r) return;
+            const name = v(r, "ipd_name") || v(r, "ipd_servicename") || "Service Details";
+            const visitLabel = SERVICE_VISIT_LABEL_MAP[id] || v(r, "ipd_VisitID.ipd_name") || "Visit";
+            const patientName = v(r, "ipd_VisitID.patientName") || "---";
+            const cancelled = Number(v(r, "statecode")) === 1;
+            document.getElementById("spModalTitle").textContent = name;
+            document.getElementById("spModalSub").textContent = visitLabel;
+            document.getElementById("spDetailGrid").innerHTML =
+                detailItem("Patient", patientName) +
+                detailItem("Visit", visitLabel) +
+                detailItem("Service ID", r.ipd_externalserviceid ?? "---") +
+                detailItem("Date / Time", formatDate(r.ipd_servicecreateddate)) +
+                detailItem("Quantity", r.ipd_quantity ?? "---") +
+                detailItem("Status", cancelled ? "Cancelled" : "Added") +
+                detailItem("Price", money(r.ipd_price)) +
+                detailItem("Patient Share", money(r.ipd_patientshare)) +
+                detailItem("Patient Taxes", money(r.ipd_servicetaxdue)) +
+                detailItem("Insurer Share", money(r.ipd_companyshare)) +
+                detailItem("Package Share", money(r.ipd_packageshare));
+            document.getElementById("spModal").classList.add("open");
+        }
+        window.openModal = openModal;
+        function closeModal() { document.getElementById("spModal").classList.remove("open"); }
+        window.closeModal = closeModal;
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+        // ── boot ──────────────────────────────────────────────────────
+        document.addEventListener("DOMContentLoaded", async () => {
+            parseQueryParams();
+            if (VISIT_ID !== null) {
+                document.querySelector(".header-title p").textContent = "Clinical services linked to the current visit";
+            }
+            await loadCash();
+        });
+    </script>
+</body>
+
+</html>

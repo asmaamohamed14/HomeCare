@@ -1,0 +1,399 @@
+/*
+ * Page-scoped styles for ServicesPortal — the summary strip (which doubles
+ * as the Added/Cancelled tab switcher, matching VitalsPortal.css's
+ * .summary-strip/.summary-chip pattern), per-visit group header rows,
+ * status badges, and the read-only service detail modal.
+ * Header/content-card/records-table/buttons/badges are reused from
+ * theme.css; the modal chrome below matches the centered-dialog pattern
+ * already used for Assign Nurse/Doctor (PatientPortal.css) and Threshold
+ * Overrides (VitalsPortal.css) — pop-in animation, no bounce, per this
+ * app's DS motion rules.
+ *
+ * Wrapped in @scope(.sp) — page CSS files are loaded globally (not CSS
+ * modules), matching the same pattern already used by AlertsPortal.css/
+ * VitalsPortal.css/PatientPortal.css/NursingHandoverPortal.css.
+ */
+
+@scope (.sp) {
+
+/* --- Service detail modal --- */
+.sp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 36, 30, 0.45);
+  -webkit-backdrop-filter: blur(3px);    backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: sp-modalFadeIn 0.2s var(--ds-ease);
+}
+.sp-modal-box {
+  background: var(--grad-card);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: sp-modalPopIn 0.3s var(--ds-ease);
+}
+.sp-modal-box::-webkit-scrollbar { width: 6px; }
+.sp-modal-box::-webkit-scrollbar-track { background: transparent; }
+.sp-modal-box::-webkit-scrollbar-thumb { background: var(--gold-300); border-radius: 3px; }
+@keyframes sp-modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sp-modalPopIn { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+.sp-modal-header {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--gold-50);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.sp-modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.sp-modal-header p {
+  margin: 3px 0 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.sp-modal-body {
+  padding: 18px 24px;
+}
+
+@media (max-width: 680px) {
+  .sp-modal-header, .sp-modal-body { padding: 16px; }
+}
+
+.sp-notice {
+  background: var(--gold-50);
+  color: var(--gold-600);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--gold-100);
+}
+
+/* --- Summary strip (Added / Cancelled / Revenue / Credit) ---
+   Same white-card pattern VitalsPortal.css uses for its .summary-strip/
+   .summary-chip under @scope(.vp) — reimplemented here since that pair is
+   scoped away from .sp. Added/Cancelled double as the tab switcher
+   (replaces the old standalone .sp-tabs row); Revenue is informational
+   only; Credit toggles the creditOnly quick filter. */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.summary-chip {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.15s var(--ds-ease), box-shadow 0.15s var(--ds-ease), border-color 0.15s var(--ds-ease);
+}
+.summary-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.summary-chip--static {
+  cursor: default;
+}
+.summary-chip--static:hover {
+  transform: none;
+  box-shadow: none;
+}
+.summary-chip.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+.summary-chip-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+.summary-chip-icon.icon-neutral { background: var(--gold-100); color: var(--primary-dark); }
+.summary-chip-icon.icon-stable { background: var(--green-100); color: var(--green-500); }
+.summary-chip-icon.icon-warning { background: var(--warning-bg, #fef3c7); color: #b45309; }
+/* min-width: 0 lets this text block shrink below its content's natural width — without it,
+   a wide value (the Revenue currency amount, in particular) forces the flex row wider than
+   the chip and overflows it once the mobile 2-column grid halves the available space. */
+.summary-chip-icon + div {
+  min-width: 0;
+}
+.summary-chip .label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.summary-chip .value {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summary-chip .value {
+    font-size: 16px;
+  }
+}
+
+/* --- Per-visit group header row ---
+   Styled to read as a card sitting on top of its own service line items,
+   not just another table row: a gradient fill and a rounded top edge. */
+.sp-group-header-row {
+  background: linear-gradient(135deg, var(--gold-50) 0%, var(--card-bg) 130%);
+  cursor: pointer;
+  user-select: none;
+  transition: background .18s var(--ds-ease);
+}
+.sp-group-header-row:hover {
+  background: linear-gradient(135deg, var(--gold-100) 0%, var(--card-bg) 130%);
+}
+.sp-group-header-row.credit {
+  background: linear-gradient(135deg, var(--green-100) 0%, var(--card-bg) 130%);
+}
+.sp-group-header-row.credit:hover {
+  background: linear-gradient(135deg, #cfe0cd 0%, var(--card-bg) 130%);
+}
+.sp-group-header-row td {
+  padding: 16px !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+/* The whole row wraps onto two lines at narrow widths — [chevron, avatar,
+   name+visit] on the first, [total, count] on the second — but the chevron/
+   avatar/name group (.sp-group-header-main below) is its own nested flex
+   row that never breaks internally, so the avatar and name always stay
+   glued together on the same line instead of the name dropping onto its
+   own row underneath a lone avatar. */
+.sp-group-header-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  white-space: normal;
+}
+.sp-fold-icon {
+  font-size: 11px;
+  color: var(--primary);
+  transition: transform 0.2s var(--ds-ease);
+  flex-shrink: 0;
+}
+.sp-fold-icon.collapsed {
+  transform: rotate(-90deg);
+}
+.sp-group-header-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.sp-group-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--gold-gradient);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 3px 8px rgba(160, 133, 97, 0.32);
+}
+.sp-group-header-row.credit .sp-group-avatar {
+  background: var(--green-gradient);
+  box-shadow: 0 3px 8px rgba(73, 96, 76, 0.28);
+}
+/* Credit Services tab: same green as the credit-patient palette used
+   throughout this page (group avatars above), instead of the gold shared
+   by every other .pp-nav-tab.active. */
+.pp-nav-tab.sp-nav-tab-credit.active {
+  background: var(--green-gradient);
+  box-shadow: 0 3px 8px rgba(73, 96, 76, 0.28);
+}
+/* Patient name + visit meta: its own column, right next to the avatar
+   inside .sp-group-header-main, so it stays inline with it at every width. */
+.sp-group-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.sp-group-patient-name {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text-main);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Pins left-to-right layout regardless of the name's content — a stray
+     bidi-control character in the underlying data (invisible, so it survives
+     trimming) can otherwise make the browser's bidi algorithm visually shift/
+     pad this specific text run without affecting any other row's name. */
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+.sp-group-header-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sp-group-visit-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sp-credit-tag {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--green-600);
+  background: var(--green-100);
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.sp-group-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+.sp-money-total {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--gold-600);
+  font-size: 12px;
+  background: white;
+  border: 1px solid var(--gold-200);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sp-group-count-chip {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold-600);
+  background: var(--gold-100);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* --- Status badges --- */
+.sp-badge-added {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.sp-badge-cancelled {
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+/* --- Service detail drawer (read-only) --- */
+.sp-lock-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+.sp-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.sp-detail-item {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 0;
+}
+.sp-detail-item label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+  margin-left: 0;
+}
+.sp-detail-item .value {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 600;
+  font-family: var(--mono);
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .sp-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* The total/count chips drop to their own full-width row below the
+     avatar+name (which never breaks apart — see .sp-group-header-main)
+     once the row no longer has room for both on one line. */
+  .sp-group-header-meta {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin-left: 52px;
+  }
+}
+
+} /* @scope (.sp) */

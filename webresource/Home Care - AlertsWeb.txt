@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Alerts Central | Ultimate</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Gold Palette */
+            --gold-600: #28170c;
+            --gold-500: #A08561;
+            /* Main */
+            --gold-400: #DBC7AC;
+            --gold-300: #efe2ce;
+            --gold-200: #E6DBCD;
+            --gold-100: #F8E5CA;
+            --gold-50: #FBF8F5;
+
+            /* Green Palette */
+            --green-600: #2E372D;
+            --green-500: #49604C;
+            /* Main */
+            --green-400: #51604e;
+            --green-300: #A4A996;
+            --green-200: #D0DECE;
+            --green-100: #F6F7F0;
+
+            --primary: var(--gold-500);
+            --primary-dark: var(--gold-600);
+            --primary-light: var(--gold-50);
+            --secondary: var(--green-500);
+            --accent: var(--gold-400);
+            --bg: #FBF8F5;
+            --card-bg: #ffffff;
+            --text-main: #2D241E;
+            --text-muted: #7A6F66;
+            --border: #E8E2D9;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px 0 rgba(45, 36, 30, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(45, 36, 30, 0.1), 0 2px 4px -2px rgba(45, 36, 30, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(45, 36, 30, 0.1), 0 4px 6px -4px rgba(45, 36, 30, 0.1);
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --gold-gradient: linear-gradient(135deg, #A08058, #DBB78A);
+            --green-gradient: linear-gradient(135deg, #3a4f3d, #49604C);
+            --alert-red: #ef4444;
+            --alert-red-light: #fee2e2;
+            --success: #15803d;
+            --warning: #b45309;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- Header --- */
+        .header {
+            background: var(--gold-gradient);
+            padding: 32px 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .header-title p {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: 16px;
+        }
+
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            min-width: 84px;
+            cursor: default;
+            transition: transform .18s ease, background .18s ease, border-color .18s ease;
+        }
+
+        .stat-badge:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .stat-badge span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.85;
+            font-weight: 600;
+        }
+
+        .stat-badge span i {
+            font-size: 9px;
+            opacity: .9;
+        }
+
+        .stat-badge strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* --- Filters & Search --- */
+        .controls {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            height: 48px;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted) !important;
+            font-size: 14px;
+            z-index: 5;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 44px;
+            padding: 0 16px 0 42px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        /* Mount style for translucent header search */
+        .filter-select {
+            height: 44px;
+            padding: 0 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            outline: none;
+            cursor: pointer;
+            min-width: 160px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        .filter-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        /* Wrapper around the 3 filter selects. On desktop/tablet it's transparent to
+           layout (display:contents) so each select stays a direct flex item of
+           .controls; on mobile it becomes its own 2-column grid — see mobile media query. */
+        .filter-row {
+            display: contents;
+        }
+
+        .btn-refresh {
+            background: var(--gold-gradient);
+            color: white;
+            border: none;
+            padding: 0 24px;
+            height: 44px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(160, 133, 97, .28);
+        }
+
+        .btn-refresh:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(160, 133, 97, .35);
+        }
+
+        .btn-refresh:active {
+            transform: translateY(0) scale(.98);
+            box-shadow: 0 2px 6px rgba(160, 133, 97, .3);
+        }
+
+        .btn-refresh[disabled] {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* --- Alert Feed --- */
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        .alert-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1.5px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+            animation: cardFadeUp .32s ease both;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .alert-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .alert-card.credit:hover {
+            border-color: var(--secondary);
+        }
+
+        .alert-card:active {
+            transform: translateY(-1px) scale(.99);
+        }
+
+        .alert-card.resolved {
+            border: 1.5px solid var(--green-200);
+            border-left: 5px solid var(--success);
+            opacity: 0.85;
+            background: #f8faf8;
+            box-shadow: none;
+        }
+
+        .alert-card.resolved:hover {
+            opacity: 1;
+            box-shadow: var(--shadow-sm);
+            transform: none;
+            border-left-color: var(--success);
+        }
+
+        /* Loading skeleton shimmer (was referenced in JS but never actually styled) */
+        .alert-card.shimmer {
+            background: linear-gradient(90deg, var(--card-bg) 25%, var(--gold-50) 50%, var(--card-bg) 75%);
+            background-size: 200% 100%;
+            animation: shimmerSweep 1.6s infinite;
+            pointer-events: none;
+            height: 220px;
+        }
+        @keyframes shimmerSweep {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .dimmed {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .alert-badge.badge-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Secondary / cancel button — was previously misusing the green .btn-history
+           class with an inline style override that fought its own background color. */
+        .btn-cancel {
+            background: var(--gold-50);
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+            padding: 0 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background .18s ease, border-color .18s ease, transform .18s ease;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-cancel:hover {
+            background: var(--gold-100);
+            border-color: var(--text-muted);
+        }
+
+        .btn-cancel:active {
+            transform: scale(.97);
+        }
+
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .patient-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .patient-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .alert-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .patient-type-pill {
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 6px;
+        }
+
+        .pill-cash {
+            background: var(--gold-100);
+            color: var(--gold-600);
+        }
+
+        .pill-credit {
+            background: var(--green-100);
+            color: var(--green-600);
+        }
+
+        .alert-body {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--secondary);
+            background: var(--bg);
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alert-message-text {
+            white-space: pre-wrap;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .alert-body:has(.doctor-note) .alert-message-text {
+            -webkit-line-clamp: 2;
+        }
+
+        .doctor-note {
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--success);
+            background: #f0fdf4;
+            border-radius: 8px;
+            padding: 9px 11px;
+            border: 1px solid #dcfce7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .doctor-note strong {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 2px;
+        }
+
+        .alert-card.credit .alert-body {
+            border-left-color: var(--secondary);
+        }
+
+        .alert-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            min-height: 38px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            justify-content: center;
+            border: 1.5px solid var(--border);
+            background: white;
+            transition: background .16s ease, border-color .16s ease, transform .12s ease, box-shadow .16s ease;
+        }
+
+        .btn-action:hover {
+            background: var(--bg);
+            border-color: var(--secondary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-action:active {
+            transform: scale(.96);
+        }
+
+        .btn-settle {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn-settle:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 3px 10px rgba(160, 133, 97, .3);
+        }
+
+        /* --- Drawer UI --- */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+        }
+
+        .drawer-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color .16s ease, background .16s ease, transform .12s ease;
+            min-width: 40px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-close:hover {
+            color: var(--primary);
+            background: rgba(160, 133, 97, 0.12);
+        }
+
+        .btn-close:active {
+            transform: scale(.9);
+        }
+
+        .drawer-body {
+            padding: 32px;
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .drawer-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .drawer-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .drawer-body::-webkit-scrollbar-thumb {
+            background: var(--gold-300);
+            border-radius: 3px;
+        }
+
+        .drawer-footer {
+            padding: 24px 32px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .patient-card-mini {
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: transform .18s ease, background .18s ease, border-color .18s ease;
+        }
+
+        .patient-card-mini:hover {
+            transform: scale(1.02);
+            background: var(--primary-light);
+            border-color: var(--gold-300);
+        }
+
+        .patient-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gold-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(160, 133, 97, 0.35);
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 90px 0;
+            text-align: center;
+            color: var(--text-muted);
+            background: white;
+            border-radius: 20px;
+            border: 2px dashed var(--border);
+        }
+
+        .empty-state i {
+            font-size: 34px;
+            opacity: .25;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .empty-state .empty-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .empty-state .empty-msg {
+            font-size: 13px;
+        }
+
+        /* Patient Details Drawer */
+        #patientDrawer {
+            position: fixed;
+            right: -600px;
+            top: 0;
+            width: 600px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+            transition: right 0.3s ease;
+            z-index: 10001;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #patientDrawer.open {
+            right: 0;
+        }
+
+        .patient-drawer-header {
+            background: var(--gold-gradient);
+            color: white;
+            padding: 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            box-shadow: var(--shadow-md);
+        }
+
+        .patient-drawer-header.credit {
+            background: var(--green-gradient);
+        }
+
+        .patient-drawer-body {
+            padding: 24px;
+        }
+
+        .patient-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .patient-info-item {
+            background: var(--bg);
+            padding: 12px;
+            border-radius: 8px;
+            min-width: 0;
+            border: 1px solid transparent;
+            transition: background .16s ease, border-color .16s ease;
+        }
+
+        .patient-info-item:hover {
+            background: var(--gold-50);
+            border-color: var(--gold-200);
+        }
+
+        .patient-info-item label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .patient-info-item .value {
+            font-size: 14px;
+            color: var(--text-main);
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .info-section-card {
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow .18s ease;
+        }
+
+        .info-section-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-section-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE STYLING
+        ═══════════════════════════════════════════════ */
+
+        html, body {
+            -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
+        }
+
+        /* Prevent iOS auto-zoom on focus */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+
+        button, .btn-refresh, .btn-action, .btn-settle, .btn-cancel, .btn-close {
+            touch-action: manipulation;
+        }
+
+        button:focus-visible, .btn-refresh:focus-visible, .btn-action:focus-visible,
+        .btn-settle:focus-visible, .btn-cancel:focus-visible, .btn-close:focus-visible,
+        select:focus-visible, input:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Laptops / mid-size tablets (1024px): wrap the controls bar and
+           tighten the alert-card grid before the full mobile stack kicks in */
+        @media (max-width: 1024px) {
+            body {
+                padding: 16px;
+            }
+            .header {
+                padding: 26px 28px;
+            }
+            .header-title h1 {
+                font-size: 24px;
+            }
+
+            .controls {
+                flex-wrap: wrap;
+                height: auto;
+            }
+            .search-box {
+                flex: 1 1 100%;
+            }
+            .filter-select {
+                flex: 1 1 160px;
+            }
+           
+
+            .alert-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .alert-card {
+                padding: 16px 18px;
+            }
+        }
+
+        /* Tablets & Mobile (768px) */
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+                padding: 24px 20px;
+            }
+            .header-title h1 { font-size: 24px; }
+            .stats-grid { width: 100%; justify-content: space-between; }
+            .stat-badge { flex: 1; padding: 8px; }
+            
+            .controls {
+                flex-direction: column;
+                height: auto;
+                gap: 12px;
+            }
+            .search-box { flex: 1 1 auto; }
+
+            /* Filter selects: tidy 2-column grid instead of 3 full-width stacked rows.
+               The odd one out (status) spans both columns so nothing looks lopsided. */
+            .filter-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                width: 100%;
+            }
+            .filter-row select:last-child {
+                grid-column: 1 / -1;
+            }
+            .filter-select {
+                width: 100%;
+                height: 48px;
+                min-width: 0;
+                font-size: 13.5px;
+                padding: 0 36px 0 14px !important;
+                background-position: right 12px center;
+                background-size: 14px;
+            }
+            .btn-refresh { width: 100%; justify-content: center; height: 46px; }
+            
+            .alert-grid {
+                grid-template-columns: 1fr;
+            }
+            .alert-card {
+                padding: 16px;
+            }
+
+            .empty-state { padding: 60px 20px; border-radius: var(--radius-lg); }
+
+            /* Patient Drawer */
+            #patientDrawer { width: 100%; right: -100%; }
+            #patientDrawer.open { right: 0; }
+            .patient-info-grid { grid-template-columns: 1fr; }
+            .patient-drawer-header { padding: 16px; }
+            .patient-drawer-body { padding: 16px; }
+            
+            /* Action Drawer */
+            .drawer { max-width: 100%; right: -100%; }
+            .drawer.open { right: 0; }
+            .drawer-header { padding: 20px; }
+            .drawer-body { padding: 20px; }
+            .drawer-footer { flex-direction: column; padding: 20px; }
+            .drawer-footer button { width: 100%; }
+        }
+
+        /* Small Phones (480px) */
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .header { padding: 20px 16px; border-radius: var(--radius-md); }
+            .header-title h1 { font-size: 19px; }
+            .header-title p { font-size: 12px; }
+
+            .stat-badge { padding: 6px; }
+            .stat-badge span { font-size: 9px; }
+            .stat-badge strong { font-size: 14px; }
+
+            .patient-info h3 { font-size: 15px; }
+            .alert-badge { font-size: 8.5px; padding: 4px 8px; }
+            .patient-type-pill { font-size: 8px; padding: 3px 8px; }
+            .alert-body { font-size: 13px; padding: 12px; }
+
+            .filter-row { gap: 8px; }
+            .filter-select { height: 44px; font-size: 13px; padding: 0 32px 0 12px !important; }
+            .btn-refresh { height: 44px; font-size: 13.5px; }
+
+            .drawer-header, .patient-drawer-header { padding: 14px; }
+            .drawer-header h2, #patientDrawerName { font-size: 17px; }
+            .drawer-body, .drawer-footer { padding: 14px; }
+
+            .info-section-card { padding: 12px; }
+            .patient-info-item { padding: 10px; }
+
+            .empty-state { padding: 48px 16px; font-size: 14px; }
+        }
+
+        /* iOS safe-area support for notched devices */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+            @media (max-width: 768px) {
+                body {
+                    padding-left: max(12px, env(safe-area-inset-left));
+                    padding-right: max(12px, env(safe-area-inset-right));
+                }
+            }
+            .drawer-footer {
+                padding-bottom: max(24px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* ═══════════════════════════════════════════════
+           CUSTOM SEARCHABLE DROPDOWN
+           Matches the Patient Portal / Nursing Shift Handover / Doctor Follow-up component
+        ═══════════════════════════════════════════════ */
+        .custom-select-container { position: relative; }
+        .custom-select-trigger { display: flex; justify-content: space-between; align-items: center; border-radius: 12px; border: 1.5px solid var(--border); font-size: 14px; background: #fdfaf6; color: var(--text-main); cursor: pointer; transition: all .18s; user-select: none; box-sizing: border-box; }
+        .custom-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; text-align: left; margin-right: 8px; }
+        .custom-select-trigger:hover { border-color: var(--gold-400); }
+        .custom-select-container.active .custom-select-trigger { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+        .custom-select-trigger i { font-size: 10px; color: var(--text-muted); transition: transform .2s ease; flex-shrink: 0; }
+        .custom-select-container.active .custom-select-trigger i { transform: rotate(180deg); }
+        .custom-dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-md); z-index: 1000; margin-top: 5px; display: none; flex-direction: column; overflow: hidden; animation: selectFadeIn .15s ease; }
+        .custom-select-container.active .custom-dropdown-menu { display: flex; }
+        .custom-options-list { max-height: 220px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .custom-option { padding: 9px 14px; font-size: 13px; cursor: pointer; transition: background .12s; color: var(--text-main); }
+        .custom-option:hover { background: var(--gold-50); color: var(--primary); }
+        .custom-option.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+        @keyframes selectFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Filter-row custom dropdowns (typeFilter / patientTypeFilter / statusFilter) */
+        .filter-row .custom-select-container { flex: 1 1 160px; }
+        .filter-row .custom-select-trigger { height: 44px; padding: 0 16px; box-shadow: var(--shadow-sm); min-width: 160px; font-weight: 500; }
+        @media (max-width: 1024px) {
+            .filter-row .custom-select-container { flex: 1 1 160px; }
+        }
+        @media (max-width: 768px) {
+            .filter-row .custom-select-container { width: 100%; }
+            .filter-row .custom-select-container:last-child { grid-column: 1 / -1; }
+            .filter-row .custom-select-trigger { width: 100%; height: 48px; font-size: 13.5px; }
+        }
+        @media (max-width: 480px) {
+            .filter-row .custom-select-trigger { height: 44px; font-size: 13px; }
+        }
+
+        /* Drawer status dropdown uses the same 44px+ touch target as the form field style */
+        .form-group .custom-select-trigger { padding: 12px 16px; min-height: 44px; }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-triangle-exclamation" style="color: #fff; margin-right: 8px;"></i> Alerts Central
+            </h1>
+            <p>Clinical priority monitoring and alert management — Cash & Credit patients</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-badge">
+                <span><i class="fa-solid fa-truck-medical"></i> Critical</span>
+                <strong id="countCritical">0</strong>
+            </div>
+            <div class="stat-badge">
+                <span><i class="fa-solid fa-circle-exclamation"></i> Warning</span>
+                <strong id="countWarning">0</strong>
+            </div>
+            <div class="stat-badge">
+                <span><i class="fa-solid fa-bell"></i> New</span>
+                <strong id="countNew">0</strong>
+            </div>
+            <div class="stat-badge">
+                <span><i class="fa-solid fa-hand-holding-dollar"></i> Credit</span>
+                <strong id="countCredit">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <div class="controls">
+        <div class="search-box">
+            <input type="text" id="alertSearch" placeholder="Search by ID, Patient, or Message..."
+                oninput="applyFilters()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="filter-row">
+            <div class="custom-select-container" id="cs_typeFilter">
+                <div class="custom-select-trigger" onclick="toggleCustomDropdown('typeFilter')">
+                    <span id="cs_val_typeFilter">Every Service Type</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown-menu" id="cs_menu_typeFilter">
+                    <div class="custom-options-list" id="cs_opts_typeFilter"></div>
+                </div>
+                <input type="hidden" id="typeFilter" value="all">
+            </div>
+            <div class="custom-select-container" id="cs_patientTypeFilter">
+                <div class="custom-select-trigger" onclick="toggleCustomDropdown('patientTypeFilter')">
+                    <span id="cs_val_patientTypeFilter">Cash & Credit</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown-menu" id="cs_menu_patientTypeFilter">
+                    <div class="custom-options-list" id="cs_opts_patientTypeFilter"></div>
+                </div>
+                <input type="hidden" id="patientTypeFilter" value="all">
+            </div>
+            <div class="custom-select-container" id="cs_statusFilter">
+                <div class="custom-select-trigger" onclick="toggleCustomDropdown('statusFilter')">
+                    <span id="cs_val_statusFilter">Every Alert Status</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown-menu" id="cs_menu_statusFilter">
+                    <div class="custom-options-list" id="cs_opts_statusFilter"></div>
+                </div>
+                <input type="hidden" id="statusFilter" value="all">
+            </div>
+        </div>
+        <button class="btn-refresh" id="refreshBtn" onclick="refreshAlerts()">
+            <i class="fa-solid fa-rotate"></i> Refresh Feed
+        </button>
+    </div>
+
+
+    <div class="alert-grid" id="alertContainer">
+        <!-- Alerts will be injected here -->
+    </div>
+
+    <!-- Details Drawer -->
+    <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+    <div id="alertDrawer" class="drawer">
+        <div class="drawer-header">
+            <h2><i class="fa-solid fa-clipboard-check" style="margin-right: 10px; color: var(--primary);"></i> Clinical
+                Review</h2>
+            <button class="btn-close" onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div id="miniPatientCard" class="patient-card-mini">
+                <div class="patient-avatar" id="patientInitials">JD</div>
+                <div>
+                    <div style="font-weight:700;" id="drawerPatientName">Jane Doe</div>
+                    <div style="font-size:12px; color:var(--text-muted);" id="drawerAlertId">#ALT-2024</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Triggering Message</label>
+                <div id="drawerTriggerMsg"
+                    style="padding:16px; background:var(--bg); border-radius:12px; font-size:14px; color:var(--secondary);">
+                    Message content here...
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Doctor's Comment / Clinical Decision</label>
+                <textarea id="doctorComment" rows="6"
+                    placeholder="Enter clinical assessment, treatment changes, or follow-up instructions..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Update Priority Status</label>
+                <div class="custom-select-container" id="cs_editStatus">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('editStatus')">
+                        <span id="cs_val_editStatus">New / Unacknowledged</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="custom-dropdown-menu" id="cs_menu_editStatus">
+                        <div class="custom-options-list" id="cs_opts_editStatus"></div>
+                    </div>
+                    <input type="hidden" id="editStatus" value="122990000">
+                </div>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn-refresh" style="flex:1; padding: 14px 24px; font-size: 15px; height:auto;"
+                onclick="saveAlertDetails()">Save Changes</button>
+            <button class="btn-cancel"
+                onclick="closeDrawer()">Cancel</button>
+        </div>
+    </div>
+
+
+    <!-- Patient Details Drawer -->
+    <div id="patientDrawerOverlay" class="drawer-overlay" onclick="closePatientDrawer()"></div>
+    <div id="patientDrawer" class="drawer">
+        <div class="patient-drawer-header" id="patientDrawerHeader">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h2 id="patientDrawerName" style="margin:0; font-size:20px;">Patient Details</h2>
+                    <p id="patientDrawerID" style="margin:4px 0 0 0; opacity:0.9; font-size:13px;">Loading...</p>
+                </div>
+                <button class="btn-close" onclick="closePatientDrawer()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+        <div class="patient-drawer-body">
+            <div id="patientDetailsContent">
+                <div style="text-align:center; padding:40px; color:var(--text-muted);">Loading patient information...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ALERT_TABLE = "hc_alerts";
+        const ALERT_FIELDS = {
+            id: "hc_AlertID",
+            message: "hc_Message",
+            type: "hc_AlertType",
+            status: "hc_AlertStatus",
+            doctorComment: "hc_DoctorsComment",
+            patient: "hc_ipd_Patient",
+            visit: "hc_ipd_Visit",
+            shift: "hc_NursingShiftHandover"
+        };
+        const TYPE_MAP = {
+            122990000: { label: 'Doctor Visit', class: 'badge-info', icon: 'fa-user-doctor' },
+            122990001: { label: 'Ambulance', class: 'badge-danger', icon: 'fa-truck-medical' },
+            122990002: { label: 'Note', class: 'badge-info', icon: 'fa-sticky-note' }
+        };
+
+        // Fallback by formatted label (so new Alert Types like "Note" work immediately
+        // even if their underlying numeric option-set value isn't hard-coded yet).
+        const TYPE_MAP_BY_LABEL = {
+            'ambulance': { class: 'badge-danger', icon: 'fa-truck-medical' },
+            'doctor visit': { class: 'badge-info', icon: 'fa-user-doctor' },
+            'note': { class: 'badge-info', icon: 'fa-sticky-note' }
+        };
+
+        // Status mappings from user screenshots
+        const STATUS = {
+            NEW: 122990000,
+            ACTION_REQUIRED: 122990001,
+            RESOLVED: 122990002
+        };
+
+        // Credit (Ambulance / vrt_visitmgtvisit) patients live in a separate table from
+        // Cash (ipd_patient) patients. The lookup ATTRIBUTE names that connect hc_alerts
+        // and hc_nursingshifthandover to vrt_visitmgtvisit are not guaranteed to match a
+        // fixed schema name, so we resolve them once via metadata (same pattern used in
+        // the Patient Portal and Nursing Handover web resources) instead of hardcoding a
+        // legacy entity like "cr18c_ambulancevisitsegy".
+        const AMB_ENTITY = "vrt_visitmgtvisit";
+        let ALERT_AMB_LOOKUP = null;     // attribute on hc_alerts, e.g. "hc_ambulancevisit"
+        let ALERT_AMB_LOOKUP_NAV = null; // nav property for $expand / @odata.bind
+        let SHIFT_AMB_LOOKUP = null;     // attribute on hc_nursingshifthandover
+        let SHIFT_AMB_LOOKUP_NAV = null;
+
+        async function resolveAmbulanceLookups() {
+            if (ALERT_AMB_LOOKUP && SHIFT_AMB_LOOKUP) return;
+            const base = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='%TABLE%')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+            const headers = { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" };
+
+            try {
+                const res = await fetch(base.replace("%TABLE%", ALERT_TABLE), { headers });
+                const json = await res.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === AMB_ENTITY);
+                if (rel) {
+                    ALERT_AMB_LOOKUP = rel.ReferencingAttribute;
+                    ALERT_AMB_LOOKUP_NAV = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute;
+                }
+            } catch (e) { console.warn("Could not resolve hc_alerts -> vrt_visitmgtvisit lookup:", e); }
+
+            try {
+                const res = await fetch(base.replace("%TABLE%", "hc_nursingshifthandover"), { headers });
+                const json = await res.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === AMB_ENTITY);
+                if (rel) {
+                    SHIFT_AMB_LOOKUP = rel.ReferencingAttribute;
+                    SHIFT_AMB_LOOKUP_NAV = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute;
+                }
+            } catch (e) { console.warn("Could not resolve hc_nursingshifthandover -> vrt_visitmgtvisit lookup:", e); }
+
+            if (!ALERT_AMB_LOOKUP) { ALERT_AMB_LOOKUP = "hc_ambulancevisit"; ALERT_AMB_LOOKUP_NAV = "hc_AmbulanceVisit"; }
+            if (!SHIFT_AMB_LOOKUP) { SHIFT_AMB_LOOKUP = "hc_ambulancevisit"; SHIFT_AMB_LOOKUP_NAV = "hc_AmbulanceVisit"; }
+        }
+
+        let ALL_ALERTS = [];
+        const VISIT_PATIENT_CACHE = new Map();
+
+        function getAlertValue(record, field) {
+            if (!record) return undefined;
+            if (record[field] !== undefined && record[field] !== null) return record[field];
+            const lower = field.toLowerCase();
+            if (record[lower] !== undefined && record[lower] !== null) return record[lower];
+            const camel = field.charAt(0).toLowerCase() + field.slice(1);
+            if (record[camel] !== undefined && record[camel] !== null) return record[camel];
+            return undefined;
+        }
+
+        function getAlertRecordId(record) {
+            return (
+                record?.[`${ALERT_TABLE}id`] ||
+                record?.hc_alertsid ||
+                record?.hc_alertsId ||
+                record?.hc_AlertsId ||
+                record?.id ||
+                ""
+            );
+        }
+
+        function getAlertDisplayId(record) {
+            return getAlertValue(record, ALERT_FIELDS.id) || getAlertValue(record, "hc_alertid") || "N/A";
+        }
+
+        function getAlertPatientRecord(record) {
+            return record?.[ALERT_FIELDS.patient] || record?.hc_ipd_patient || record?.hc_ipd_Patient || null;
+        }
+
+        function getAlertVisitRecord(record) {
+            return record?.[ALERT_FIELDS.visit] || record?.hc_ipd_visit || record?.hc_ipd_Visit || null;
+        }
+
+        // Direct ambulance visit expanded on the alert itself (fastest path for credit patients).
+        function getAlertAmbulanceRecord(record) {
+            return (ALERT_AMB_LOOKUP_NAV && record?.[ALERT_AMB_LOOKUP_NAV]) || record?.__resolvedAmbulance || null;
+        }
+
+        // True once we know (or strongly suspect) this alert belongs to a Credit / Ambulance patient.
+        function isAlertCreditPatient(record) {
+            if (getAlertAmbulanceRecord(record)) return true;
+            if (record?.__resolvedPatient?.isCredit) return true;
+            const ambId = ALERT_AMB_LOOKUP ? getAlertValue(record, `_${ALERT_AMB_LOOKUP}_value`) : undefined;
+            if (ambId) return true;
+            const shift = getAlertVisitFieldShift(record);
+            if (SHIFT_AMB_LOOKUP && shift && shift[`_${SHIFT_AMB_LOOKUP}_value`]) return true;
+            return false;
+        }
+
+        function getAlertVisitFieldShift(record) {
+            return record?.[ALERT_FIELDS.shift] || record?.hc_nursingshifthandover || null;
+        }
+
+        function getAlertPatientId(record) {
+            const patient = getAlertPatientRecord(record);
+            const visit = getAlertVisitRecord(record);
+            const amb = getAlertAmbulanceRecord(record);
+            return record?.__resolvedPatient?.id ||
+                record?._hc_ipd_patient_value ||
+                visit?._ipd_patient_value ||
+                patient?.ipd_patientid ||
+                amb?.vrt_visitmgtvisitid ||
+                "";
+        }
+
+        function getAlertPatientName(record) {
+            const patient = getAlertPatientRecord(record);
+            const visit = getAlertVisitRecord(record);
+            const amb = getAlertAmbulanceRecord(record);
+            if (amb) {
+                return amb.vrt_patientenname || amb.vrt_patientarname || "Credit Patient";
+            }
+            return record?.__resolvedPatient?.name ||
+                patient?.ipd_patientname ||
+                visit?.sickleav_patientname ||
+                visit?.["sickleav_patientname@OData.Community.Display.V1.FormattedValue"] ||
+                visit?.["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                record?.["_hc_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                "Patient N/A";
+        }
+
+        function getAlertPatientLabel(record) {
+            const patient = getAlertPatientRecord(record);
+            const visit = getAlertVisitRecord(record);
+            const amb = getAlertAmbulanceRecord(record);
+            if (amb) return amb.vrt_patientcode || amb.vrt_externalprimarykey || amb.vrt_visitmgtvisitid || "ID-N/A";
+            return record?.__resolvedPatient?.label ||
+                patient?.ipd_patientcode ||
+                visit?.ipd_patientcode ||
+                visit?.["ipd_patientcode@OData.Community.Display.V1.FormattedValue"] ||
+                visit?.["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                record?.["_hc_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                "ID-N/A";
+        }
+
+        // Batch-resolves fallback patient info for alerts that the main $expand query
+        // didn't already cover, using a handful of parallel OR-chunked queries instead
+        // of firing an individual 2-3-step chain of fetches for EVERY alert (which is
+        // what made the feed slow to refresh on a large alert list).
+        async function hydrateAlertsWithVisitPatients(alerts) {
+            const list = Array.isArray(alerts) ? alerts : [];
+            if (!list.length) return;
+            await resolveAmbulanceLookups();
+
+            const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; };
+            const CH = 40;
+
+            const alertByPk = new Map(list.map(a => [getAlertRecordId(a), a]));
+            const directAmbIds = new Set();
+            const visitIds = new Set();
+            const shiftIds = new Set();
+            const pending = new Map(); // alertPk -> { type, key }
+
+            list.forEach(alert => {
+                const pk = getAlertRecordId(alert);
+
+                const directAlertAmbId = (ALERT_AMB_LOOKUP ? getAlertValue(alert, `_${ALERT_AMB_LOOKUP}_value`) : "")
+                    ?.toString().toLowerCase().replace(/[{}]/g, "") || "";
+                if (directAlertAmbId) {
+                    if (VISIT_PATIENT_CACHE.has(directAlertAmbId)) { alert.__resolvedPatient = VISIT_PATIENT_CACHE.get(directAlertAmbId); return; }
+                    directAmbIds.add(directAlertAmbId);
+                    pending.set(pk, { type: 'amb', key: directAlertAmbId });
+                    return;
+                }
+
+                const visitId = (alert?._hc_ipd_visit_value || getAlertVisitRecord(alert)?.ipd_visitid || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (visitId) {
+                    if (VISIT_PATIENT_CACHE.has(visitId)) { alert.__resolvedPatient = VISIT_PATIENT_CACHE.get(visitId); return; }
+                    visitIds.add(visitId);
+                    pending.set(pk, { type: 'visit', key: visitId });
+                    return;
+                }
+
+                const shiftId = (
+                    alert?._hc_nursingshifthandover_value ||
+                    (alert?.hc_NursingShiftHandover && alert.hc_NursingShiftHandover.hc_nursingshifthandoverid) ||
+                    ""
+                ).toString().toLowerCase().replace(/[{}]/g, "");
+                if (shiftId) {
+                    if (VISIT_PATIENT_CACHE.has(shiftId)) { alert.__resolvedPatient = VISIT_PATIENT_CACHE.get(shiftId); return; }
+                    shiftIds.add(shiftId);
+                    pending.set(pk, { type: 'shift', key: shiftId });
+                }
+            });
+
+            // 0. Direct ambulance visits linked straight from the alert
+            const ambResultMap = new Map();
+            if (directAmbIds.size) {
+                const results = await Promise.all(chunk([...directAmbIds], CH).map(ids => {
+                    const filter = ids.map(id => `vrt_visitmgtvisitid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords(AMB_ENTITY, `?$select=vrt_visitmgtvisitid,vrt_patientenname,vrt_patientarname,vrt_patientcode&$filter=${filter}`)
+                        .catch(e => { console.warn("Ambulance batch fetch failed:", e); return { entities: [] }; });
+                }));
+                results.forEach(res => (res.entities || []).forEach(v => {
+                    const id = v.vrt_visitmgtvisitid.toLowerCase();
+                    const resolved = { id, name: v.vrt_patientenname || v.vrt_patientarname || "Credit Patient", label: v.vrt_patientcode || id || "ID-N/A", isCredit: true };
+                    ambResultMap.set(id, resolved);
+                    VISIT_PATIENT_CACHE.set(id, resolved);
+                }));
+            }
+
+            // 1. IPD visits -> patient GUID -> patient name (Cash patients)
+            const visitPatientMap = new Map();
+            if (visitIds.size) {
+                const results = await Promise.all(chunk([...visitIds], CH).map(ids => {
+                    const filter = ids.map(id => `ipd_visitid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visit", `?$select=ipd_visitid,sickleav_patientname,ipd_patientcode,_ipd_patient_value&$filter=${filter}`)
+                        .catch(e => { console.warn("Visit batch fetch failed:", e); return { entities: [] }; });
+                }));
+                const patientIdsFromVisits = new Set();
+                results.forEach(res => (res.entities || []).forEach(v => {
+                    const pid = (v._ipd_patient_value || "").toLowerCase().replace(/[{}]/g, "");
+                    visitPatientMap.set(v.ipd_visitid.toLowerCase(), { patientId: pid, fallbackName: v.sickleav_patientname || "", fallbackCode: v.ipd_patientcode || "" });
+                    if (pid) patientIdsFromVisits.add(pid);
+                }));
+                if (patientIdsFromVisits.size) {
+                    const presults = await Promise.all(chunk([...patientIdsFromVisits], CH).map(ids => {
+                        const filter = ids.map(id => `ipd_patientid eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", `?$select=ipd_patientid,ipd_patientname,ipd_patientcode&$filter=${filter}`)
+                            .catch(e => { console.warn("Patient batch fetch failed (visit path):", e); return { entities: [] }; });
+                    }));
+                    const patientNameLookup = new Map();
+                    presults.forEach(res => (res.entities || []).forEach(p => patientNameLookup.set(p.ipd_patientid.toLowerCase(), p)));
+                    visitPatientMap.forEach(info => {
+                        const p = info.patientId ? patientNameLookup.get(info.patientId) : null;
+                        info.name = (p && p.ipd_patientname) || info.fallbackName || "Patient N/A";
+                        info.code = (p && p.ipd_patientcode) || info.fallbackCode || "ID-N/A";
+                    });
+                }
+            }
+
+            // 2. Nursing shifts -> either their linked ambulance visit or IPD patient
+            //    (covers older alerts only ever linked through the shift)
+            const shiftResolvedMap = new Map();
+            if (shiftIds.size) {
+                const shiftSelect = SHIFT_AMB_LOOKUP ? `_${SHIFT_AMB_LOOKUP}_value,_hc_ipd_patient_value` : `_hc_ipd_patient_value`;
+                const results = await Promise.all(chunk([...shiftIds], CH).map(ids => {
+                    const filter = ids.map(id => `hc_nursingshifthandoverid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("hc_nursingshifthandover", `?$select=hc_nursingshifthandoverid,${shiftSelect}&$filter=${filter}`)
+                        .catch(e => { console.warn("Shift batch fetch failed:", e); return { entities: [] }; });
+                }));
+                const shiftAmbIds = new Set();
+                const shiftPatientIds = new Set();
+                const shiftInfo = new Map();
+                results.forEach(res => (res.entities || []).forEach(s => {
+                    const ambId = (SHIFT_AMB_LOOKUP ? s[`_${SHIFT_AMB_LOOKUP}_value`] : "")?.toString().toLowerCase().replace(/[{}]/g, "") || "";
+                    const patId = (s._hc_ipd_patient_value || "").toString().toLowerCase().replace(/[{}]/g, "");
+                    shiftInfo.set(s.hc_nursingshifthandoverid.toLowerCase(), { ambId, patId });
+                    if (ambId) shiftAmbIds.add(ambId);
+                    else if (patId) shiftPatientIds.add(patId);
+                }));
+
+                const shiftAmbNameMap = new Map();
+                if (shiftAmbIds.size) {
+                    const ares = await Promise.all(chunk([...shiftAmbIds], CH).map(ids => {
+                        const filter = ids.map(id => `vrt_visitmgtvisitid eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords(AMB_ENTITY, `?$select=vrt_visitmgtvisitid,vrt_patientenname,vrt_patientarname,vrt_patientcode&$filter=${filter}`)
+                            .catch(e => { console.warn("Shift->ambulance batch fetch failed:", e); return { entities: [] }; });
+                    }));
+                    ares.forEach(res => (res.entities || []).forEach(v => {
+                        const id = v.vrt_visitmgtvisitid.toLowerCase();
+                        shiftAmbNameMap.set(id, { id, name: v.vrt_patientenname || v.vrt_patientarname || "Credit Patient", label: v.vrt_patientcode || id || "ID-N/A", isCredit: true });
+                    }));
+                }
+
+                const shiftPatientNameMap = new Map();
+                if (shiftPatientIds.size) {
+                    const pres = await Promise.all(chunk([...shiftPatientIds], CH).map(ids => {
+                        const filter = ids.map(id => `ipd_patientid eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", `?$select=ipd_patientid,ipd_patientname,ipd_patientcode&$filter=${filter}`)
+                            .catch(e => { console.warn("Shift->patient batch fetch failed:", e); return { entities: [] }; });
+                    }));
+                    pres.forEach(res => (res.entities || []).forEach(p => {
+                        const id = p.ipd_patientid.toLowerCase();
+                        shiftPatientNameMap.set(id, { id, name: p.ipd_patientname || "Patient N/A", label: p.ipd_patientcode || "ID-N/A", isCredit: false });
+                    }));
+                }
+
+                shiftInfo.forEach((info, shiftId) => {
+                    const resolved = (info.ambId && shiftAmbNameMap.get(info.ambId)) || (info.patId && shiftPatientNameMap.get(info.patId)) || null;
+                    if (resolved) {
+                        shiftResolvedMap.set(shiftId, resolved);
+                        VISIT_PATIENT_CACHE.set(shiftId, resolved);
+                        if (info.ambId) VISIT_PATIENT_CACHE.set(info.ambId, resolved);
+                    }
+                });
+            }
+
+            // Apply everything back onto the alert records
+            pending.forEach((entry, pk) => {
+                const alert = alertByPk.get(pk);
+                if (!alert) return;
+                if (entry.type === 'amb') {
+                    const resolved = ambResultMap.get(entry.key);
+                    if (resolved) alert.__resolvedPatient = resolved;
+                } else if (entry.type === 'visit') {
+                    const info = visitPatientMap.get(entry.key);
+                    if (info && info.patientId) {
+                        const resolved = { id: info.patientId, name: info.name || "Patient N/A", label: info.code || "ID-N/A", isCredit: false };
+                        alert.__resolvedPatient = resolved;
+                        VISIT_PATIENT_CACHE.set(entry.key, resolved);
+                    }
+                } else if (entry.type === 'shift') {
+                    const resolved = shiftResolvedMap.get(entry.key);
+                    if (resolved) alert.__resolvedPatient = resolved;
+                }
+            });
+        }
+
+        async function refreshAlerts() {
+            const btn = document.getElementById("refreshBtn");
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Refreshing…`;
+            }
+            try {
+                await loadAlerts();
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh Feed`;
+                }
+            }
+        }
+
+        async function loadAlerts() {
+            const container = document.getElementById("alertContainer");
+            container.innerHTML = Array(6).fill('<div class="alert-card shimmer"></div>').join('');
+            try {
+                await resolveAmbulanceLookups();
+
+                let filter = "?$orderby=createdon desc&$top=100";
+                filter += `&$expand=${ALERT_FIELDS.patient}($select=ipd_patientname,ipd_patientid,ipd_patientcode,ipd_age,ipd_gender,ipd_phonenumber,ipd_address),${ALERT_FIELDS.visit}($select=ipd_visitid,ipd_visitbu,ipd_bedname,ipd_doctorname,ipd_visitclassification,ipd_effectiveclass,ipd_actualclass,ipd_examinationdate,ipd_accommodationstartdate,ipd_accommodationenddate,sickleav_patientname,_ipd_patient_value),${ALERT_FIELDS.shift}($select=hc_shiftid` +
+                    (SHIFT_AMB_LOOKUP ? `;$expand=${SHIFT_AMB_LOOKUP_NAV}($select=vrt_visitmgtvisitid,vrt_patientenname,vrt_patientarname,vrt_patientcode)` : "") +
+                    `)` +
+                    (ALERT_AMB_LOOKUP_NAV ? `,${ALERT_AMB_LOOKUP_NAV}($select=vrt_visitmgtvisitid,vrt_patientenname,vrt_patientarname,vrt_patientcode,vrt_genderenname,vrt_patientphone,vrt_arrivaldatetime)` : "");
+
+                // Fetch with annotations for formatted values (labels)
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/hc_alertses${filter}`;
+                console.log("Fetching URL:", url);
+
+                const response = await fetch(url, { headers: { "Prefer": 'odata.include-annotations="*"' } });
+
+                if (!response.ok) {
+                    throw new Error(`API Error ${response.status}: ${response.statusText} (Entity: hc_alertses)`);
+                }
+
+                const data = await response.json();
+
+                console.log("🔍 RAW API RESPONSE:", data);
+                ALL_ALERTS = data.value || [];
+                await hydrateAlertsWithVisitPatients(ALL_ALERTS);
+                console.log("📊 LOADED ALERTS COUNT:", ALL_ALERTS.length);
+
+                populateTypeFilter();
+                applyFilters();
+            } catch (e) {
+                console.error("Load Error:", e);
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: var(--alert-red); opacity:.5;"></i>
+                    <div class="empty-title">Data Sync Error</div>
+                    <div class="empty-msg">${e.message}</div>
+                </div>`;
+            }
+        }
+
+        function populateTypeFilter() {
+            if (!CUSTOM_SELECT_DATA["typeFilter"]) return;
+
+            const baseOptions = [
+                { value: "all", text: "Every Service Type" },
+                { value: "122990001", text: "Ambulance" },
+                { value: "122990000", text: "Doctor Visit" },
+                { value: "122990002", text: "Note" }
+            ];
+
+            const seen = new Map(); // id -> label
+            const hardcodedIds = ["122990001", "122990000", "122990002"];
+            for (const a of ALL_ALERTS || []) {
+                const typeValue = getAlertValue(a, ALERT_FIELDS.type);
+                const idNum = typeValue !== undefined && typeValue !== null ? Number(typeValue) : null;
+                if (idNum === null || Number.isNaN(idNum) || hardcodedIds.includes(String(idNum))) continue;
+
+                const id = idNum;
+                const formatted = a[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || a["hc_alerttype@OData.Community.Display.V1.FormattedValue"];
+                const labelFromMap = id !== null && TYPE_MAP[id] ? TYPE_MAP[id].label : undefined;
+                const label = (formatted || labelFromMap || (id !== null ? String(id) : "Unknown")).trim();
+
+                if (!seen.has(id)) seen.set(id, label);
+            }
+
+            const sorted = Array.from(seen.entries()).sort((a, b) => a[1].localeCompare(b[1]));
+            const dynamicOptions = sorted.map(([id, label]) => ({ value: String(id), text: label }));
+
+            const currentVal = CUSTOM_SELECT_DATA["typeFilter"].selectedValue;
+            initCustomDropdown("typeFilter", [...baseOptions, ...dynamicOptions], "Every Service Type");
+            setSelectVal("typeFilter", currentVal || "all");
+        }
+
+        function applyFilters() {
+            const typeValue = document.getElementById("typeFilter")?.value || "all";
+            const typeLabel = CUSTOM_SELECT_DATA["typeFilter"]?.options.find(o => o.value === typeValue)?.text || "";
+            const statusFilterValue = document.getElementById("statusFilter")?.value || "all";
+            const patientTypeValue = document.getElementById("patientTypeFilter")?.value || "all";
+            const searchValue = document.getElementById("alertSearch")?.value?.trim()?.toLowerCase() || "";
+
+            console.log("Filter Triggered:", { typeValue, statusFilterValue, patientTypeValue, search: searchValue });
+
+            let filtered = ALL_ALERTS || [];
+            if (!Array.isArray(filtered)) filtered = [];
+
+            // 1. Status Check (Filter by Dropdown or Default to Active Only)
+            if (statusFilterValue !== "all") {
+                filtered = filtered.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) === Number(statusFilterValue));
+            } else {
+                filtered = filtered.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) !== Number(STATUS.RESOLVED));
+            }
+
+            // 2. Type Check (Robust fallback to labels)
+            if (typeValue !== "all") {
+                filtered = filtered.filter(a => {
+                    const id = Number(getAlertValue(a, ALERT_FIELDS.type));
+                    if (id === Number(typeValue)) return true;
+
+                    const label = (TYPE_MAP[id]?.label || a[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || a["hc_alerttype@OData.Community.Display.V1.FormattedValue"] || "").toLowerCase();
+                    return label === typeLabel.toLowerCase();
+                });
+            }
+
+            // 3. Patient Type (Cash vs Credit)
+            if (patientTypeValue !== "all") {
+                filtered = filtered.filter(a => isAlertCreditPatient(a) === (patientTypeValue === "credit"));
+            }
+
+            // 4. Multi-Term Deep Search
+            if (searchValue) {
+                const terms = searchValue.split(/\s+/);
+                filtered = filtered.filter(a => {
+                    const amb = getAlertAmbulanceRecord(a);
+                    const searchable = [
+                        getAlertValue(a, ALERT_FIELDS.message),
+                        a[ALERT_FIELDS.patient]?.ipd_patientname,
+                        a[ALERT_FIELDS.patient]?.ipd_patientid,
+                        a[ALERT_FIELDS.patient]?.ipd_patientcode,
+                        getAlertPatientName(a),
+                        getAlertPatientLabel(a),
+                        amb?.vrt_patientenname,
+                        amb?.vrt_patientarname,
+                        getAlertDisplayId(a),
+                        a[ALERT_FIELDS.shift]?.hc_shiftid
+                    ].map(v => (v || "").toString().toLowerCase());
+
+                    return terms.every(term => searchable.some(field => field.includes(term)));
+                });
+            }
+
+            console.log("Resulting Count:", filtered.length);
+            renderAlerts(filtered);
+            updateStats();
+        }
+
+
+        function renderAlerts(alerts) {
+            const container = document.getElementById("alertContainer");
+            if (alerts.length === 0) {
+                const hasAnyAlerts = ALL_ALERTS && ALL_ALERTS.length > 0;
+                const icon = hasAnyAlerts ? 'fa-filter-circle-xmark' : 'fa-shield-heart';
+                const title = hasAnyAlerts ? 'No Matches' : 'All Clear';
+                const msg = hasAnyAlerts
+                    ? 'No alerts match the current filters. Try adjusting your search or filters.'
+                    : 'No active clinical alerts. Units nominal! ✅';
+
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fa-solid ${icon}"></i>
+                    <div class="empty-title">${title}</div>
+                    <div class="empty-msg">${msg}</div>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = alerts.map((v, idx) => {
+                const staggerDelay = Math.min(idx, 10) * 35; // ms, capped so long lists don't feel sluggish
+                const typeId = getAlertValue(v, ALERT_FIELDS.type) ? Number(getAlertValue(v, ALERT_FIELDS.type)) : 0;
+                const formattedType = v[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || v["hc_alerttype@OData.Community.Display.V1.FormattedValue"] || "";
+
+                // Prioritize mapped label, fallback to formatted value from DB
+                let mapEntry = TYPE_MAP[typeId];
+                if (!mapEntry && formattedType) {
+                    const normalized = formattedType.toLowerCase().trim();
+                    const byLabel = TYPE_MAP_BY_LABEL[normalized] ||
+                        Object.entries(TYPE_MAP_BY_LABEL).find(([key]) => normalized.includes(key))?.[1];
+                    if (byLabel) mapEntry = { label: formattedType, ...byLabel };
+                }
+                const type = {
+                    label: formattedType || (mapEntry ? mapEntry.label : 'Alert'),
+                    class: mapEntry ? mapEntry.class : 'badge-info',
+                    icon: mapEntry ? mapEntry.icon : 'fa-hand-holding-medical'
+                };
+                const isCredit = isAlertCreditPatient(v);
+                const patient = getAlertPatientName(v);
+                const patientIdNum = getAlertPatientLabel(v);
+                const shift = v[ALERT_FIELDS.shift]?.hc_shiftid || "Core Alert";
+                const statusValue = Number(getAlertValue(v, ALERT_FIELDS.status));
+                const isResolved = statusValue === Number(STATUS.RESOLVED);
+                const time = new Date(v.createdon).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+                // Cross-platform ID normalization
+                const alertId = getAlertRecordId(v);
+                const pId = getAlertPatientId(v);
+
+                return `
+                    <div class="alert-card ${isResolved ? 'resolved' : ''} ${isCredit ? 'credit' : ''}" style="animation-delay: ${staggerDelay}ms;" onclick="openDrawer('${alertId}')">
+                        <!-- Left Column: Patient Context -->
+                        <div class="patient-info">
+                            <div style="margin-bottom: 8px; display:flex; align-items:center; flex-wrap:wrap;">
+                                <span class="alert-badge ${type.class}" style="font-size: 9px; padding: 4px 10px;">
+                                    <i class="fa-solid ${type.icon}" style="margin-right: 4px;"></i> ${type.label}
+                                </span>
+                                <span class="patient-type-pill ${isCredit ? 'pill-credit' : 'pill-cash'}">
+                                    <i class="fa-solid ${isCredit ? 'fa-truck-medical' : 'fa-hospital-user'}" style="font-size:8px;"></i>
+                                    ${isCredit ? 'Credit' : 'Cash'}
+                                </span>
+                            </div>
+                            <h3 style="font-size: 18px; margin-bottom: 4px;">${patient}</h3>
+                            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">
+                                ID: ${patientIdNum} • Alert #${getAlertDisplayId(v)}
+                            </div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                                <i class="fa-solid fa-link" style="margin-right: 4px; opacity:0.7;"></i> ${shift}
+                            </div>
+                        </div>
+
+                        <!-- Middle Column: Message content -->
+                        <div class="alert-body ${isResolved ? 'dimmed' : ''}">
+                            <div class="alert-message-text">${getAlertValue(v, ALERT_FIELDS.message) || 'Clinical summary pending...'}</div>
+                            ${getAlertValue(v, ALERT_FIELDS.doctorComment) ? `
+                                <div class="doctor-note">
+                                    <strong><i class="fa-solid fa-user-doctor" style="margin-right: 6px;"></i>Note:</strong> ${getAlertValue(v, ALERT_FIELDS.doctorComment)}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Right Column: Status & Actions -->
+                        <div class="alert-footer">
+                            <div class="action-btns" onclick="event.stopPropagation()" style="white-space: nowrap;">
+                                <button class="btn-action" onclick="viewPatientPortal('${pId}', ${isCredit})">View Patient</button>
+                                ${!isResolved ? `
+                                    <button class="btn-action" style="color:var(--warning); border-color:var(--warning);" onclick="updateQuickStatus('${alertId}', ${STATUS.ACTION_REQUIRED})">Flag</button>
+                                    <button class="btn-action btn-settle" onclick="updateQuickStatus('${alertId}', ${STATUS.RESOLVED})">Resolve</button>
+                                ` : ''}
+                            </div>
+                            <div class="timestamp">
+                                <i class="fa-solid fa-clock" style="margin-right: 4px;"></i> ${time}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let CURRENT_ALERT_ID = null;
+
+        async function openDrawer(id) {
+            const alert = ALL_ALERTS.find(a => getAlertRecordId(a) === id);
+            if (!alert) return;
+
+            CURRENT_ALERT_ID = id;
+
+            // Populate Drawer
+            const patient = getAlertPatientName(alert) || "Unknown Patient";
+            document.getElementById("drawerPatientName").innerText = patient;
+            document.getElementById("patientInitials").innerText = patient.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById("drawerAlertId").innerText = `#${getAlertDisplayId(alert)}`;
+            document.getElementById("drawerTriggerMsg").innerText = getAlertValue(alert, ALERT_FIELDS.message) || "No message provided.";
+            document.getElementById("doctorComment").value = getAlertValue(alert, ALERT_FIELDS.doctorComment) || "";
+            setSelectVal("editStatus", getAlertValue(alert, ALERT_FIELDS.status) || STATUS.NEW);
+
+            // mini-card link
+            const isCredit = isAlertCreditPatient(alert);
+            document.getElementById("miniPatientCard").onclick = () => viewPatientPortal(getAlertPatientId(alert), isCredit);
+
+            // Show Drawer
+            document.getElementById("drawerOverlay").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("drawerOverlay").style.opacity = "1";
+                document.getElementById("alertDrawer").classList.add("open");
+            }, 10);
+        }
+
+        function closeDrawer() {
+            document.getElementById("alertDrawer").classList.remove("open");
+            document.getElementById("drawerOverlay").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("drawerOverlay").style.display = "none";
+            }, 300);
+            CURRENT_ALERT_ID = null;
+        }
+
+        async function saveAlertDetails() {
+            if (!CURRENT_ALERT_ID) return;
+
+            const comment = document.getElementById("doctorComment").value;
+            const status = parseInt(document.getElementById("editStatus").value);
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Updating Clinical Form...");
+                await parent.Xrm.WebApi.updateRecord(ALERT_TABLE, CURRENT_ALERT_ID, {
+                    hc_doctorscomment: comment,
+                    hc_alertstatus: status
+                });
+                parent.Xrm.Utility.closeProgressIndicator();
+                closeDrawer();
+                loadAlerts(); // Refresh feed
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                alert("Save Failed: " + e.message);
+            }
+        }
+
+        async function updateQuickStatus(id, status) {
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Processing Status...");
+                await parent.Xrm.WebApi.updateRecord(ALERT_TABLE, id, { hc_alertstatus: status });
+                parent.Xrm.Utility.closeProgressIndicator();
+                loadAlerts();
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                alert("Status Update Failed: " + e.message);
+            }
+        }
+
+        async function viewPatientPortal(id, forceCredit) {
+            if (!id || id === 'undefined' || id === 'null') {
+                alert("Clinical reference missing for this patient.");
+                return;
+            }
+
+            const cleanId = id.toLowerCase().replace(/[{}]/g, "");
+            const showDrawer = () => {
+                document.getElementById("patientDrawerOverlay").style.display = "block";
+                setTimeout(() => {
+                    document.getElementById("patientDrawerOverlay").style.opacity = "1";
+                    document.getElementById("patientDrawer").classList.add("open");
+                }, 10);
+            };
+
+            const formatDate = (value) => value ? new Date(value).toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A';
+            const formatDateTime = (value) => value ? new Date(value).toLocaleString([], { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A';
+
+            showDrawer();
+            document.getElementById("patientDrawerHeader").classList.toggle("credit", !!forceCredit);
+
+            try {
+                let patient;
+                let isAmbulance = !!forceCredit;
+
+                if (!isAmbulance) {
+                    try {
+                        patient = await parent.Xrm.WebApi.retrieveRecord(
+                            "ipd_patient",
+                            cleanId,
+                            "?$select=ipd_patientname,ipd_patientid,ipd_patientcode,ipd_age,ipd_gender,ipd_phonenumber,ipd_address,ipd_patientbu"
+                        );
+                    } catch (patientError) {
+                        isAmbulance = true; // fall through to ambulance lookup below
+                    }
+                }
+
+                if (isAmbulance) {
+                    try {
+                        patient = await parent.Xrm.WebApi.retrieveRecord(
+                            AMB_ENTITY,
+                            cleanId,
+                            "?$select=vrt_visitmgtvisitid,vrt_externalprimarykey,vrt_patientenname,vrt_patientarname,vrt_patientcode,vrt_genderenname,vrt_patientphone,vrt_arrivaldatetime,vrt_dateofbirth,vrt_amountdue,vrt_amountpaid,vrt_balanceamount,vrt_wallet,vrt_invoicecode,vrt_dischargedate,vrt_nationalityenname,vrt_mainspecialityenname,vrt_specialtyenname"
+                        );
+                    } catch (ambError) {
+                        throw new Error("Patient not found in IPD or Credit (Ambulance) records.");
+                    }
+                }
+
+                let visit = null;
+                if (!isAmbulance) {
+                    try {
+                        const visits = await parent.Xrm.WebApi.retrieveMultipleRecords(
+                            "ipd_visit",
+                            `?$filter=_ipd_patient_value eq ${cleanId}&$orderby=createdon desc&$top=1&$select=ipd_patientcode,ipd_visitbu,ipd_bedname,ipd_doctorname,ipd_visitclassification,ipd_effectiveclass,ipd_actualclass,ipd_examinationdate,ipd_accommodationstartdate,ipd_accommodationenddate`
+                        );
+                        visit = visits.entities?.[0] || null;
+                    } catch (visitError) {
+                        console.warn("Latest visit lookup failed:", visitError);
+                    }
+                }
+
+                document.getElementById("patientDrawerHeader").classList.toggle("credit", isAmbulance);
+
+                if (isAmbulance) {
+                    const displayName = patient.vrt_patientenname || patient.vrt_patientarname || "Credit Patient";
+                    document.getElementById("patientDrawerName").innerText = displayName;
+                    document.getElementById("patientDrawerID").innerText = `Credit Patient • ${patient.vrt_patientcode || patient.vrt_externalprimarykey || cleanId}`;
+
+                    let ageDisplay = 'N/A';
+                    if (patient.vrt_dateofbirth) {
+                        ageDisplay = Math.floor((Date.now() - new Date(patient.vrt_dateofbirth)) / 31557600000) + " yrs";
+                    }
+
+                    const content = `
+                        <div class="info-section-card" style="background:var(--green-100); border-color:var(--green-200);">
+                            <div class="info-section-title" style="color:var(--green-600);"><i class="fa-solid fa-id-card" style="margin-right:6px;"></i>Patient Identity</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Patient Code</label><div class="value">${patient.vrt_patientcode || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Age / Gender</label><div class="value">${ageDisplay} / ${patient.vrt_genderenname || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Phone</label><div class="value">${patient.vrt_patientphone || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Nationality</label><div class="value">${patient.vrt_nationalityenname || 'N/A'}</div></div>
+                            </div>
+                        </div>
+                        <div class="info-section-card" style="background:#f0fdf4; border-color:#bbf7d0;">
+                            <div class="info-section-title" style="color:#166534;"><i class="fa-solid fa-wallet" style="margin-right:6px;"></i>Financial Summary</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Amount Due</label><div class="value">${patient.vrt_amountdue ?? 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Amount Paid</label><div class="value" style="color:green;">${patient.vrt_amountpaid ?? 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Balance</label><div class="value" style="color:red;">${patient.vrt_balanceamount ?? 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Wallet</label><div class="value">${patient.vrt_wallet ?? 'N/A'}</div></div>
+                            </div>
+                        </div>
+                        <div class="info-section-card" style="background:#f8fafc; border-color:#e2e8f0;">
+                            <div class="info-section-title" style="color:#475569;"><i class="fa-solid fa-truck-medical" style="margin-right:6px;"></i>Visit Details</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Invoice Code</label><div class="value">${patient.vrt_invoicecode || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Arrival</label><div class="value">${formatDateTime(patient.vrt_arrivaldatetime)}</div></div>
+                                <div class="patient-info-item"><label>Discharge</label><div class="value">${formatDateTime(patient.vrt_dischargedate)}</div></div>
+                                <div class="patient-info-item"><label>Main Specialty</label><div class="value">${patient.vrt_mainspecialityenname || 'N/A'}</div></div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById("patientDetailsContent").innerHTML = content;
+                } else {
+                    const pCode = patient.ipd_patientcode || (visit && visit.ipd_patientcode) || "";
+                    document.getElementById("patientDrawerName").innerText = patient.ipd_patientname || "Unknown Patient";
+                    document.getElementById("patientDrawerID").innerText = pCode ? `Cash Patient • ${pCode}` : `Patient ID: N/A`;
+
+                    const content = `
+                        <div class="info-section-card" style="background:var(--gold-100); border-color:var(--gold-200);">
+                            <div class="info-section-title" style="color:var(--gold-600);"><i class="fa-solid fa-id-card" style="margin-right:6px;"></i>Patient Identity</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Patient Code</label><div class="value">${pCode || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Age / Gender</label><div class="value">${patient.ipd_age || 'N/A'} years / ${patient.ipd_gender || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Phone</label><div class="value">${patient.ipd_phonenumber || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Patient BU</label><div class="value">${patient.ipd_patientbu || 'N/A'}</div></div>
+                                <div class="patient-info-item" style="grid-column: span 2;"><label>Address</label><div class="value">${patient.ipd_address || 'N/A'}</div></div>
+                            </div>
+                        </div>
+                        <div class="info-section-card" style="background:#f8fafc; border-color:#e2e8f0;">
+                            <div class="info-section-title" style="color:#475569;"><i class="fa-solid fa-hospital" style="margin-right:6px;"></i>Visit Details</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item" style="grid-column: span 2;"><label>Latest Visit</label><div class="value">${visit ? (visit.ipd_visitbu || visit.ipd_visitid || 'N/A') : 'No visit linked'}</div></div>
+                                <div class="patient-info-item"><label>Visit Class</label><div class="value">${visit?.ipd_visitclassification || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Effective Class</label><div class="value">${visit?.ipd_effectiveclass || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Actual Class</label><div class="value">${visit?.ipd_actualclass || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Bed</label><div class="value">${visit?.ipd_bedname || 'N/A'}</div></div>
+                            </div>
+                        </div>
+                        <div class="info-section-card" style="background:#fffbeb; border-color:#fde68a;">
+                            <div class="info-section-title" style="color:#b45309;"><i class="fa-solid fa-calendar-check" style="margin-right:6px;"></i>Care Team &amp; Timeline</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item" style="grid-column: span 2;"><label>Doctor</label><div class="value">${visit?.ipd_doctorname || 'N/A'}</div></div>
+                                <div class="patient-info-item"><label>Examination</label><div class="value">${formatDateTime(visit?.ipd_examinationdate)}</div></div>
+                                <div class="patient-info-item"><label>Admission</label><div class="value">${formatDateTime(visit?.ipd_accommodationstartdate)}</div></div>
+                                <div class="patient-info-item" style="grid-column: span 2;"><label>Discharge</label><div class="value">${formatDateTime(visit?.ipd_accommodationenddate)}</div></div>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById("patientDetailsContent").innerHTML = content;
+                }
+            } catch (e) {
+                console.error("Patient fetch error:", e);
+                document.getElementById("patientDetailsContent").innerHTML = `
+                    <div style="text-align:center; padding:40px; color:var(--alert-red);">
+                        <strong>Error loading patient details</strong><br>
+                        <span style="font-size:12px;">${e.message}</span>
+                    </div>
+                `;
+            }
+        }
+
+        function closePatientDrawer() {
+            document.getElementById("patientDrawer").classList.remove("open");
+            document.getElementById("patientDrawerOverlay").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("patientDrawerOverlay").style.display = "none";
+            }, 300);
+        }
+
+
+
+
+        function updateStats() {
+            const list = ALL_ALERTS || [];
+            const active = list.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) !== Number(STATUS.RESOLVED));
+
+            // Categorize by mapping labels to categories (Robust against ID mismatches)
+            const critical = active.filter(a => {
+                const id = Number(getAlertValue(a, ALERT_FIELDS.type));
+                const label = (TYPE_MAP[id]?.label || a[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || a["hc_alerttype@OData.Community.Display.V1.FormattedValue"] || "").toLowerCase();
+                return label.includes("ambulance") || id === 122990001;
+            });
+
+            const warning = active.filter(a => {
+                const id = Number(getAlertValue(a, ALERT_FIELDS.type));
+                const label = (TYPE_MAP[id]?.label || a[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || a["hc_alerttype@OData.Community.Display.V1.FormattedValue"] || "").toLowerCase();
+                // "Note" is treated like other non-ambulance clinical alerts.
+                return label.includes("doctor") || label.includes("note");
+            });
+
+            const newAlerts = active.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) === Number(STATUS.NEW));
+            const creditAlerts = active.filter(a => isAlertCreditPatient(a));
+
+            document.getElementById("countCritical").innerText = critical.length;
+            document.getElementById("countWarning").innerText = warning.length;
+            document.getElementById("countNew").innerText = newAlerts.length;
+            document.getElementById("countCredit").innerText = creditAlerts.length;
+        }
+
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initCustomDropdown("typeFilter", [
+                { value: "all", text: "Every Service Type" },
+                { value: "122990001", text: "Ambulance" },
+                { value: "122990000", text: "Doctor Visit" },
+                { value: "122990002", text: "Note" }
+            ], "Every Service Type");
+            setSelectVal("typeFilter", "all");
+
+            initCustomDropdown("patientTypeFilter", [
+                { value: "all", text: "Cash & Credit" },
+                { value: "cash", text: "Cash Patients" },
+                { value: "credit", text: "Credit Patients" }
+            ], "Cash & Credit");
+            setSelectVal("patientTypeFilter", "all");
+
+            initCustomDropdown("statusFilter", [
+                { value: "all", text: "Every Alert Status" },
+                { value: "122990000", text: "New / Unacknowledged" },
+                { value: "122990001", text: "Action Required" },
+                { value: "122990002", text: "Resolved / Closed" }
+            ], "Every Alert Status");
+            setSelectVal("statusFilter", "all");
+
+            initCustomDropdown("editStatus", [
+                { value: "122990000", text: "New / Unacknowledged" },
+                { value: "122990001", text: "Action Required / In-Progress" },
+                { value: "122990002", text: "Resolved / Closed" }
+            ], "New / Unacknowledged");
+            setSelectVal("editStatus", "122990000");
+
+            ["typeFilter", "patientTypeFilter", "statusFilter"].forEach(id => {
+                document.getElementById(id).addEventListener("change", applyFilters);
+            });
+
+            loadAlerts();
+        });
+
+        // --- Custom Dropdown Helpers (matches Patient Portal / Nursing Shift Handover / Doctor Follow-up) ---
+        const CUSTOM_SELECT_DATA = {};
+
+        function initCustomDropdown(id, options, placeholder) {
+            CUSTOM_SELECT_DATA[id] = { options: options, placeholder: placeholder, selectedValue: "" };
+            rebuildCustomOptions(id, options);
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = placeholder;
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) hiddenInput.value = "";
+        }
+
+        function rebuildCustomOptions(id, options) {
+            const list = document.getElementById(`cs_opts_${id}`);
+            if (!list) return;
+
+            const selectedVal = CUSTOM_SELECT_DATA[id]?.selectedValue;
+            let html = "";
+            if (options.length === 0) {
+                html = `<div class="custom-option no-results">No results found</div>`;
+            } else {
+                html = options.map(opt => {
+                    const isSel = opt.value === selectedVal;
+                    const css = `custom-option${isSel ? ' selected' : ''}`;
+                    const safeText = opt.text.replace(/"/g, '&quot;');
+                    return `<div class="${css}" data-val="${opt.value}" data-text="${safeText}">${safeText}</div>`;
+                }).join('');
+            }
+            list.innerHTML = html;
+
+            if (!list.dataset.delegated) {
+                list.dataset.delegated = "true";
+                list.addEventListener("click", (e) => {
+                    const optDiv = e.target.closest(".custom-option");
+                    if (!optDiv || optDiv.classList.contains("no-results")) return;
+                    const val = optDiv.getAttribute("data-val") || "";
+                    const txt = optDiv.getAttribute("data-text") || "";
+                    selectCustomOption(id, val, txt);
+                });
+            }
+        }
+
+        function selectCustomOption(id, value, text) {
+            if (CUSTOM_SELECT_DATA[id]) CUSTOM_SELECT_DATA[id].selectedValue = value;
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) {
+                hiddenInput.value = value;
+                hiddenInput.dispatchEvent(new Event("change"));
+            }
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = text;
+            closeCustomDropdown(id);
+        }
+
+        function toggleCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (!container || container.classList.contains("is-disabled")) return;
+            const isActive = container.classList.contains("active");
+            closeAllCustomDropdowns();
+            if (!isActive) container.classList.add("active");
+        }
+
+        function closeCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (container) container.classList.remove("active");
+        }
+
+        function closeAllCustomDropdowns() {
+            document.querySelectorAll(".custom-select-container").forEach(el => el.classList.remove("active"));
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".custom-select-container")) closeAllCustomDropdowns();
+        });
+
+        function setSelectVal(id, val) {
+            const hiddenInput = document.getElementById(id);
+            if (!hiddenInput) return;
+            const cleanedVal = (val || "").toString();
+            hiddenInput.value = cleanedVal;
+
+            if (CUSTOM_SELECT_DATA[id]) {
+                CUSTOM_SELECT_DATA[id].selectedValue = cleanedVal;
+                const matchedOpt = CUSTOM_SELECT_DATA[id].options.find(o => o.value.toString() === cleanedVal);
+                const text = matchedOpt ? matchedOpt.text : (CUSTOM_SELECT_DATA[id].placeholder || "—");
+                const valSpan = document.getElementById(`cs_val_${id}`);
+                if (valSpan) valSpan.textContent = text;
+                rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id].options);
+            }
+        }
+    </script>
+</body>
+
+</html>

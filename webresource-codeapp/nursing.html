@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nursing Shift Handover | Ultimate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── Design tokens ported verbatim from the code app's theme.css ── */
+        :root {
+            --gold-600: #2B160A;
+            --gold-500: #A5845B;
+            --gold-400: #F0C893;
+            --gold-300: #DFC6A9;
+            --gold-200: #E6DBCD;
+            --gold-100: #F8E5CA;
+            --gold-50: #FBF8F5;
+            --green-600: #2E372D;
+            --green-500: #49604C;
+            --green-400: #A3B189;
+            --green-300: #A4A996;
+            --green-200: #D0DECE;
+            --green-100: #F6F7F0;
+            --primary: var(--gold-500);
+            --primary-dark: var(--gold-600);
+            --primary-light: var(--gold-50);
+            --secondary: var(--green-500);
+            --accent: var(--gold-400);
+            --bg: #F7F4EE;
+            --card-bg: #ffffff;
+            --text-main: #211C1E;
+            --text-muted: #7A6F66;
+            --border: #E8E0D3;
+            --border-hover: #D8CBB4;
+            --surface-hover: #FBF8F2;
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(33, 28, 30, 0.06);
+            --shadow-md: 0 4px 12px rgba(33, 28, 30, 0.07);
+            --shadow-lg: 0 12px 32px rgba(33, 28, 30, 0.12);
+            --shadow-gold: 0 6px 20px rgba(165, 132, 91, 0.22);
+            --gold-gradient: linear-gradient(135deg, #A5845B, #F0C893);
+            --green-gradient: linear-gradient(135deg, #2E372D, #49604C);
+            --grad-card: linear-gradient(180deg, #FFFFFF 0%, #F9F3ED 100%);
+            --alert-red: #B23A3A;
+            --alert-red-light: rgba(178, 58, 58, 0.10);
+            --warning: #92400E;
+            --warning-bg: rgba(201, 138, 30, 0.12);
+            --success: #49604C;
+            --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --sans: 'Outfit', -apple-system, sans-serif;
+            --body: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; font-family: var(--body); }
+        html, body { overflow-x: hidden; }
+        body {
+            margin: 0; padding: 24px;
+            background:
+                radial-gradient(circle at 6% -8%, rgba(160, 133, 97, 0.10), transparent 42%),
+                radial-gradient(circle at 100% 0%, rgba(73, 96, 76, 0.07), transparent 38%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 { margin: 0; font-weight: 700; font-family: var(--sans); }
+        .btn, label, .badge, th, .form-section-header, .header-title h1 { font-family: var(--sans); }
+        img, svg { max-width: 100%; }
+        @keyframes contentFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @keyframes selectFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes dtf-fade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes dtf-pop { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: scale(1); } }
+
+        .app-container { max-width: 1400px; margin: 0 auto; }
+
+        /* Header */
+        .header { background: var(--gold-gradient); padding: 30px 40px; border-radius: var(--radius-lg); margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: var(--shadow-lg); color: white; gap: 24px; }
+        .header-title { flex-shrink: 0; }
+        .header-title h1 { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+        .header-title p { color: rgba(255, 255, 255, 0.85); font-size: 14px; margin-top: 4px; }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+        .search-wrapper { position: relative; flex-grow: 1; min-width: 220px; }
+        .search-input, #search { width: 100%; padding: 12px 16px 12px 36px; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 14px; outline: none; background: #fff; color: var(--text-main); }
+        .search-input:focus, #search:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--primary) !important; font-size: 14px; }
+
+        .btn { padding: 12px 24px; border-radius: 999px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; justify-content: center; min-height: 44px; min-width: 44px; touch-action: manipulation; }
+        .btn-header { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-header:hover { background: rgba(255,255,255,0.3); }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(160, 133, 97, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+        .btn-primary:active { transform: scale(0.97); }
+        .btn-secondary { background: white; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--gold-50); }
+        .btn[disabled] { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+        .btn-close { background: none; border: none; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--text-muted); min-width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+        .btn-close:hover { color: var(--primary); background: rgba(160, 133, 97, 0.12); }
+        .btn-alert-trigger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; padding: 8px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--sans);justify-content: center;}
+        .btn-alert-trigger:hover { background: #fecaca; transform: translateY(-1px); }
+        .btn-alert-trigger:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* Content card + table */
+        .content-card { background: var(--grad-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; animation: contentFadeIn 0.4s var(--ds-ease); }
+        .content-card-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--border); }
+        .content-card-toolbar .result-count, #handoverResultCount { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+        .table-empty-icon { font-size: 24px; opacity: 0.3; margin-bottom: 12px; }
+        .table-container { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-container::-webkit-scrollbar { height: 6px; }
+        .table-container::-webkit-scrollbar-track { background: var(--gold-50); }
+        .table-container::-webkit-scrollbar-thumb { background: var(--gold-300); border-radius: 3px; }
+
+        table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        th { background: var(--gold-50); text-align: left; padding: 13px 24px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-dark); border-bottom: 2px solid var(--gold-200); white-space: nowrap; }
+        td { padding: 15px 24px; border-bottom: 1px solid var(--gold-50); font-size: 13px; color: var(--text-main); vertical-align: middle; }
+        tbody tr { cursor: pointer; transition: background .15s; }
+        #handoverData tr:nth-child(even) { background: rgba(160, 133, 97, 0.045); }
+        #handoverData tr:hover { background: var(--gold-50); box-shadow: inset 4px 0 0 var(--primary); }
+        tr:last-child td { border-bottom: none; }
+        .wrap-cell { white-space: normal; }
+        .skel { height: 13px; border-radius: 4px; background: linear-gradient(90deg, #f0ebe4 25%, #e6dfd6 50%, #f0ebe4 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
+
+        /* Badges */
+        .badge { padding: 6px 16px; border-radius: 99px; font-size: 11px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 5px; letter-spacing: 0.02em; }
+        .badge i { font-size: 9px; opacity: .85; }
+        .badge-id, .badge-nurse { background: var(--gold-100); color: var(--gold-600); }
+        .badge-patient { background: var(--green-100); color: var(--green-600); border: 1px solid rgba(46, 55, 45, 0.1); }
+        .badge-care, .badge-doctor { background: var(--green-100); color: var(--green-600); border: 1px solid rgba(46, 55, 45, 0.1); }
+        .badge-alert { background: var(--alert-red-light); color: var(--alert-red); }
+
+        /* Pagination */
+        .content-card.pagination-card { margin-top: 14px; }
+        .content-card.pagination-card > .pagination { border-top: none; }
+        .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--border); }
+        .pagination-summary { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+        .pagination-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+        .pagination-nav::-webkit-scrollbar { display: none; }
+        .pagination-btn { flex: 0 0 auto; min-width: 34px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--text-main); font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .pagination-btn:hover:not(:disabled):not(.active) { background: var(--gold-50); border-color: var(--gold-300); }
+        .pagination-btn.active { background: var(--gold-gradient); border-color: transparent; color: #fff; box-shadow: var(--shadow-sm); cursor: default; }
+        .pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .pagination-gap { padding: 0 2px; color: var(--text-muted); font-weight: 700; user-select: none; }
+
+        /* Forms — 3-column grid (NursingHandoverPortal.css) */
+        #editView { display: none; }
+        .form-container { display: flex; flex-direction: column; gap: 24px; margin-bottom: 24px; }
+        .form-section-card { background: var(--grad-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 32px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s var(--ds-ease), border-color 0.2s var(--ds-ease); }
+        .form-section-card:hover { box-shadow: var(--shadow-md); border-color: var(--gold-400); }
+        .form-section-header { font-size: 15.5px; font-weight: 700; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--border); color: var(--text-main); display: flex; align-items: center; gap: 12px; }
+        .form-section-header i:first-child { width: 32px; height: 32px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--gold-100); color: var(--primary-dark); border-radius: var(--radius-md); font-size: 14px; }
+        .form-section-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .field { display: flex; flex-direction: column; gap: 8px; }
+        .field.span-2 { grid-column: span 2; }
+        .field.span-3 { grid-column: span 3; }
+        label { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-left: 4px; }
+        .required-mark { color: var(--alert-red); margin-left: 2px; }
+        /* Match the code app: the "*" only shows while the field is editable — on an
+           existing record the assignment fields lock and the mark disappears. */
+        .field:has(> input:disabled) .required-mark,
+        .field:has(> input:read-only) .required-mark,
+        .field:has(> textarea:disabled) .required-mark,
+        .field:has(> .custom-select-container.is-disabled) .required-mark,
+        .field:has(> .dtf-container.is-disabled) .required-mark { display: none; }
+        input, select, textarea { width: 100%; max-width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 16px; background: #fcfcfc; outline: none; font-family: inherit; -webkit-appearance: none; min-height: 44px; }
+        textarea { min-height: 88px; font-family: inherit; }
+        input[type="date"], input[type="datetime-local"] { -webkit-appearance: auto; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--primary-light); }
+        input:disabled, select:disabled, textarea:disabled { background: var(--gold-50); color: var(--text-muted); cursor: not-allowed; opacity: 0.65; }
+        input:read-only, textarea:read-only { background: var(--gold-50); color: var(--text-muted); opacity: 0.65; }
+        input.field-invalid, select.field-invalid, textarea.field-invalid, .custom-select-trigger.field-invalid { border-color: var(--alert-red) !important; }
+        input.field-invalid:focus, textarea.field-invalid:focus, .custom-select-container.active .custom-select-trigger.field-invalid { box-shadow: 0 0 0 4px var(--alert-red-light) !important; }
+        .field-error-text { display: flex; align-items: center; gap: 5px; color: var(--alert-red); font-size: 11.5px; font-weight: 600; margin-top: 6px; }
+
+        .bottom-actions-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
+        .bottom-actions-card button { padding-left: 48px; padding-right: 48px; }
+
+        /* Doctor Orders alert card */
+        .doctor-orders { background: #fff7ed; border: 1px solid #ffedd5; border-left: 4px solid #f97316; padding: 24px; border-radius: var(--radius-md); margin-bottom: 24px; }
+        .doctor-orders h4 { color: #9a3412; font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .doctor-orders > div { line-height: 1.6; }
+
+        /* Clinical access groups */
+        .clinical-access-group { grid-column: span 1; background: var(--gold-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .clinical-access-group h5 { margin: 0 0 4px 0; font-size: 13px; font-weight: 700; color: var(--secondary); border-bottom: 1px dashed var(--border); padding-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .clinical-access-group.span-3 { grid-column: span 3; }
+        .extra-device-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+        /* Vitals table */
+        .vitals-table { font-size: 12px; border-collapse: separate; border-spacing: 0; width: 100%; }
+        .vitals-table th { padding: 12px 8px; text-align: center; }
+        .vitals-table td { padding: 8px; text-align: center; }
+        .vitals-table input { width: 100%; min-width: 45px; padding: 6px 4px; border-radius: 4px; text-align: center; font-size: 12px; min-height: unset; border: 1px solid transparent; background: transparent; }
+        .vitals-table input:focus { border-color: var(--primary); background: white; box-shadow: none; }
+        .alert-input { background: var(--alert-red-light) !important; color: var(--alert-red) !important; border: 1px solid var(--alert-red) !important; font-weight: 700; }
+        .vitals-table th:first-child, .vitals-table td:first-child:not([colspan]) { position: sticky; left: 0; background: var(--gold-50); z-index: 10; border-right: 1.5px solid var(--border); box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05); }
+        .vitals-table td:first-child:not([colspan]) { background: #ffffff; font-weight: 600; }
+
+        /* Alert drawer */
+        /* Closed drawer/overlay are fully removed from the layout (display:none /
+           translateX + visibility) rather than parked at right:-500px — a negative
+           offset still peeks in and widens the document inside the narrow Power Apps
+           form iframe, whose viewport is wider than its visible area. */
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); z-index: 10000; display: none; }
+        .drawer-overlay.open { display: block; }
+        .drawer { position: fixed; top: 0; right: 0; width: min(500px, 94vw); max-width: 94vw; height: 100%; background: white; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1); z-index: 10001; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.4s; }
+        .drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .drawer-header { padding: 14px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #fff5f5; }
+        .drawer-header h2 { font-size: 17px; }
+        .drawer-body { padding: 20px 24px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .drawer-footer { padding: 12px 24px; border-top: 1px solid var(--border); display: flex; gap: 12px; }
+        .drawer-footer .btn { min-height: 40px; padding: 8px 16px; font-size: 13px; }
+
+        /* Custom searchable dropdown */
+        .custom-select-container { position: relative; width: 100%; }
+        .custom-select-trigger { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 14px; background: var(--card-bg); color: var(--text-main); cursor: pointer; transition: all .18s; user-select: none; box-sizing: border-box; min-height: 44px; }
+        .custom-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; min-width: 0; text-align: left; margin-right: 8px; }
+        .custom-select-trigger:hover { border-color: var(--primary); }
+        .custom-select-container.active .custom-select-trigger { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+        .custom-select-trigger i { font-size: 10px; color: var(--text-muted); transition: transform .2s ease; }
+        .custom-select-container.active .custom-select-trigger i { transform: rotate(180deg); }
+        .custom-select-container.is-disabled { pointer-events: none; opacity: 0.65; }
+        .custom-select-container.is-disabled .custom-select-trigger { background: var(--gold-50); color: var(--text-muted); cursor: not-allowed; border-color: var(--border) !important; }
+        .custom-select-container.is-disabled .custom-select-trigger i { display: none; }
+        .custom-dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 1000; margin-top: 5px; display: none; flex-direction: column; overflow: hidden; animation: selectFadeIn .15s ease; }
+        .custom-select-container.active .custom-dropdown-menu { display: flex; }
+        .custom-search-wrap { position: relative; padding: 8px; border-bottom: 1px solid var(--border); background: #faf6f0; }
+        .custom-select-search { width: 100%; padding: 8px 12px 8px 34px !important; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; outline: none; box-sizing: border-box; background: white; min-height: unset !important; }
+        .custom-select-search:focus { border-color: var(--primary); }
+        .select-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--text-muted); pointer-events: none; }
+        .custom-options-list { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .custom-option { padding: 9px 12px; font-size: 12px; cursor: pointer; transition: background .12s; color: var(--text-main); }
+        .custom-option:hover { background: #faf6f0; color: var(--primary); }
+        .custom-option.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .custom-option.no-results { color: var(--text-muted); text-align: center; padding: 14px; cursor: default; }
+
+        /* In-page date picker (ported from the code app's DateTimeField) */
+        .dtf-container { position: relative; width: 100%; }
+        .dtf-trigger { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 14px; background: var(--card-bg); color: var(--text-main); cursor: pointer; transition: border-color .18s var(--ds-ease), box-shadow .18s var(--ds-ease), background .18s var(--ds-ease); user-select: none; box-sizing: border-box; min-height: 44px; }
+        .dtf-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; text-align: left; }
+        .dtf-trigger:not(.is-empty) span { color: var(--primary-dark); font-weight: 600; }
+        .dtf-trigger.is-empty span { color: var(--text-muted); }
+        .dtf-trigger i { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+        .dtf-trigger:hover { border-color: var(--primary); }
+        .dtf-trigger.active { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+        .dtf-trigger.field-invalid { border-color: var(--alert-red) !important; }
+        .dtf-container.is-disabled { pointer-events: none; opacity: 0.65; }
+        .dtf-overlay { position: fixed; inset: 0; background: rgba(45, 36, 30, 0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 20000; display: none; align-items: center; justify-content: center; padding: 16px; animation: dtf-fade 0.2s var(--ds-ease); }
+        .dtf-overlay.open { display: flex; }
+        .dtf-popup { width: min(94vw, 336px); max-height: min(88vh, 520px); overflow-y: auto; box-sizing: border-box; padding: 16px; background: var(--grad-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); animation: dtf-pop 0.25s var(--ds-ease); }
+        .dtf-head { display: flex; align-items: center; gap: 2px; margin-bottom: 8px; }
+        .dtf-title { flex: 1; text-align: center; font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dtf-nav { flex-shrink: 0; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font-size: 11px; cursor: pointer; }
+        .dtf-nav:hover { background: var(--gold-50); color: var(--primary); }
+        .dtf-weekdays, .dtf-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+        .dtf-weekdays { margin-bottom: 4px; }
+        .dtf-weekdays span { text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+        .dtf-day { aspect-ratio: 1 / 1; min-height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-main); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+        .dtf-day:hover:not(:disabled) { background: var(--gold-50); color: var(--primary); }
+        .dtf-day.outside { color: var(--text-muted); opacity: .55; }
+        .dtf-day.today { box-shadow: inset 0 0 0 1.5px var(--gold-300); font-weight: 700; }
+        .dtf-day.selected { background: var(--gold-gradient); color: white; font-weight: 700; box-shadow: var(--shadow-sm); }
+        .dtf-day:disabled { opacity: .3; cursor: not-allowed; }
+        .dtf-time { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+        .dtf-time-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+        .dtf-spin { display: flex; flex-direction: column; align-items: center; }
+        .dtf-time-input { width: 46px; min-height: unset !important; padding: 4px 0 !important; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fdfaf6; text-align: center; font-family: var(--mono); font-size: 13px !important; font-weight: 600; color: var(--text-main); }
+        .dtf-colon { font-weight: 700; color: var(--text-muted); }
+        .dtf-period { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+        .dtf-period-btn { padding: 3px 10px; border: none; background: #fdfaf6; color: var(--text-muted); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+        .dtf-period-btn + .dtf-period-btn { border-top: 1px solid var(--border); }
+        .dtf-period-btn.selected { background: var(--gold-gradient); color: white; }
+        .dtf-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+        .dtf-link { padding: 5px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+        .dtf-link:hover { background: var(--gold-50); color: var(--primary); }
+        .dtf-link + .dtf-done { margin-left: auto; }
+        .dtf-done { padding: 6px 16px; border: none; border-radius: var(--radius-sm); background: var(--gold-gradient); color: white; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm); }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: var(--text-main); color: white; padding: 10px 20px; border-radius: 99px; font-size: 12px; font-weight: 600; z-index: 30000; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 8px; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+        .toast.toast-show { transform: translateX(-50%) translateY(0); }
+        .toast.toast-success { background: var(--green-600); }
+        .toast.toast-error { background: var(--alert-red); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .form-section-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .field.span-3, .clinical-access-group.span-3 { grid-column: span 2 !important; }
+            .extra-device-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 1024px) {
+            body { padding: 12px; }
+            .header { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+            .header-title h1 { font-size: 20px; }
+            .header-actions { flex-direction: column; width: 100%; gap: 8px; }
+            .header-actions .btn, .header-actions .btn-alert-trigger { width: 100%; }
+            .search-wrapper { width: 100%; }
+            .form-section-card { padding: 20px; }
+            .form-section-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+            .field.span-2, .field.span-3, .clinical-access-group, .clinical-access-group.span-3 { grid-column: span 1 !important; }
+            .extra-device-grid { grid-template-columns: 1fr; gap: 12px; }
+
+            #handoverTable, #handoverTable thead, #handoverTable tbody, #handoverTable th, #handoverTable td, #handoverTable tr { display: block; }
+            #handoverTable thead { display: none; }
+            #handoverTable tr { border: 1px solid var(--border); border-radius: var(--radius-lg); margin: 10px 12px !important; padding: 4px 16px !important; background: var(--card-bg); box-shadow: var(--shadow-sm); overflow: hidden; }
+            #handoverData tr:nth-child(even) { background: var(--card-bg); }
+            #handoverTable td { border-bottom: none; padding: 11px 0; font-size: 14px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px; }
+            #handoverTable td + td { border-top: 1px solid var(--border); }
+            #handoverTable td::before { content: attr(data-label); font-weight: 700; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+            #handoverTable td[colspan] { display: block; text-align: center; padding: 32px 16px; }
+            #handoverTable td[colspan]::before { display: none; }
+
+            .vitals-section-card { position: relative; }
+            .vitals-table input { min-width: 56px !important; height: 38px; font-size: 16px !important; }
+            .doctor-orders { padding: 16px; }
+            .bottom-actions-card { flex-direction: column; padding: 16px; gap: 10px; }
+            .bottom-actions-card button { width: 100%; padding-left: 16px; padding-right: 16px; }
+            /* Manual Clinical Alert: on a narrow viewport the full-height side
+               drawer leaves a big dead white gap between the fields and the
+               footer, and its buttons can sit under the portal bottom-nav.
+               Turn it into a centered modal card that hugs its content. */
+            .drawer {
+                top: 50%; left: 50%; right: auto;
+                width: min(94vw, 440px); max-width: min(94vw, 440px);
+                height: auto; max-height: 85vh; overflow: hidden;
+                border-radius: var(--radius-xl);
+                transform: translate(-50%, -50%) scale(0.96);
+                transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.28s;
+            }
+            .drawer.open { transform: translate(-50%, -50%) scale(1); transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
+            .drawer-header { border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+            .drawer-body { flex: 0 1 auto; }
+            .drawer-footer { flex-direction: column; }
+            .drawer-footer button { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .form-section-card { padding: 16px; border-radius: var(--radius-md); }
+            .content-card { border-radius: var(--radius-md); }
+            .pagination { padding: 12px 14px; justify-content: center; }
+            .pagination-summary { width: 100%; text-align: center; }
+            .pagination-nav { justify-content: center; }
+            .dtf-popup { width: min(96vw, 336px); padding: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+    </style>
+    <script src="hc_PortalNav"></script>
+</head>
+
+<body data-portal="nursing">
+    <div class="app-container">
+        <div id="listView">
+            <header class="header">
+                <div class="header-title">
+                    <h1><i class="fa-solid fa-hospital" style="color: #fff;"></i> Nursing Shift Handover</h1>
+                    <p>Clinical coordination & continuity of care</p>
+                </div>
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search" class="search-input" placeholder="Search by patient or shift ID..." onkeyup="filterHandovers()">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-header" id="refreshBtn" onclick="loadHandovers()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                </div>
+            </header>
+
+            <div class="content-card">
+                <div class="content-card-toolbar">
+                    <div class="result-count" id="handoverResultCount">Loading handovers…</div>
+                </div>
+                <div class="table-container">
+                    <table class="records-table" id="handoverTable">
+                        <thead>
+                            <tr><th>Shift ID</th><th>Care Team</th><th>Patient</th><th>Level of Care</th><th>Timeline</th></tr>
+                        </thead>
+                        <tbody id="handoverData">
+                            <tr><td colspan="5" style="padding:20px 24px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:65%;"></div><div class="skel" style="width:42%;"></div></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card pagination-card" id="nhpPaginationCard" style="display:none;">
+                <div class="pagination">
+                    <span class="pagination-summary" id="nhpPaginationSummary"></span>
+                    <div class="pagination-nav" id="nhpPaginationNav"></div>
+                </div>
+            </div>
+            <div id="debugPanel"></div>
+        </div>
+
+        <div id="editView">
+            <button type="button" class="btn btn-secondary" style="margin-bottom:20px;" onclick="toggleView(false)">
+                <i class="fa-solid fa-arrow-left"></i> Back to Portal
+            </button>
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="editHeader"><i class="fa-solid fa-file-medical" style="color: #fff;"></i> New Handover</h1>
+                    <p id="editSub">Clinical Documentation &amp; Transition</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-alert-trigger" id="alertTriggerBtn" onclick="openAlertModal()"><i class="fa-solid fa-triangle-exclamation"></i> Initiate Alert</button>
+                </div>
+            </header>
+
+            <input type="hidden" id="recordId">
+
+            <div class="doctor-orders" id="doctorOrdersBox" style="display:none; margin-bottom: 24px;">
+                <h4><i class="fa-solid fa-user-doctor"></i> Active Medical Orders / Clinical Decision</h4>
+                <div id="doctorOrdersContent">No active doctor orders.</div>
+            </div>
+
+            <div class="form-container">
+                <div class="form-section-card">
+                    <div class="form-section-header"><i class="fa-solid fa-id-card"></i> Shift Identification</div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Shift Reference ID</label>
+                            <input type="text" id="hc_shiftid" readonly style="background: #FBF8F5; font-family: monospace;">
+                        </div>
+                        <div class="field date-card-field">
+                            <label>Documentation Date</label>
+                            <div class="dtf-container" id="dtf_hc_documentationdate" data-dtf-mode="date">
+                                <div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_documentationdate')" onkeydown="dtfKey(event,'hc_documentationdate')">
+                                    <span id="dtf_val_hc_documentationdate">Select date</span>
+                                    <i class="fa-solid fa-calendar"></i>
+                                </div>
+                                <input type="hidden" id="hc_documentationdate" value="">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Patient Registry</label>
+                            <div class="custom-select-container" id="cs_hc_ipd_patient">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_ipd_patient')">
+                                    <span id="cs_val_hc_ipd_patient">-- Choose Patient --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_ipd_patient">
+                                    <div class="custom-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'hc_ipd_patient')" placeholder="Search patient...">
+                                    </div>
+                                    <div class="custom-options-list" id="cs_opts_hc_ipd_patient"></div>
+                                </div>
+                                <input type="hidden" id="hc_ipd_patient" value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-section-header"><i class="fa-solid fa-user-nurse"></i> Care Team</div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Assigned Nurse <span class="required-mark">*</span></label>
+                            <div class="custom-select-container" id="cs_hc_assignednurse">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_assignednurse')">
+                                    <span id="cs_val_hc_assignednurse">-- Select Nurse --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_assignednurse">
+                                    <div class="custom-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'hc_assignednurse')" placeholder="Search by name or email...">
+                                    </div>
+                                    <div class="custom-options-list" id="cs_opts_hc_assignednurse"></div>
+                                </div>
+                                <input type="hidden" id="hc_assignednurse" value="">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Handover From</label>
+                            <div class="custom-select-container" id="cs_hc_handoverfrom">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_handoverfrom')">
+                                    <span id="cs_val_hc_handoverfrom">-- Select Nurse --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_handoverfrom">
+                                    <div class="custom-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'hc_handoverfrom')" placeholder="Search by name or email...">
+                                    </div>
+                                    <div class="custom-options-list" id="cs_opts_hc_handoverfrom"></div>
+                                </div>
+                                <input type="hidden" id="hc_handoverfrom" value="">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Level of Care <span class="required-mark">*</span></label>
+                            <div class="custom-select-container" id="cs_hc_levelofcare">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_levelofcare')">
+                                    <span id="cs_val_hc_levelofcare">-- Select Level --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_levelofcare">
+                                    <div class="custom-options-list" id="cs_opts_hc_levelofcare"></div>
+                                </div>
+                                <input type="hidden" id="hc_levelofcare" value="">
+                            </div>
+                        </div>
+                        <div class="field span-3">
+                            <label>Latest Assigned Doctor</label>
+                            <input type="text" id="hc_latestassigneddoctor" readonly style="background: #FBF8F5; color : var(--text-muted);  font-weight: 500;" placeholder="No assigned doctor">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-section-header"><i class="fa-solid fa-timeline"></i> Operational Timeline</div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Shift Start <span class="required-mark">*</span></label>
+                            <div class="dtf-container" id="dtf_hc_shiststarttime" data-dtf-mode="datetime">
+                                <div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_shiststarttime')" onkeydown="dtfKey(event,'hc_shiststarttime')">
+                                    <span id="dtf_val_hc_shiststarttime">Select date &amp; time</span>
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                                <input type="hidden" id="hc_shiststarttime" value="">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Shift End</label>
+                            <div class="dtf-container" id="dtf_hc_shiftendtime" data-dtf-mode="datetime" data-dtf-min="hc_shiststarttime">
+                                <div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_shiftendtime')" onkeydown="dtfKey(event,'hc_shiftendtime')">
+                                    <span id="dtf_val_hc_shiftendtime">Select date &amp; time</span>
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                                <input type="hidden" id="hc_shiftendtime" value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-section-header"><i class="fa-solid fa-kit-medical"></i> Clinical Access & Invasive Lines</div>
+                    <div class="form-section-fields">
+                        <div class="clinical-access-group">
+                            <h5>IV Site / Access</h5>
+                            <div class="field"><label>IV Site</label><input type="text" id="hc_cvc_site"></div>
+                            <div class="field"><label>IV Date & Time</label><div class="dtf-container" id="dtf_hc_cvc_dateinserted" data-dtf-mode="datetime"><div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_cvc_dateinserted')" onkeydown="dtfKey(event,'hc_cvc_dateinserted')"><span id="dtf_val_hc_cvc_dateinserted">Select date &amp; time</span><i class="fa-solid fa-calendar-days"></i></div><input type="hidden" id="hc_cvc_dateinserted" value=""></div></div>
+                            <div class="field"><label>IV Status</label><input type="text" id="hc_cvc_status"></div>
+                        </div>
+                        <div class="clinical-access-group">
+                            <h5>SUC Site / Access</h5>
+                            <div class="field"><label>SUC Site</label><input type="text" id="hc_suc_site"></div>
+                            <div class="field"><label>SUC Date & Time</label><div class="dtf-container" id="dtf_hc_suc_dateinserted" data-dtf-mode="datetime"><div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_suc_dateinserted')" onkeydown="dtfKey(event,'hc_suc_dateinserted')"><span id="dtf_val_hc_suc_dateinserted">Select date &amp; time</span><i class="fa-solid fa-calendar-days"></i></div><input type="hidden" id="hc_suc_dateinserted" value=""></div></div>
+                            <div class="field"><label>SUC Status</label><input type="text" id="hc_suc_status"></div>
+                        </div>
+                        <div class="clinical-access-group">
+                            <h5>TT Site / Access</h5>
+                            <div class="field"><label>TT Site</label><input type="text" id="hc_tt_site"></div>
+                            <div class="field"><label>TT Date & Time</label><div class="dtf-container" id="dtf_hc_tt_dateinserted" data-dtf-mode="datetime"><div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_tt_dateinserted')" onkeydown="dtfKey(event,'hc_tt_dateinserted')"><span id="dtf_val_hc_tt_dateinserted">Select date &amp; time</span><i class="fa-solid fa-calendar-days"></i></div><input type="hidden" id="hc_tt_dateinserted" value=""></div></div>
+                            <div class="field"><label>TT Status</label><input type="text" id="hc_tt_status"></div>
+                        </div>
+                        <div class="clinical-access-group span-3">
+                            <h5>Extra Device</h5>
+                            <div class="extra-device-grid">
+                                <div class="field"><label>Device Name</label><input type="text" id="hc_extradevicename"></div>
+                                <div class="field"><label>Device Site</label><input type="text" id="hc_extradevicesite"></div>
+                                <div class="field"><label>Date & Time</label><div class="dtf-container" id="dtf_hc_extradevicedateinserted" data-dtf-mode="datetime"><div class="dtf-trigger is-empty" role="button" tabindex="0" aria-haspopup="dialog" onclick="dtfToggle('hc_extradevicedateinserted')" onkeydown="dtfKey(event,'hc_extradevicedateinserted')"><span id="dtf_val_hc_extradevicedateinserted">Select date &amp; time</span><i class="fa-solid fa-calendar-days"></i></div><input type="hidden" id="hc_extradevicedateinserted" value=""></div></div>
+                                <div class="field"><label>Status</label><input type="text" id="hc_extradevicestatus"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-card">
+                    <div class="form-section-header"><i class="fa-solid fa-notes-medical"></i> Clinical Data</div>
+                    <div class="form-section-fields">
+                        <div class="field"><label>Total Intake (ml)</label><input type="text" id="hc_intake"></div>
+                        <div class="field"><label>Total Output (ml)</label><input type="text" id="hc_output"></div>
+                        <div class="field"><label>Pain Score (0-10)</label><input type="number" id="hc_painscore" min="0" max="10"></div>
+                        <div class="field span-3"><label>Observation Notes <span class="required-mark">*</span></label><textarea id="hc_notes" rows="3" placeholder="General shift observations..."></textarea></div>
+                        <div class="field span-3"><label>Clinical Care Plan</label><textarea id="hc_plan" rows="3" placeholder="Care plan for next shift..."></textarea></div>
+                    </div>
+                </div>
+
+                <div class="form-section-card vitals-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-chart-line"></i> Live Vitals Monitoring
+                        <span style="font-size: 11px; font-weight: normal; color: var(--text-muted); margin-left: 8px;">(Real-time Dataverse Sync)</span>
+                    </div>
+                    <div class="vitals-table-wrap">
+                        <div class="table-container">
+                            <table class="vitals-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th><th>SBP</th><th>DBP</th><th>HR</th><th>RBG</th><th>RR</th><th>SPO2</th><th>TEMP</th><th>GCS-E</th><th>GCS-M</th><th>GCS-V</th>
+                                        <th>FLAG <i class="fa-solid fa-filter" id="vitalsFilterIcon" style="cursor:pointer; margin-left:4px; font-size:10px; color:var(--text-muted);" onclick="toggleVitalsFilter()" title="Filter Flagged Only"></i></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vitalsData">
+                                    <tr><td colspan="12" style="padding: 24px; text-align: center;">Initialize shift to load vitals...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="formError" role="alert" style="display:none; color:var(--alert-red); text-align:center; margin-bottom:12px;"></div>
+
+            <div class="bottom-actions-card">
+                <button class="btn btn-primary" id="saveBtn" onclick="saveRecord()"><i class="fa-solid fa-floppy-disk"></i> <span>Save Handover Records</span></button>
+                <button class="btn btn-secondary" onclick="discardChanges()">Discard Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- shared in-page date / date-time picker (vanilla port of the code app's DateTimeField) -->
+    <div class="dtf-overlay" id="dtfOverlay" onclick="dtfClose()">
+        <div class="dtf-popup" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Choose a date">
+            <div class="dtf-head">
+                <button type="button" class="dtf-nav" onclick="dtfShiftYear(-1)" aria-label="Previous year"><i class="fa-solid fa-angles-left"></i></button>
+                <button type="button" class="dtf-nav" onclick="dtfShiftMonth(-1)" aria-label="Previous month"><i class="fa-solid fa-angle-left"></i></button>
+                <div class="dtf-title" id="dtfTitle" aria-live="polite"></div>
+                <button type="button" class="dtf-nav" onclick="dtfShiftMonth(1)" aria-label="Next month"><i class="fa-solid fa-angle-right"></i></button>
+                <button type="button" class="dtf-nav" onclick="dtfShiftYear(1)" aria-label="Next year"><i class="fa-solid fa-angles-right"></i></button>
+            </div>
+            <div class="dtf-weekdays" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div class="dtf-grid" id="dtfGrid" role="grid"></div>
+            <div class="dtf-time" id="dtfTime" style="display:none;">
+                <span class="dtf-time-label">Time</span>
+                <div class="dtf-spin">
+                    <button type="button" class="dtf-nav" onclick="dtfStepTime('hh',1)" aria-label="Hour up"><i class="fa-solid fa-angle-up"></i></button>
+                    <input class="dtf-time-input" id="dtfHour" inputmode="numeric" aria-label="Hour" oninput="dtfHourText(this.value)" onblur="dtfTimeBlur()">
+                    <button type="button" class="dtf-nav" onclick="dtfStepTime('hh',-1)" aria-label="Hour down"><i class="fa-solid fa-angle-down"></i></button>
+                </div>
+                <span class="dtf-colon">:</span>
+                <div class="dtf-spin">
+                    <button type="button" class="dtf-nav" onclick="dtfStepTime('mi',1)" aria-label="Minute up"><i class="fa-solid fa-angle-up"></i></button>
+                    <input class="dtf-time-input" id="dtfMin" inputmode="numeric" aria-label="Minute" oninput="dtfMinText(this.value)" onblur="dtfTimeBlur()">
+                    <button type="button" class="dtf-nav" onclick="dtfStepTime('mi',-1)" aria-label="Minute down"><i class="fa-solid fa-angle-down"></i></button>
+                </div>
+                <div class="dtf-period" role="group" aria-label="AM or PM">
+                    <button type="button" class="dtf-period-btn" id="dtfAM" onclick="dtfSetPeriod('AM')">AM</button>
+                    <button type="button" class="dtf-period-btn" id="dtfPM" onclick="dtfSetPeriod('PM')">PM</button>
+                </div>
+            </div>
+            <div class="dtf-foot">
+                <button type="button" class="dtf-link" onclick="dtfClear()">Clear</button>
+                <button type="button" class="dtf-link" id="dtfTodayBtn" onclick="dtfToday()">Today</button>
+                <button type="button" class="dtf-done" onclick="dtfClose()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div id="alertDrawerOverlay" class="drawer-overlay" onclick="closeAlertModal()"></div>
+    <div id="alertDrawer" class="drawer">
+        <div class="drawer-header">
+            <h2 style="color: var(--alert-red); margin:0;"><i class="fa-solid fa-triangle-exclamation"></i> Manual Clinical Alert</h2>
+            <button class="btn-secondary" style="padding:4px 8px;" onclick="closeAlertModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">This will immediately notify the clinical team via the central monitoring system.</p>
+            <div class="field" style="margin-bottom: 20px;">
+                <label>Alert Type</label>
+                <div class="custom-select-container" id="cs_alertType">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('alertType')">
+                        <span id="cs_val_alertType">🚑 Ambulance Request (Critical)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="custom-dropdown-menu" id="cs_menu_alertType">
+                        <div class="custom-options-list" id="cs_opts_alertType"></div>
+                    </div>
+                    <input type="hidden" id="alertType" value="122990001">
+                </div>
+            </div>
+            <div class="field" style="margin-bottom: 20px;">
+                <label>Alert Message / Reason</label>
+                <textarea id="alertMessage" rows="6" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border);" placeholder="Type critical observation or reason for alert..."></textarea>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" style="flex: 1; background: var(--alert-red);" onclick="createManualAlert()">Send Critical Alert</button>
+            <button class="btn btn-secondary" style="flex: 1;" onclick="closeAlertModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            const tbody = document.getElementById("handoverData");
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan='5' style='text-align:center;padding:40px;color:red;font-weight:bold;'>CRITICAL ERROR: ${msg} (Line ${line})</td></tr>`;
+            }
+            return false;
+        };
+        window.addEventListener("unhandledrejection", function(event) {
+            const tbody = document.getElementById("handoverData");
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan='5' style='text-align:center;padding:40px;color:red;font-weight:bold;'>PROMISE REJECTION: ${event.reason}</td></tr>`;
+            }
+        });
+    </script>
+    <script>
+        const TABLE = "hc_nursingshifthandover";
+        const VITAL_TABLE = "hc_vitals";
+        let CURRENT_USER_ID = parent.Xrm.Utility.getGlobalContext().userSettings.userId.toLowerCase().replace(/[{}]/g, "");
+        let ASSIGNED_DOCTOR_ID = null;
+        let DOCTOR_SIMULATION = false;
+        let FILTER_FLAGGED_ONLY = false;
+
+        const VITAL_LIMITS = {
+            hc_sbpactual: { min: 90, max: 160 },
+            hc_dbpactual: { min: 60, max: 100 },
+            hc_hractual: { min: 50, max: 100 },
+            hc_tempactual: { min: 36, max: 38 },
+            hc_rractual: { min: 10, max: 25 },
+            hc_rbgactual: { min: 90, max: 200 },
+            hc_spo2actual: { min: 92, max: 100 }
+        };
+
+        const VITAL_NAMES = {
+            hc_sbpactual: "Systolic Blood Pressure",
+            hc_dbpactual: "Diastolic Blood Pressure",
+            hc_hractual: "Heart Rate",
+            hc_tempactual: "Temperature",
+            hc_rractual: "Respiratory Rate",
+            hc_rbgactual: "Blood Glucose",
+            hc_spo2actual: "SpO2",
+            hc_gcseyeactual: "GCS (Eye)",
+            hc_gcsmotoractual: "GCS (Motor)",
+            hc_gcsverbalactual: "GCS (Verbal)"
+        };
+
+        const NAV_PROPS = {
+            "hc_ipd_patient": "hc_ipd_Patient",
+            "hc_handoverfrom": "hc_HandoverFrom"
+        };
+        let ASSIGNED_NURSE_NAV_PROP = null;
+        const VISIT_PATIENT_CACHE = new Map();
+        let IS_AMBULANCE_RECORD = false;
+
+        // ── MULTI-REGION AMBULANCE ENTITIES ──────────────────────
+        // Same two ambulance-visit tables used by the Patient Portal.
+        // Cairo (Maadi/AMH) reads from vrt_visitmgtvisit.
+        // Alexandria reads from the separate vrt_visitmgtvisit_anc table.
+        const AMB_ENTITIES = {
+            cairo: { logical: "vrt_visitmgtvisit",     entitySet: "vrt_visitmgtvisits",     idField: "vrt_visitmgtvisitid" },
+            alex:  { logical: "vrt_visitmgtvisit_anc", entitySet: "vrt_visitmgtvisit_ancs", idField: "vrt_visitmgtvisit_ancid" }
+        };
+        // Remembers, per ambulance-visit GUID, which entity ('cairo' | 'alex') it
+        // actually lives in — resolved lazily the first time that GUID is seen.
+        const AMB_ID_ENTITY_CACHE = new Map();
+
+        // Given a list of already-cleaned ambulance-visit GUIDs, probes both
+        // region tables (chunked, OR-filtered) to find out which table each GUID
+        // belongs to, and populates AMB_ID_ENTITY_CACHE. Skips ids already cached.
+        async function resolveAmbEntityKeys(ambIds) {
+            const unresolved = [...new Set(ambIds)].filter(id => id && !AMB_ID_ENTITY_CACHE.has(id));
+            if (!unresolved.length) return;
+            const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; };
+
+            for (const key of ['cairo', 'alex']) {
+                const stillUnresolved = unresolved.filter(id => !AMB_ID_ENTITY_CACHE.has(id));
+                if (!stillUnresolved.length) break;
+                const ent = AMB_ENTITIES[key];
+                const chunks = chunk(stillUnresolved, 40);
+                for (const c of chunks) {
+                    const filter = c.map(id => `${ent.idField} eq ${id}`).join(' or ');
+                    try {
+                        const res = await parent.Xrm.WebApi.retrieveMultipleRecords(ent.logical, `?$select=${ent.idField}&$filter=${filter}`);
+                        (res.entities || []).forEach(r => {
+                            const foundId = (r[ent.idField] || "").toLowerCase().replace(/[{}]/g, "");
+                            if (foundId) AMB_ID_ENTITY_CACHE.set(foundId, key);
+                        });
+                    } catch (e) {
+                        console.warn(`Ambulance entity probe failed for ${key}:`, e);
+                    }
+                }
+            }
+        }
+
+        // Returns 'cairo' or 'alex' for a single ambulance-visit GUID, resolving
+        // and caching it if not already known. Falls back to 'cairo' if the GUID
+        // isn't found in either table (shouldn't normally happen).
+        async function getAmbEntityKey(ambId) {
+            const clean = (ambId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (!clean) return null;
+            if (AMB_ID_ENTITY_CACHE.has(clean)) return AMB_ID_ENTITY_CACHE.get(clean);
+            await resolveAmbEntityKeys([clean]);
+            return AMB_ID_ENTITY_CACHE.get(clean) || 'cairo';
+        }
+
+        // hc_nursingshifthandover carries TWO separate ambulance-visit lookups — one per
+        // region — because each Many-to-One relationship can only target one table
+        // (Cairo: hc_ambulancevisit → vrt_visitmgtvisit, Alex: hc_ambulancevisit_alex →
+        // vrt_visitmgtvisit_anc). This reads whichever one is populated on a given record
+        // and returns it in the same shape the rest of the code already uses for Cairo,
+        // so every downstream function treats both regions identically — no UI change.
+        function getHandoverAmbulanceInfo(record) {
+            const cairoId = (record["_hc_ambulancevisit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (cairoId) return { id: cairoId, key: "cairo" };
+            const alexId = (record["_hc_ambulancevisit_alex_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (alexId) return { id: alexId, key: "alex" };
+            return { id: "", key: null };
+        }
+
+        let ALERT_FOLLOWUP_LOOKUP = null;
+        let ALERT_FOLLOWUP_LOOKUP_NAV = null;
+
+        const API_URL = (path) => `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/${path}`;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const patientHiddenInput = document.getElementById("hc_ipd_patient");
+            if (patientHiddenInput) {
+                patientHiddenInput.addEventListener("change", function () { handlePatientChange(this.value); });
+            }
+
+            initCustomDropdown("alertType", [
+                { value: "122990001", text: "🚑 Ambulance Request (Critical)" },
+                { value: "122990000", text: "👨‍⚕️ Doctor Visit Request (Urgent)" },
+                { value: "122990002", text: "📝 Note (Clinical)" }
+            ], "-- Select Alert Type --");
+            setSelectVal("alertType", "122990001");
+
+            const withTimeout = (promise, ms) => {
+                let timeoutId;
+                const timeoutPromise = new Promise((_, reject) => {
+                    timeoutId = setTimeout(() => reject(new Error(`Request timed out after ${ms}ms`)), ms);
+                });
+                return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
+            };
+
+            try {
+                let deepLinkPatientId = null;
+                try {
+                    const params = parent.Xrm.Utility.getGlobalContext().getQueryStringParameters();
+                    deepLinkPatientId = params["data"];
+                } catch (paramErr) {
+                    console.warn("Could not read query string parameters:", paramErr);
+                }
+
+                await Promise.all([
+                    withTimeout(initPatientDropdown(), 10000),
+                    withTimeout(loadSystemUsers(), 15000),
+                    withTimeout(loadCarePicklist(), 10000)
+                ]);
+                await withTimeout(loadHandovers(), 15000);
+
+                if (deepLinkPatientId) {
+                    console.log("Deep link detected for patient:", deepLinkPatientId);
+                    openNewForm();
+                    const cleanDeepId = deepLinkPatientId.toLowerCase().replace(/[{}]/g, "");
+                    let deepLinkPatientName = cleanDeepId;
+                    try {
+                        const p = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", cleanDeepId, "?$select=ipd_patientname");
+                        deepLinkPatientName = p.ipd_patientname || cleanDeepId;
+                    } catch (e) { console.warn("Deep link patient name lookup failed:", e); }
+                    ensureSelectOption("hc_ipd_patient", cleanDeepId, deepLinkPatientName);
+                    setFieldDisabled("hc_ipd_patient", true);
+                    handlePatientChange(cleanDeepId);
+                }
+            } catch (initErr) {
+                console.error("Portal initialization error:", initErr);
+                const tbody = document.getElementById("handoverData");
+                if (tbody) tbody.innerHTML = `<tr><td colspan='5' style='text-align:center;padding:40px;color:#ef4444;'>Initialization Error: ${initErr.message || initErr}</td></tr>`;
+            }
+        });
+
+        let DEFAULT_PATIENT_OPTIONS = [];
+        async function initPatientDropdown() {
+            try {
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", "?$select=ipd_patientid,ipd_patientname&$orderby=ipd_patientname asc&$top=30");
+                DEFAULT_PATIENT_OPTIONS = res.entities.map(p => ({ value: p.ipd_patientid.toLowerCase().replace(/[{}]/g, ""), text: p.ipd_patientname }));
+            } catch (e) {
+                console.error("Patient dropdown init error:", e);
+                DEFAULT_PATIENT_OPTIONS = [];
+            }
+            initCustomDropdown("hc_ipd_patient", DEFAULT_PATIENT_OPTIONS, "-- Choose Patient --");
+        }
+
+        function clearCustomDropdown(id) {
+            const existing = CUSTOM_SELECT_DATA[id];
+            if (existing) initCustomDropdown(id, existing.options, existing.placeholder);
+        }
+
+        async function loadSystemUsers() {
+            try {
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("systemuser", "?$select=systemuserid,fullname,internalemailaddress&$orderby=fullname asc");
+                const users = res.entities.map(u => ({ value: u.systemuserid.toLowerCase().replace(/[{}]/g, ""), text: u.fullname, email: u.internalemailaddress || "" }));
+                initCustomDropdown("hc_assignednurse", users, "-- Select Nurse --");
+                initCustomDropdown("hc_handoverfrom", users, "-- Select Nurse --");
+            } catch (e) { console.error("User Load Error:", e); }
+        }
+
+        const AMB_FOLLOWUP_LOOKUP_BY_KEY = { cairo: null, alex: null };
+        async function resolveFollowupAmbulanceVisitNavPropFor(key) {
+            if (AMB_FOLLOWUP_LOOKUP_BY_KEY[key]) return AMB_FOLLOWUP_LOOKUP_BY_KEY[key];
+            const entityLogical = AMB_ENTITIES[key].logical;
+            let field = null;
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_doctorfollowuptreatmentplan')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === entityLogical.toLowerCase());
+                if (rel) field = rel.ReferencingAttribute;
+            } catch (e) {
+                console.warn(`Could not resolve followup ambulance lookup metadata for ${key}:`, e);
+            } finally {
+                if (!field) field = key === 'alex' ? "hc_vrt_visitmgtvisit_anc" : "hc_ambulancevisit";
+            }
+            AMB_FOLLOWUP_LOOKUP_BY_KEY[key] = field;
+            return field;
+        }
+
+        async function loadLatestAssignedDoctor(patientId = "", visitId = "", ambulanceVisitId = "") {
+            const doctorField = document.getElementById("hc_latestassigneddoctor");
+            if (!doctorField) return;
+
+            doctorField.value = "";
+            const cleanVisitId = (visitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanPatientId = (patientId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanAmbId = (ambulanceVisitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+
+            if (!cleanVisitId && !cleanPatientId && !cleanAmbId) {
+                doctorField.placeholder = "No assigned doctor";
+                return;
+            }
+
+            try {
+                let query = "";
+                if (cleanAmbId) {
+                    const key = await getAmbEntityKey(cleanAmbId);
+                    const ambLookupField = await resolveFollowupAmbulanceVisitNavPropFor(key);
+                    query = `?$select=_hc_assigneddoctor_value,createdon&$filter=_${ambLookupField}_value eq ${cleanAmbId}&$orderby=createdon desc&$top=1`;
+                } else if (cleanVisitId) {
+                    query = `?$select=_hc_assigneddoctor_value,createdon&$filter=_hc_ipd_visit_value eq ${cleanVisitId}&$orderby=createdon desc&$top=1`;
+                } else {
+                    query = `?$select=_hc_assigneddoctor_value,createdon&$filter=_hc_ipd_patient_value eq ${cleanPatientId}&$orderby=createdon desc&$top=1`;
+                }
+
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("hc_doctorfollowuptreatmentplan", query);
+                const latest = res.entities?.[0];
+
+                if (!latest?._hc_assigneddoctor_value) {
+                    doctorField.placeholder = "No assigned doctor";
+                    return;
+                }
+
+                let doctorName = latest["_hc_assigneddoctor_value@OData.Community.Display.V1.FormattedValue"] || "";
+                if (!doctorName) {
+                    try {
+                        const doctor = await parent.Xrm.WebApi.retrieveRecord(
+                             "systemuser",
+                             latest._hc_assigneddoctor_value.toLowerCase().replace(/[{}]/g, ""),
+                             "?$select=fullname"
+                        );
+                        doctorName = doctor.fullname || "";
+                    } catch (doctorError) {
+                        console.warn("Doctor name lookup failed:", doctorError);
+                    }
+                }
+
+                doctorField.value = doctorName || "No assigned doctor";
+            } catch (e) {
+                console.warn("Latest assigned doctor lookup failed:", e);
+                doctorField.value = "No assigned doctor";
+            }
+        }
+
+        async function handlePatientChange(patientId, visitId = "", ambulanceVisitId = "") {
+            await loadDoctorOrders(patientId, visitId, ambulanceVisitId);
+            await loadLatestAssignedDoctor(patientId, visitId, ambulanceVisitId);
+        }
+
+        function setLookupBind(payload, navProp, entitySetName, id) {
+            if (!navProp || !id) return;
+            payload[`${navProp}@odata.bind`] = `/${entitySetName}(${id.toLowerCase().replace(/[{}]/g, "")})`;
+        }
+
+        async function resolveAssignedNurseNavProp(recordId = null) {
+            if (ASSIGNED_NURSE_NAV_PROP) return ASSIGNED_NURSE_NAV_PROP;
+
+            const candidates = ["hc_AssignedNurse", "hc_assignednurse"];
+
+            if (recordId) {
+                try {
+                    const response = await fetch(
+                        API_URL(`${TABLE}s(${recordId.toLowerCase().replace(/[{}]/g, "")})?$select=_hc_assignednurse_value`),
+                        { headers: { "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } }
+                    );
+                    const data = await response.json();
+                    const navKey = "_hc_assignednurse_value@Microsoft.Dynamics.CRM.associatednavigationproperty";
+                    if (data[navKey]) {
+                        ASSIGNED_NURSE_NAV_PROP = data[navKey];
+                        return ASSIGNED_NURSE_NAV_PROP;
+                    }
+                } catch (e) {
+                    console.warn("Assigned nurse nav property lookup failed:", e);
+                }
+            }
+
+            ASSIGNED_NURSE_NAV_PROP = candidates[0];
+            return ASSIGNED_NURSE_NAV_PROP;
+        }
+
+        const ALERT_AMB_LOOKUP_BY_KEY = { cairo: null, alex: null };
+        async function resolveAlertAmbulanceVisitNavPropFor(key) {
+            if (ALERT_AMB_LOOKUP_BY_KEY[key]) return ALERT_AMB_LOOKUP_BY_KEY[key];
+            const entityLogical = AMB_ENTITIES[key].logical;
+            const result = { field: null, nav: null };
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_alerts')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === entityLogical.toLowerCase());
+                if (rel) {
+                    result.field = rel.ReferencingAttribute;
+                    result.nav = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute;
+                }
+            } catch (e) {
+                console.warn(`Could not resolve alert ambulance lookup metadata for ${key}:`, e);
+            } finally {
+                if (!result.field) {
+                    if (key === 'alex') { result.field = "hc_vrt_visitmgtvisit_anc"; result.nav = "hc_vrt_visitmgtvisit_ancs"; }
+                    else { result.field = "hc_ambulancevisit"; result.nav = "hc_vrt_visitmgtvisits"; }
+                }
+            }
+            ALERT_AMB_LOOKUP_BY_KEY[key] = result;
+            return result;
+        }
+
+        async function resolveAlertFollowupNavProp() {
+            if (ALERT_FOLLOWUP_LOOKUP) return { field: ALERT_FOLLOWUP_LOOKUP, nav: ALERT_FOLLOWUP_LOOKUP_NAV };
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_alerts')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === "hc_doctorfollowuptreatmentplan");
+                if (rel) {
+                    ALERT_FOLLOWUP_LOOKUP = rel.ReferencingAttribute;
+                    ALERT_FOLLOWUP_LOOKUP_NAV = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute;
+                }
+            } catch (e) {
+                console.warn("Could not resolve alert doctor-followup lookup metadata:", e);
+            } finally {
+                if (!ALERT_FOLLOWUP_LOOKUP) ALERT_FOLLOWUP_LOOKUP = "hc_doctorfollowuptreatmentplan";
+                if (!ALERT_FOLLOWUP_LOOKUP_NAV) ALERT_FOLLOWUP_LOOKUP_NAV = "hc_DoctorFollowupTreatmentPlan";
+            }
+            return { field: ALERT_FOLLOWUP_LOOKUP, nav: ALERT_FOLLOWUP_LOOKUP_NAV };
+        }
+
+        async function findLatestFollowupId(patientId = "", visitId = "", ambulanceVisitId = "") {
+            const cleanPatientId = (patientId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanVisitId = (visitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanAmbId = (ambulanceVisitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+
+            if (!cleanPatientId && !cleanVisitId && !cleanAmbId) return null;
+
+            try {
+                let query = "";
+                if (cleanAmbId) {
+                    const key = await getAmbEntityKey(cleanAmbId);
+                    const ambLookupField = await resolveFollowupAmbulanceVisitNavPropFor(key);
+                    query = `?$select=hc_doctorfollowuptreatmentplanid&$filter=_${ambLookupField}_value eq ${cleanAmbId}&$orderby=createdon desc&$top=1`;
+                } else if (cleanVisitId) {
+                    query = `?$select=hc_doctorfollowuptreatmentplanid&$filter=_hc_ipd_visit_value eq ${cleanVisitId}&$orderby=createdon desc&$top=1`;
+                } else {
+                    query = `?$select=hc_doctorfollowuptreatmentplanid&$filter=_hc_ipd_patient_value eq ${cleanPatientId}&$orderby=createdon desc&$top=1`;
+                }
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("hc_doctorfollowuptreatmentplan", query);
+                return res.entities?.[0]?.hc_doctorfollowuptreatmentplanid || null;
+            } catch (e) {
+                console.warn("Latest follow-up plan lookup failed:", e);
+                return null;
+            }
+        }
+
+        async function loadCarePicklist() {
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_nursingshifthandover')/Attributes(LogicalName='hc_levelofcare')/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?$expand=OptionSet`;
+                const res = await fetch(url, { headers: { "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } });
+                const json = await res.json();
+                const opts = (json.OptionSet?.Options || []).map(o => ({ value: String(o.Value), text: o.Label?.UserLocalizedLabel?.Label || "Option" }));
+                initCustomDropdown("hc_levelofcare", opts, "-- Select Level --");
+            } catch (e) {
+                console.warn("Care picklist load failed:", e);
+                initCustomDropdown("hc_levelofcare", [], "-- Select Level --");
+            }
+        }
+
+        function skeletonRows(colspan, rows) {
+            let html = "";
+            for (let i = 0; i < rows; i++) {
+                html += `<tr><td colspan="${colspan}" style="padding:16px 24px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:${60+Math.random()*20|0}%;"></div><div class="skel" style="width:${30+Math.random()*20|0}%;"></div></div></td></tr>`;
+            }
+            return html;
+        }
+
+        async function resolvePatientNamesBatch(records) {
+            const info = new Map();
+            const ambIds = new Set();
+            const patientIds = new Set();
+            const visitIds = new Set();
+
+            records.forEach(r => {
+                const pk = r[`${TABLE}id`];
+                const ambInfo = getHandoverAmbulanceInfo(r);
+                if (ambInfo.id) {
+                    if (ambInfo.key) AMB_ID_ENTITY_CACHE.set(ambInfo.id, ambInfo.key);
+                    ambIds.add(ambInfo.id); info.set(pk, { type: "amb", key: ambInfo.id }); return;
+                }
+
+                const directPatientId = (
+                    r["_hc_ipdpatient_value"] || r["_hc_ipd_patient_value"] ||
+                    r["_hc_vrt_patient1_value"] || r["_ipd_patient_value"] || ""
+                ).toString().toLowerCase().replace(/[{}]/g, "");
+                if (directPatientId) {
+                    patientIds.add(directPatientId);
+                    info.set(pk, { type: "patient", key: directPatientId });
+                    return;
+                }
+
+                const visitId = (r["_hc_ipd_visit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (visitId) { visitIds.add(visitId); info.set(pk, { type: "visit", key: visitId }); }
+                else { info.set(pk, { type: "resolved", name: "Not Set" }); }
+            });
+
+            const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; };
+            const CH = 40;
+
+            const ambNameMap = new Map();
+            if (ambIds.size) {
+                const ambIdList = [...ambIds];
+                await resolveAmbEntityKeys(ambIdList);
+                const byKey = { cairo: [], alex: [] };
+                ambIdList.forEach(id => { byKey[AMB_ID_ENTITY_CACHE.get(id) || 'cairo'].push(id); });
+
+                for (const key of ['cairo', 'alex']) {
+                    const ids = byKey[key];
+                    if (!ids.length) continue;
+                    const ent = AMB_ENTITIES[key];
+                    const results = await Promise.all(chunk(ids, CH).map(c => {
+                        const filter = c.map(id => `${ent.idField} eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords(ent.logical, `?$select=${ent.idField},vrt_patientenname&$filter=${filter}`)
+                            .catch(e => { console.warn(`Ambulance name batch fetch failed for ${key}:`, e); return { entities: [] }; });
+                    }));
+                    results.forEach(res => (res.entities || []).forEach(v => {
+                        const vid = (v[ent.idField] || "").toLowerCase();
+                        ambNameMap.set(vid, v.vrt_patientenname || vid);
+                    }));
+                }
+            }
+
+            const patientNameMap = new Map();
+            const fetchPatientNames = async (ids) => {
+                const uniq = [...new Set(ids)].filter(id => id && !patientNameMap.has(id));
+                if (!uniq.length) return;
+                const results = await Promise.all(chunk(uniq, CH).map(c => {
+                    const filter = c.map(id => `ipd_patientid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", `?$select=ipd_patientid,ipd_patientname&$filter=${filter}`)
+                        .catch(e => { console.warn("Patient name batch fetch failed:", e); return { entities: [] }; });
+                }));
+                results.forEach(res => (res.entities || []).forEach(p => patientNameMap.set(p.ipd_patientid.toLowerCase(), p.ipd_patientname || p.ipd_patientid)));
+            };
+            await fetchPatientNames([...patientIds]);
+
+            const visitPatientMap = new Map();
+            if (visitIds.size) {
+                const results = await Promise.all(chunk([...visitIds], CH).map(ids => {
+                    const filter = ids.map(id => `ipd_visitid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visit", `?$select=ipd_visitid,_ipd_patient_value&$filter=${filter}`)
+                        .catch(e => { console.warn("Visit batch fetch failed:", e); return { entities: [] }; });
+                }));
+                const visitPatientIds = [];
+                results.forEach(res => (res.entities || []).forEach(v => {
+                    const pid = (v._ipd_patient_value || "").toLowerCase().replace(/[{}]/g, "");
+                    visitPatientMap.set(v.ipd_visitid.toLowerCase(), pid);
+                    if (pid) visitPatientIds.push(pid);
+                }));
+                await fetchPatientNames(visitPatientIds);
+            }
+
+            const nameById = new Map();
+            info.forEach((entry, pk) => {
+                if (entry.type === 'resolved') { nameById.set(pk, entry.name); return; }
+                if (entry.type === 'amb') { nameById.set(pk, ambNameMap.get(entry.key) || "Unknown Patient"); return; }
+                if (entry.type === 'patient') { nameById.set(pk, patientNameMap.get(entry.key) || "Unknown Patient"); return; }
+                if (entry.type === 'visit') {
+                    const patientId = visitPatientMap.get(entry.key);
+                    if (!patientId) { nameById.set(pk, "Not Set"); return; }
+                    nameById.set(pk, patientNameMap.get(patientId) || "Unknown Patient");
+                }
+            });
+            return nameById;
+        }
+
+        // ── list state (mirrors NursingHandoverPortal.tsx: records / patientNames /
+        //    filteredRecords / recordsPage) ─────────────────────────────────────
+        let ALL_HANDOVERS = [];
+        let NHP_NAME_BY_ID = new Map();
+        let NHP_LIST_LOADING = true;
+        let NHP_LIST_ERROR = null;
+        const NHP_PAGE_SIZE = 15;
+        let NHP_PAGE = 1;
+        let NHP_RESET_KEY = "";
+
+        async function loadHandovers() {
+            const btn = document.getElementById("refreshBtn");
+            if (btn) { btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Refreshing…`; }
+            NHP_LIST_ERROR = null;
+            // Stale-while-revalidate (mirrors the code app's pageSnapshot): show the
+            // previous list instantly, then always refetch below and replace it.
+            const snap = window.hcReadSnapshot && window.hcReadSnapshot("nursing");
+            const hadSnap = !!(snap && Array.isArray(snap.rows));
+            if (hadSnap) {
+                ALL_HANDOVERS = snap.rows;
+                NHP_NAME_BY_ID = snap.names instanceof Map ? snap.names : new Map(snap.names || []);
+                NHP_LIST_LOADING = false;
+            } else {
+                NHP_LIST_LOADING = true;
+            }
+            renderHandoverList();
+            try {
+                const url = API_URL(`${TABLE}s?$top=50&$orderby=createdon desc`);
+                const response = await fetch(url, { headers: { "Prefer": 'odata.include-annotations="*"' } });
+                const data = await response.json();
+                const rows = data.value || [];
+                ALL_HANDOVERS = rows;
+                NHP_NAME_BY_ID = rows.length ? await resolvePatientNamesBatch(rows) : new Map();
+                if (window.hcWriteSnapshot) window.hcWriteSnapshot("nursing", { rows: ALL_HANDOVERS, names: NHP_NAME_BY_ID });
+                NHP_LIST_LOADING = false;
+                renderHandoverList();
+            } catch (e) {
+                console.error("Load Error:", e);
+                NHP_LIST_LOADING = false;
+                // Failed revalidation keeps the stale snapshot; only a cold load shows the error.
+                if (!hadSnap) NHP_LIST_ERROR = e.message || "Unknown error";
+                renderHandoverList();
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh`; }
+            }
+        }
+
+        function nhpCareLabel(r) {
+            return r["hc_levelofcare@OData.Community.Display.V1.FormattedValue"] || "";
+        }
+        function nhpNurseLabel(r) {
+            return r["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || r["hc_nurse@OData.Community.Display.V1.FormattedValue"] || r["_hc_nurse_value@OData.Community.Display.V1.FormattedValue"] || r["_hc_handoverfrom_value@OData.Community.Display.V1.FormattedValue"] || r["hc_nurse"] || "---";
+        }
+        // filteredRecords memo — `${shiftid} ${nurse} ${patient} ${care} ${start}` uppercase includes.
+        function getFilteredHandovers() {
+            const term = (document.getElementById("search").value || "").trim().toUpperCase();
+            if (!term) return ALL_HANDOVERS;
+            return ALL_HANDOVERS.filter(r => {
+                const pk = r[`${TABLE}id`];
+                const nurse = nhpNurseLabel(r);
+                const patient = NHP_NAME_BY_ID.get(pk) || "";
+                const care = nhpCareLabel(r);
+                const start = r.hc_shiststarttime ? new Date(r.hc_shiststarttime).toLocaleString() : "";
+                return `${r.hc_shiftid || ""} ${nurse} ${patient} ${care} ${start}`.toUpperCase().includes(term);
+            });
+        }
+
+        function filterHandovers() {
+            const key = (document.getElementById("search").value || "").trim();
+            if (key !== NHP_RESET_KEY) { NHP_RESET_KEY = key; NHP_PAGE = 1; }
+            renderHandoverList();
+        }
+        function nhpSetPage(p) { NHP_PAGE = p; renderHandoverList(); }
+        window.nhpSetPage = nhpSetPage;
+
+        function nhpEsc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+        function renderHandoverList() {
+            const tbody = document.getElementById("handoverData");
+            const cnt = document.getElementById("handoverResultCount");
+            if (NHP_LIST_LOADING) {
+                if (cnt) cnt.textContent = "Loading handovers…";
+                tbody.innerHTML = skeletonRows(5, 5);
+                renderHandoverPagination(0);
+                return;
+            }
+            if (NHP_LIST_ERROR) {
+                if (cnt) cnt.textContent = "Load failed";
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px; color:var(--alert-red);">Critical Sync Error: ${nhpEsc(NHP_LIST_ERROR)}</td></tr>`;
+                renderHandoverPagination(0);
+                return;
+            }
+            const filtered = getFilteredHandovers();
+            if (cnt) cnt.textContent = `${filtered.length} handover${filtered.length !== 1 ? "s" : ""} shown`;
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-muted);">
+                    <div class="table-empty-icon"><i class="fa-solid fa-clipboard-user"></i></div>
+                    <div>No handovers found.</div></td></tr>`;
+                renderHandoverPagination(0);
+                return;
+            }
+            const pageCount = Math.max(1, Math.ceil(filtered.length / NHP_PAGE_SIZE));
+            const page = Math.min(Math.max(NHP_PAGE, 1), pageCount);
+            const pageItems = filtered.slice((page - 1) * NHP_PAGE_SIZE, page * NHP_PAGE_SIZE);
+
+            tbody.innerHTML = pageItems.map(r => {
+                const pk = r[`${TABLE}id`];
+                const patient = NHP_NAME_BY_ID.get(pk) || "Not Set";
+                const nurse = nhpNurseLabel(r);
+                const care = nhpCareLabel(r) || "---";
+                const start = r.hc_shiststarttime ? new Date(r.hc_shiststarttime).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : "---";
+                const end = r.hc_shiftendtime ? new Date(r.hc_shiftendtime).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : "---";
+                return `<tr data-record-id="${nhpEsc(pk)}">
+                    <td data-label="Shift ID" style="font-family:var(--mono); font-weight:600;">${nhpEsc(r.hc_shiftid || '---')}</td>
+                    <td data-label="Care Team" class="wrap-cell" style="font-size:13px;"><span class="badge badge-id"><i class="fa-solid fa-user-nurse"></i> ${nhpEsc(nurse)}</span></td>
+                    <td data-label="Patient" class="wrap-cell"><span class="badge badge-patient"><i class="fa-solid fa-hospital-user"></i> ${nhpEsc(patient)}</span></td>
+                    <td data-label="Level of Care"><span class="badge badge-care"><i class="fa-solid fa-heart-pulse"></i> ${nhpEsc(care)}</span></td>
+                    <td data-label="Timeline" style="font-size:12px; color:var(--text-muted);">${nhpEsc(start)} → ${nhpEsc(end)}</td>
+                </tr>`;
+            }).join('');
+
+            document.querySelectorAll("#handoverData tr[data-record-id]").forEach(tr => {
+                tr.onclick = () => openForm(tr.getAttribute("data-record-id"));
+            });
+            renderHandoverPagination(filtered.length);
+        }
+
+        function renderHandoverPagination(total) {
+            const card = document.getElementById("nhpPaginationCard");
+            const nav = document.getElementById("nhpPaginationNav");
+            const summary = document.getElementById("nhpPaginationSummary");
+            if (total === 0) { card.style.display = "none"; return; }
+            card.style.display = "block";
+            const pageCount = Math.max(1, Math.ceil(total / NHP_PAGE_SIZE));
+            const page = Math.min(Math.max(NHP_PAGE, 1), pageCount);
+            const start = (page - 1) * NHP_PAGE_SIZE + 1;
+            const end = Math.min(page * NHP_PAGE_SIZE, total);
+            summary.textContent = `${start.toLocaleString()}–${end.toLocaleString()} of ${total.toLocaleString()} handover${total === 1 ? "" : "s"}`;
+            if (pageCount <= 1) { nav.innerHTML = ""; return; }
+            const win = [];
+            if (pageCount <= 5) { for (let i = 1; i <= pageCount; i++) win.push(i); }
+            else {
+                win.push(1);
+                const s = Math.max(2, page - 1), e = Math.min(pageCount - 1, page + 1);
+                if (s > 2) win.push("gap");
+                for (let i = s; i <= e; i++) win.push(i);
+                if (e < pageCount - 1) win.push("gap");
+                win.push(pageCount);
+            }
+            let h = `<button class="pagination-btn" ${page <= 1 ? "disabled" : ""} onclick="nhpSetPage(${page - 1})"><i class="fa-solid fa-chevron-left"></i></button>`;
+            win.forEach(p => { h += p === "gap" ? `<span class="pagination-gap">…</span>` : `<button class="pagination-btn${p === page ? " active" : ""}" onclick="nhpSetPage(${p})">${p}</button>`; });
+            h += `<button class="pagination-btn" ${page >= pageCount ? "disabled" : ""} onclick="nhpSetPage(${page + 1})"><i class="fa-solid fa-chevron-right"></i></button>`;
+            nav.innerHTML = h;
+        }
+
+        // ── toast + form helpers (mirrors useToast / formErrors) ────────────
+        let NHP_TOAST_TIMER = null;
+        function showToast(message, type) {
+            const el = document.getElementById("toast");
+            if (!el) return;
+            el.textContent = message;
+            el.className = "toast toast-show" + (type ? " toast-" + type : "");
+            if (NHP_TOAST_TIMER) clearTimeout(NHP_TOAST_TIMER);
+            NHP_TOAST_TIMER = setTimeout(() => { el.className = "toast" + (type ? " toast-" + type : ""); }, 3400);
+        }
+        window.showToast = showToast;
+
+        function discardChanges() {
+            if (window.confirm('Discard changes to this handover record? Anything you entered will be lost.')) toggleView(false);
+        }
+        window.discardChanges = discardChanges;
+
+        function nhpFieldError(fieldId, msg) {
+            const cs = document.getElementById("cs_" + fieldId);
+            if (cs) { const t = cs.querySelector(".custom-select-trigger"); if (t) t.classList.add("field-invalid"); }
+            const dtf = document.getElementById("dtf_" + fieldId);
+            if (dtf) { const t = dtf.querySelector(".dtf-trigger"); if (t) t.classList.add("field-invalid"); }
+            const el = document.getElementById(fieldId);
+            if (el && !cs && !dtf) el.classList.add("field-invalid");
+        }
+        function nhpClearFieldErrors() {
+            document.querySelectorAll("#editView .field-invalid").forEach(e => e.classList.remove("field-invalid"));
+            const fe = document.getElementById("formError");
+            if (fe) fe.style.display = "none";
+        }
+
+        // ── in-page date / date-time picker (vanilla port of the code app's DateTimeField) ──
+        // The native <input type=date|datetime-local> popup is drawn at OS level and
+        // overflows the small Power Apps host iframe; this one is plain DOM, centered
+        // in a full-viewport overlay, so it always fits.
+        const DTF_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const DTF_MIN_STEP = 5;
+        let DTF_FIELD = null;
+        let DTF_MODE = "date";
+        let DTF_VIEW = { y: 0, m: 0 };
+        let DTF_PERIOD = "AM";
+        function dtfPad2(n) { return String(n).padStart(2, "0"); }
+        function dtfMode(fieldId) {
+            const c = document.getElementById("dtf_" + fieldId);
+            return (c && c.getAttribute("data-dtf-mode") === "datetime") ? "datetime" : "date";
+        }
+        function dtfParse(s) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(s || "");
+            if (!m) return null;
+            const p = { y: +m[1], m: +m[2] - 1, d: +m[3], hh: m[4] ? +m[4] : 0, mi: m[5] ? +m[5] : 0 };
+            if (p.m < 0 || p.m > 11 || p.d < 1 || p.d > 31 || p.hh > 23 || p.mi > 59) return null;
+            return p;
+        }
+        function dtfNow() {
+            const n = new Date();
+            return { y: n.getFullYear(), m: n.getMonth(), d: n.getDate(), hh: n.getHours(), mi: Math.floor(n.getMinutes() / DTF_MIN_STEP) * DTF_MIN_STEP };
+        }
+        function dtfTo12(hh24) { return { h12: (hh24 % 12 === 0) ? 12 : hh24 % 12, period: hh24 >= 12 ? "PM" : "AM" }; }
+        function dtfTo24(h12, period) { const base = h12 % 12; return period === "PM" ? base + 12 : base; }
+        function dtfDayKey(y, m, d) { return `${y}-${dtfPad2(m + 1)}-${dtfPad2(d)}`; }
+        function dtfSerialize(p, mode) {
+            const day = `${p.y}-${dtfPad2(p.m + 1)}-${dtfPad2(p.d)}`;
+            return mode === "datetime" ? `${day}T${dtfPad2(p.hh || 0)}:${dtfPad2(p.mi || 0)}` : day;
+        }
+        function dtfDisplay(p, mode) {
+            const day = new Date(p.y, p.m, p.d).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+            if (mode !== "datetime") return day;
+            const t = dtfTo12(p.hh || 0);
+            return `${day} · ${t.h12}:${dtfPad2(p.mi || 0)} ${t.period}`;
+        }
+        function dtfEmptyLabel(mode) { return mode === "datetime" ? "Select date & time" : "Select date"; }
+        function dtfSetValue(fieldId, val) {
+            const input = document.getElementById(fieldId);
+            const span = document.getElementById("dtf_val_" + fieldId);
+            const trig = document.querySelector("#dtf_" + fieldId + " .dtf-trigger");
+            const mode = dtfMode(fieldId);
+            const p = val ? dtfParse(val) : null;
+            if (input) input.value = (p ? dtfSerialize(p, mode) : "");
+            if (span) span.textContent = p ? dtfDisplay(p, mode) : dtfEmptyLabel(mode);
+            if (trig) trig.classList.toggle("is-empty", !p);
+            if (trig) trig.classList.remove("field-invalid");
+        }
+        function dtfGetMinDay(fieldId) {
+            const c = document.getElementById("dtf_" + fieldId);
+            const ref = c && c.getAttribute("data-dtf-min");
+            if (!ref) return null;
+            const v = (document.getElementById(ref) || {}).value || "";
+            return v ? v.slice(0, 10) : null;   // "YYYY-MM-DD", lexicographically comparable
+        }
+        function dtfKey(e, fieldId) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); dtfToggle(fieldId); }
+        }
+        function dtfToggle(fieldId) {
+            const container = document.getElementById("dtf_" + fieldId);
+            if (container && container.classList.contains("is-disabled")) return;
+            if (DTF_FIELD === fieldId && document.getElementById("dtfOverlay").classList.contains("open")) { dtfClose(); return; }
+            DTF_FIELD = fieldId;
+            DTF_MODE = dtfMode(fieldId);
+            const cur = dtfParse((document.getElementById(fieldId) || {}).value) || dtfNow();
+            DTF_VIEW = { y: cur.y, m: cur.m };
+            const t = dtfTo12(cur.hh || 0);
+            DTF_PERIOD = t.period;
+            document.querySelectorAll(".dtf-trigger.active").forEach(x => x.classList.remove("active"));
+            const trig = document.querySelector("#dtf_" + fieldId + " .dtf-trigger");
+            if (trig) trig.classList.add("active");
+            const timeBox = document.getElementById("dtfTime");
+            if (timeBox) timeBox.style.display = DTF_MODE === "datetime" ? "flex" : "none";
+            const todayBtn = document.getElementById("dtfTodayBtn");
+            if (todayBtn) todayBtn.textContent = DTF_MODE === "datetime" ? "Now" : "Today";
+            if (DTF_MODE === "datetime") {
+                document.getElementById("dtfHour").value = dtfPad2(t.h12);
+                document.getElementById("dtfMin").value = dtfPad2(cur.mi || 0);
+                dtfSyncPeriodButtons();
+            }
+            dtfRender();
+            document.getElementById("dtfOverlay").classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+        function dtfClose() {
+            document.getElementById("dtfOverlay").classList.remove("open");
+            document.querySelectorAll(".dtf-trigger.active").forEach(x => x.classList.remove("active"));
+            document.body.style.overflow = "";
+            DTF_FIELD = null;
+        }
+        function dtfShiftMonth(delta) { const d = new Date(DTF_VIEW.y, DTF_VIEW.m + delta, 1); DTF_VIEW = { y: d.getFullYear(), m: d.getMonth() }; dtfRender(); }
+        function dtfShiftYear(delta) { DTF_VIEW = { y: DTF_VIEW.y + delta, m: DTF_VIEW.m }; dtfRender(); }
+        function dtfRender() {
+            if (!DTF_FIELD) return;
+            document.getElementById("dtfTitle").textContent = `${DTF_MONTHS[DTF_VIEW.m]} ${DTF_VIEW.y}`;
+            const sel = dtfParse((document.getElementById(DTF_FIELD) || {}).value);
+            const selKey = sel ? dtfDayKey(sel.y, sel.m, sel.d) : null;
+            const now = new Date();
+            const todayKey = dtfDayKey(now.getFullYear(), now.getMonth(), now.getDate());
+            const minDay = dtfGetMinDay(DTF_FIELD);
+            const year = DTF_VIEW.y, month = DTF_VIEW.m;
+            const leading = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const cells = [];
+            for (let i = leading; i > 0; i--) { const p = new Date(year, month, 1 - i); cells.push({ y: p.getFullYear(), m: p.getMonth(), d: p.getDate(), outside: true }); }
+            for (let d = 1; d <= daysInMonth; d++) cells.push({ y: year, m: month, d, outside: false });
+            for (let d = 1; cells.length < 42; d++) { const p = new Date(year, month + 1, d); cells.push({ y: p.getFullYear(), m: p.getMonth(), d: p.getDate(), outside: true }); }
+            document.getElementById("dtfGrid").innerHTML = cells.map(c => {
+                const k = dtfDayKey(c.y, c.m, c.d);
+                const off = minDay && k < minDay;
+                const cls = "dtf-day" + (c.outside ? " outside" : "") + (k === selKey ? " selected" : "") + (k === todayKey ? " today" : "");
+                return `<button type="button" class="${cls}" ${off ? "disabled" : ""} onclick="dtfSelectDay(${c.y},${c.m},${c.d})">${c.d}</button>`;
+            }).join("");
+        }
+        function dtfCurBase() { return dtfParse((document.getElementById(DTF_FIELD) || {}).value) || dtfNow(); }
+        function dtfCommit(p) {
+            if (!DTF_FIELD) return;
+            const input = document.getElementById(DTF_FIELD);
+            const span = document.getElementById("dtf_val_" + DTF_FIELD);
+            const trig = document.querySelector("#dtf_" + DTF_FIELD + " .dtf-trigger");
+            if (input) input.value = dtfSerialize(p, DTF_MODE);
+            if (span) span.textContent = dtfDisplay(p, DTF_MODE);
+            if (trig) { trig.classList.remove("is-empty"); trig.classList.remove("field-invalid"); }
+        }
+        function dtfSelectDay(y, m, d) {
+            const minDay = dtfGetMinDay(DTF_FIELD);
+            if (minDay && dtfDayKey(y, m, d) < minDay) return;
+            const base = dtfCurBase();
+            dtfCommit({ y, m, d, hh: base.hh || 0, mi: base.mi || 0 });
+            DTF_VIEW = { y, m };
+            if (DTF_MODE === "date") { dtfClose(); return; }
+            dtfRender();
+        }
+        function dtfSetTime(hh, mi, syncText) {
+            const base = dtfCurBase();
+            dtfCommit({ y: base.y, m: base.m, d: base.d, hh, mi });
+            if (syncText !== false) {
+                const t = dtfTo12(hh);
+                document.getElementById("dtfHour").value = dtfPad2(t.h12);
+                document.getElementById("dtfMin").value = dtfPad2(mi);
+                DTF_PERIOD = t.period;
+            }
+            dtfSyncPeriodButtons();
+        }
+        function dtfStepTime(unit, delta) {
+            const base = dtfCurBase();
+            if (unit === "hh") { dtfSetTime((base.hh + delta + 24) % 24, base.mi || 0, true); }
+            else {
+                const total = (base.hh || 0) * 60 + (base.mi || 0) + delta * DTF_MIN_STEP;
+                const wrapped = ((total % 1440) + 1440) % 1440;
+                dtfSetTime(Math.floor(wrapped / 60), wrapped % 60, true);
+            }
+        }
+        function dtfHourText(raw) {
+            const digits = String(raw).replace(/\D/g, "").slice(0, 2);
+            document.getElementById("dtfHour").value = digits;
+            if (digits === "") return;
+            const n = +digits;
+            if (n < 1 || n > 12) return;
+            dtfSetTime(dtfTo24(n, DTF_PERIOD), dtfCurBase().mi || 0, false);
+        }
+        function dtfMinText(raw) {
+            const digits = String(raw).replace(/\D/g, "").slice(0, 2);
+            document.getElementById("dtfMin").value = digits;
+            if (digits === "") return;
+            const n = +digits;
+            if (n > 59) return;
+            dtfSetTime(dtfCurBase().hh || 0, n, false);
+        }
+        function dtfTimeBlur() {
+            const base = dtfCurBase();
+            const t = dtfTo12(base.hh || 0);
+            document.getElementById("dtfHour").value = dtfPad2(t.h12);
+            document.getElementById("dtfMin").value = dtfPad2(base.mi || 0);
+            DTF_PERIOD = t.period;
+            dtfSyncPeriodButtons();
+        }
+        function dtfSetPeriod(p) {
+            if (p === DTF_PERIOD) return;
+            const base = dtfCurBase();
+            const h12 = (+document.getElementById("dtfHour").value) || dtfTo12(base.hh || 0).h12;
+            DTF_PERIOD = p;
+            dtfSetTime(dtfTo24(h12, p), base.mi || 0, true);
+        }
+        function dtfSyncPeriodButtons() {
+            const am = document.getElementById("dtfAM"), pm = document.getElementById("dtfPM");
+            if (am) am.classList.toggle("selected", DTF_PERIOD === "AM");
+            if (pm) pm.classList.toggle("selected", DTF_PERIOD === "PM");
+        }
+        function dtfToday() {
+            const now = dtfNow();
+            DTF_VIEW = { y: now.y, m: now.m };
+            const minDay = dtfGetMinDay(DTF_FIELD);
+            if (minDay && dtfDayKey(now.y, now.m, now.d) < minDay) { dtfRender(); return; }
+            if (DTF_MODE === "datetime") {
+                dtfCommit(now);
+                const t = dtfTo12(now.hh);
+                document.getElementById("dtfHour").value = dtfPad2(t.h12);
+                document.getElementById("dtfMin").value = dtfPad2(now.mi);
+                DTF_PERIOD = t.period;
+                dtfSyncPeriodButtons();
+                dtfRender();
+            } else {
+                dtfCommit({ y: now.y, m: now.m, d: now.d, hh: 0, mi: 0 });
+                dtfClose();
+            }
+        }
+        function dtfClear() { if (DTF_FIELD) dtfSetValue(DTF_FIELD, ""); dtfClose(); }
+        function dtfResetAll() {
+            ["hc_documentationdate", "hc_shiststarttime", "hc_shiftendtime", "hc_cvc_dateinserted",
+             "hc_suc_dateinserted", "hc_tt_dateinserted", "hc_extradevicedateinserted"].forEach(f => dtfSetValue(f, ""));
+        }
+        window.dtfToggle = dtfToggle; window.dtfKey = dtfKey; window.dtfClose = dtfClose;
+        window.dtfShiftMonth = dtfShiftMonth; window.dtfShiftYear = dtfShiftYear;
+        window.dtfSelectDay = dtfSelectDay; window.dtfToday = dtfToday; window.dtfClear = dtfClear;
+        window.dtfStepTime = dtfStepTime; window.dtfHourText = dtfHourText; window.dtfMinText = dtfMinText;
+        window.dtfTimeBlur = dtfTimeBlur; window.dtfSetPeriod = dtfSetPeriod;
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && document.getElementById("dtfOverlay").classList.contains("open")) { e.stopPropagation(); dtfClose(); }
+        }, true);
+
+        function openNewForm() {
+            openForm(null);
+        }
+
+        function setSelectValueById(elementId, value) {
+            const el = document.getElementById(elementId);
+            if (!el || !value) return false;
+            const cleanVal = value.toString().toLowerCase().replace(/[{}]/g, "");
+            for (let opt of el.options) {
+                if (opt.value.toLowerCase().replace(/[{}]/g, "") === cleanVal) {
+                    el.value = opt.value;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function ensureSelectOption(elementId, value, label = null) {
+            if (typeof CUSTOM_SELECT_DATA !== 'undefined' && CUSTOM_SELECT_DATA[elementId]) {
+                const cleanedVal = (value || "").toString().toLowerCase().replace(/[{}]/g, "");
+                let existingOpt = CUSTOM_SELECT_DATA[elementId].options.find(o => o.value.toString().toLowerCase() === cleanedVal);
+                if (!existingOpt && cleanedVal) {
+                    CUSTOM_SELECT_DATA[elementId].options.push({ value: cleanedVal, text: label || value });
+                    rebuildCustomOptions(elementId, CUSTOM_SELECT_DATA[elementId].options);
+                }
+                setSelectVal(elementId, value);
+                return true;
+            }
+            const el = document.getElementById(elementId);
+            if (!el || value === undefined || value === null || value === "") return false;
+
+            if (setSelectValueById(elementId, value)) return true;
+
+            const option = document.createElement("option");
+            option.value = value.toString();
+            option.textContent = label || value.toString();
+            el.appendChild(option);
+            el.value = option.value;
+            return true;
+        }
+
+        function setDateInputValue(elementId, iso) {
+            if (!document.getElementById(elementId)) return;
+            dtfSetValue(elementId, iso ? String(iso).split("T")[0] : "");
+        }
+
+        function setDateTimeInputValue(elementId, iso) {
+            if (!document.getElementById(elementId)) return;
+            if (!iso) { dtfSetValue(elementId, ""); return; }
+            const d = new Date(iso);
+            if (isNaN(d)) { dtfSetValue(elementId, ""); return; }
+            dtfSetValue(elementId, new Date(d.getTime() - (d.getTimezoneOffset() * 60000)).toISOString().substring(0, 16));
+        }
+
+        async function resolvePatientFromRecord(record) {
+            const ambInfo = getHandoverAmbulanceInfo(record);
+            if (ambInfo.id) {
+                try {
+                    const key = ambInfo.key || await getAmbEntityKey(ambInfo.id);
+                    AMB_ID_ENTITY_CACHE.set(ambInfo.id, key);
+                    const ent = AMB_ENTITIES[key];
+                    const res = await parent.Xrm.WebApi.retrieveMultipleRecords(ent.logical, `?$select=vrt_patientenname&$filter=${ent.idField} eq ${ambInfo.id}`);
+                    const ambVisit = res.entities[0];
+                    return { id: ambInfo.id, name: ambVisit ? (ambVisit.vrt_patientenname || ambInfo.id) : ambInfo.id };
+                } catch (e) {
+                    console.warn("Ambulance patient name lookup failed:", e);
+                    const formatted = record["_hc_ambulancevisit_value@OData.Community.Display.V1.FormattedValue"] ||
+                                       record["_hc_ambulancevisit_alex_value@OData.Community.Display.V1.FormattedValue"];
+                    return { id: ambInfo.id, name: formatted || ambInfo.id };
+                }
+            }
+
+            const directPatientId = (
+                record["_hc_ipdpatient_value"] ||
+                record["_hc_ipd_patient_value"] ||
+                record["_hc_vrt_patient1_value"] ||
+                record["_ipd_patient_value"] ||
+                ""
+            ).toString().toLowerCase().replace(/[{}]/g, "");
+
+            const directPatientName = (
+                record["_hc_ipdpatient_value@OData.Community.Display.V1.FormattedValue"] ||
+                record["_hc_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                record["_hc_vrt_patient1_value@OData.Community.Display.V1.FormattedValue"] ||
+                record["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                ""
+            );
+
+            if (directPatientId) {
+                try {
+                    const patient = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", directPatientId, "?$select=ipd_patientname");
+                    return { id: directPatientId, name: patient.ipd_patientname || directPatientName || directPatientId };
+                } catch (e) {
+                    console.warn("Direct patient name lookup failed:", e);
+                    return { id: directPatientId, name: directPatientName || directPatientId };
+                }
+            }
+
+            const visitId = (record["_hc_ipd_visit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (!visitId) return null;
+
+            if (VISIT_PATIENT_CACHE.has(visitId)) {
+                return VISIT_PATIENT_CACHE.get(visitId);
+            }
+
+            try {
+                const visit = await parent.Xrm.WebApi.retrieveRecord(
+                    "ipd_visit",
+                    visitId,
+                    "?$select=_ipd_patient_value,ipd_name"
+                );
+                const patientId = (visit._ipd_patient_value || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (!patientId) return null;
+
+                let patientName = visit["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] || "";
+                try {
+                    const patient = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", patientId, "?$select=ipd_patientname");
+                    patientName = patient.ipd_patientname || patientName || patientId;
+                } catch (pErr) {
+                    console.warn("Patient name lookup failed:", pErr);
+                    patientName = patientName || patientId;
+                }
+
+                const result = { id: patientId, name: patientName };
+                VISIT_PATIENT_CACHE.set(visitId, result);
+                return result;
+            } catch (vErr) {
+                console.warn("Visit lookup failed for visitId:", visitId, vErr);
+                return null;
+            }
+        }
+
+        async function resolveSystemUserName(userId) {
+            const cleanId = (userId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (!cleanId) return "";
+
+            try {
+                const user = await parent.Xrm.WebApi.retrieveRecord("systemuser", cleanId, "?$select=fullname");
+                return user.fullname || "";
+            } catch (e) {
+                console.warn("Assigned nurse name lookup failed:", e);
+                return "";
+            }
+        }
+
+        async function populatePatientRegistry(record) {
+            const patDropdown = document.getElementById("hc_ipd_patient");
+            if (!patDropdown) return;
+            try {
+                const patientInfo = await resolvePatientFromRecord(record);
+                if (!patientInfo?.id) return;
+                ensureSelectOption("hc_ipd_patient", patientInfo.id, patientInfo.name || "Unknown");
+            } catch (e) {
+                console.warn("Patient registry fallback from visit failed:", e);
+            }
+        }
+
+        function setFieldDisabled(id, disabled) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            
+            const customContainer = document.getElementById(`cs_${id}`);
+            if (customContainer) {
+                customContainer.classList.toggle("is-disabled", !!disabled);
+                customContainer.setAttribute("aria-disabled", disabled ? "true" : "false");
+                if (disabled) customContainer.classList.remove("active");
+            }
+
+            const dtfContainer = document.getElementById(`dtf_${id}`);
+            if (dtfContainer) {
+                dtfContainer.classList.toggle("is-disabled", !!disabled);
+                dtfContainer.setAttribute("aria-disabled", disabled ? "true" : "false");
+                const trg = dtfContainer.querySelector(".dtf-trigger");
+                if (trg) { trg.tabIndex = disabled ? -1 : 0; if (disabled) trg.classList.remove("active"); }
+            }
+
+            el.disabled = !!disabled;
+        }
+
+        function applyAssignmentLocks(isExistingRecord) {
+            const patientField = document.getElementById("hc_ipd_patient");
+            setFieldDisabled("hc_ipd_patient", isExistingRecord || (patientField && patientField.disabled));
+            setFieldDisabled("hc_assignednurse", isExistingRecord);
+            setFieldDisabled("hc_levelofcare", isExistingRecord);
+            setFieldDisabled("hc_shiststarttime", isExistingRecord);
+        }
+
+        async function openForm(id) {
+            toggleView(true);
+            document.getElementById("recordId").value = id || "";
+            IS_AMBULANCE_RECORD = false;
+            if (typeof nhpClearFieldErrors === "function") nhpClearFieldErrors();
+            const alertBtn = document.getElementById("alertTriggerBtn");
+            if (alertBtn) alertBtn.disabled = !id;
+
+            if (!id) {
+                document.getElementById("editHeader").innerHTML = `<i class="fa-solid fa-file-medical" style="color:#fff;"></i> New Handover`;
+                document.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(e => e.value = "");
+                dtfResetAll();
+                document.getElementById("hc_latestassigneddoctor").value = "";
+                ["hc_ipd_patient", "hc_assignednurse", "hc_handoverfrom", "hc_levelofcare"].forEach(clearCustomDropdown);
+                unlockForm();
+                applyAssignmentLocks(false);
+                return;
+            }
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Opening Portal...");
+                await Promise.all([loadSystemUsers(), loadCarePicklist()]);
+                const select = [
+                    "hc_shiftid", "hc_documentationdate", "hc_shiststarttime", "hc_shiftendtime", "hc_levelofcare",
+                    "hc_notes", "hc_plan", "hc_intake", "hc_output", "hc_painscore",
+                    "hc_cvc_site", "hc_cvc_dateinserted", "hc_cvc_status",
+                    "hc_suc_site", "hc_suc_dateinserted", "hc_suc_status",
+                    "hc_tt_site", "hc_tt_dateinserted", "hc_tt_status",
+                    "hc_extradevicename", "hc_extradevicesite", "hc_extradevicedateinserted", "hc_extradevicestatus",
+                    "hc_signature",
+                    "_hc_assignednurse_value", "_hc_handoverfrom_value",
+                    "_hc_ipd_patient_value", "_hc_ipd_visit_value",
+                    "_hc_ambulancevisit_value", "_hc_ambulancevisit_alex_value"
+                ].join(",");
+                const r = await parent.Xrm.WebApi.retrieveRecord(TABLE, id, `?$select=${select}`);
+                parent.Xrm.Utility.closeProgressIndicator();
+
+                const ambInfo = getHandoverAmbulanceInfo(r);
+                if (ambInfo.id) {
+                    IS_AMBULANCE_RECORD = true;
+                    AMB_ID_ENTITY_CACHE.set(ambInfo.id, ambInfo.key);
+                }
+
+                document.getElementById("editHeader").innerHTML = `<i class="fa-solid fa-file-medical" style="color:#fff;"></i> Shift: ${(r.hc_shiftid || 'H-000')}`;
+                document.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(e => {
+                    if (e.id !== "hc_shiftid") e.value = "";
+                });
+                dtfResetAll();
+
+                document.getElementById("hc_shiftid").value = r.hc_shiftid || "";
+                const assignedNurseId = r._hc_assignednurse_value || "";
+                const handoverFromId = r._hc_handoverfrom_value || "";
+                let assignedNurseName =
+                    r["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] ||
+                    "";
+                let handoverFromName =
+                    r["_hc_handoverfrom_value@OData.Community.Display.V1.FormattedValue"] ||
+                    "";
+
+                if (assignedNurseId && !assignedNurseName) {
+                    assignedNurseName = await resolveSystemUserName(assignedNurseId);
+                }
+                if (handoverFromId && !handoverFromName) {
+                    handoverFromName = await resolveSystemUserName(handoverFromId);
+                }
+
+                setDateInputValue("hc_documentationdate", r.hc_documentationdate);
+                setDateTimeInputValue("hc_shiststarttime", r.hc_shiststarttime);
+                setDateTimeInputValue("hc_shiftendtime", r.hc_shiftendtime);
+
+                const textFields = [
+                    "hc_cvc_site", "hc_cvc_status", "hc_suc_site", "hc_suc_status", "hc_tt_site", "hc_tt_status",
+                    "hc_extradevicename", "hc_extradevicesite", "hc_extradevicestatus",
+                    "hc_intake", "hc_output", "hc_notes", "hc_plan"
+                ];
+                textFields.forEach(fid => {
+                    document.getElementById(fid).value = r[fid] ?? "";
+                });
+
+                document.getElementById("hc_painscore").value = r.hc_painscore ?? "";
+                setDateTimeInputValue("hc_cvc_dateinserted", r.hc_cvc_dateinserted);
+                setDateTimeInputValue("hc_suc_dateinserted", r.hc_suc_dateinserted);
+                setDateTimeInputValue("hc_tt_dateinserted", r.hc_tt_dateinserted);
+                setDateTimeInputValue("hc_extradevicedateinserted", r.hc_extradevicedateinserted);
+
+                ensureSelectOption("hc_assignednurse", assignedNurseId, assignedNurseName || "Assigned Nurse");
+                ensureSelectOption("hc_handoverfrom", handoverFromId, handoverFromName || "Handover From");
+                if (r.hc_levelofcare !== undefined && r.hc_levelofcare !== null) {
+                    ensureSelectOption("hc_levelofcare", String(r.hc_levelofcare), `Current Level (${r.hc_levelofcare})`);
+                }
+
+                await populatePatientRegistry(r);
+
+                const isSigned = (r.hc_signature || "").trim().length > 0;
+                if (isSigned) lockForm(); else unlockForm();
+                applyAssignmentLocks(true);
+
+                const patientId = document.getElementById("hc_ipd_patient").value;
+                if (patientId) await handlePatientChange(patientId, r._hc_ipd_visit_value || "", ambInfo.id || "");
+                await loadVitals(id);
+
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Open Form Error:", e);
+            }
+        }
+
+        async function loadDoctorOrders(patientId, visitId = "", ambulanceVisitId = "") {
+            const box = document.getElementById("doctorOrdersBox");
+            const content = document.getElementById("doctorOrdersContent");
+            if (!patientId) { box.style.display = "none"; return; }
+
+            try {
+                const cleanVisitId = (visitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+                const cleanPatientId = (patientId || "").toString().toLowerCase().replace(/[{}]/g, "");
+                const cleanAmbId = (ambulanceVisitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+                
+                let query = "";
+                if (cleanAmbId) {
+                    const key = await getAmbEntityKey(cleanAmbId);
+                    const ambLookupField = await resolveFollowupAmbulanceVisitNavPropFor(key);
+                    query = `?$filter=_${ambLookupField}_value eq ${cleanAmbId}&$orderby=createdon desc&$top=1`;
+                } else if (cleanVisitId) {
+                    query = `?$filter=_hc_ipd_visit_value eq ${cleanVisitId}&$orderby=createdon desc&$top=1`;
+                } else {
+                    query = `?$filter=_hc_ipd_patient_value eq ${cleanPatientId}&$orderby=createdon desc&$top=1`;
+                }
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("hc_doctorfollowuptreatmentplan", query);
+                if (res.entities.length > 0) {
+                    const dr = res.entities[0];
+                    ASSIGNED_DOCTOR_ID = (dr._hc_assigneddoctor_value || dr._hc_doctor_value) ? (dr._hc_assigneddoctor_value || dr._hc_doctor_value).toLowerCase().replace(/[{}]/g, "") : null;
+                    content.innerHTML = `<div style="line-height:1.6"><strong>Diagnosis:</strong> ${dr.hc_diagnosis || 'Unspecified'}<br><strong>Orders:</strong> ${dr.hc_treatmentplan || 'No orders found.'}</div>`;
+                    if (ASSIGNED_DOCTOR_ID === CURRENT_USER_ID || DOCTOR_SIMULATION) {
+                        content.innerHTML += `<div style="margin-top:12px; font-weight:700; color: #7c3aed;">⚡ Doctor Mode Active: Range limits unlocked.</div>`;
+                    }
+                    box.style.display = "block";
+                } else {
+                    content.innerHTML = "No recent treatment plan for this patient.";
+                    box.style.display = "block";
+                }
+            } catch (e) { console.error("Dr Orders Error:", e); }
+        }
+
+        let LAST_LOADED_VITALS = [];
+        let PENDING_VITALS = {};
+
+        async function loadVitals(handoverId, skipApi = false) {
+            const tbody = document.getElementById("vitalsData");
+            if (!handoverId) { tbody.innerHTML = "<tr><td colspan='12'>Save shift to start monitoring.</td></tr>"; return; }
+
+            try {
+                if (!skipApi) {
+                    const filter = `?$filter=_hc_nursingshifthandover_value eq ${handoverId.toLowerCase().replace(/[{}]/g, '')}&$orderby=modifiedon asc`;
+                    const res = await parent.Xrm.WebApi.retrieveMultipleRecords(VITAL_TABLE, filter);
+                    LAST_LOADED_VITALS = res.entities;
+                }
+
+                let filteredVitals = LAST_LOADED_VITALS;
+                if (FILTER_FLAGGED_ONLY) {
+                    filteredVitals = LAST_LOADED_VITALS.filter(v => v.hc_flag === true || v.hc_flag === "Yes" || v.hc_flag === 1);
+                }
+
+                if (filteredVitals.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan='12' style='padding: 24px; color: var(--text-muted); text-align:center;'>${FILTER_FLAGGED_ONLY ? 'No flagged vital entries found.' : 'No vital entries found for this shift.'}</td></tr>`;
+                    return;
+                }
+
+                const isDoctor = (CURRENT_USER_ID === ASSIGNED_DOCTOR_ID);
+
+                tbody.innerHTML = filteredVitals.map(v => {
+                    const time = v.modifiedon ? new Date(v.modifiedon).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '---';
+
+                    const getVal = (field) => (PENDING_VITALS[v.hc_vitalsid] && PENDING_VITALS[v.hc_vitalsid][field] !== undefined) ? PENDING_VITALS[v.hc_vitalsid][field] : (v[field] || '');
+
+                    const isAlert = (field, minC, maxC) => {
+                        const val = getVal(field);
+                        const n = parseFloat(val); if (isNaN(n)) return false;
+                        const pMin = parseFloat(minC), pMax = parseFloat(maxC);
+                        if (!isNaN(pMin) || !isNaN(pMax)) return (!isNaN(pMin) && n < pMin) || (!isNaN(pMax) && n > pMax);
+                        const s = VITAL_LIMITS[field]; return s ? (n < s.min || n > s.max) : false;
+                    };
+
+                    const getCell = (f, min, max) => {
+                        const val = getVal(f);
+                        const style = isAlert(f, min, max) ? "alert-input" : "";
+                        return `<td><input type="text" inputmode="decimal" class="${style}" value="${val}" onchange="updateVital('${v.hc_vitalsid}','${f}',this.value)"></td>`;
+                    };
+
+                    const flag = (v.hc_flag === true || v.hc_flag === "Yes") ? "Yes" : "No";
+                    const flagStyle = flag === "Yes" ? "badge badge-alert" : "badge badge-id";
+
+                    const doctorEditBtn = isDoctor ? `<i class="fa-solid fa-gear" style="cursor:pointer; margin-left:6px; color:var(--text-muted);" onclick="toggleLimitEditor('${v.hc_vitalsid}')" title="Edit Alarm Limits"></i>` : '';
+
+                    return `
+                        <tr>
+                            <td style="color: var(--text-muted); font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                                <span>${time}</span>
+                                ${doctorEditBtn}
+                            </td>
+                            ${getCell('hc_sbpactual', v.hc_sbpmin, v.hc_sbpmax)}
+                            ${getCell('hc_dbpactual', v.hc_dbpmin, v.hc_dbpmax)}
+                            ${getCell('hc_hractual', v.hc_hrmin, v.hc_hrmax)}
+                            ${getCell('hc_rbgactual', v.hc_rbgmin, v.hc_rbgmax)}
+                            ${getCell('hc_rractual', v.hc_rrmin, v.hc_rrmax)}
+                            ${getCell('hc_spo2actual', v.hc_spo2min, v.hc_spo2max)}
+                            ${getCell('hc_tempactual', v.hc_tempmin, v.hc_tempmax)}
+                            ${getCell('hc_gcseyeactual', v.hc_gcseyemin, v.hc_gcseyemax)}
+                            ${getCell('hc_gcsmotoractual', v.hc_gcsmotormin, v.hc_gcsmotormax)}
+                            ${getCell('hc_gcsverbalactual', v.hc_gcsverbalmin, v.hc_gcsverbalmax)}
+                            <td><span class="${flagStyle}">${flag}</span></td>
+                        </tr>
+                        <tr id="lim_${v.hc_vitalsid}" style="display:none; background:#FBF8F5;">
+                            <td colspan="12" style="padding: 16px;">
+                                <div style="display:flex; gap:20px; font-size:11px; align-items:center;">
+                                    <strong>Doctor Override:</strong>
+                                    <span>SBP: <input style="width:50px" inputmode="numeric" value="${v.hc_sbpmin || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_sbpmin',this.value)"> - <input style="width:50px" inputmode="numeric" value="${v.hc_sbpmax || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_sbpmax',this.value)"></span>
+                                    <span>HR: <input style="width:50px" inputmode="numeric" value="${v.hc_hrmin || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_hrmin',this.value)"> - <input style="width:50px" inputmode="numeric" value="${v.hc_hrmax || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_hrmax',this.value)"></span>
+                                    <button class="btn btn-primary" style="padding:4px 12px; font-size:10px" onclick="toggleLimitEditor('${v.hc_vitalsid}')">Close</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (e) { tbody.innerHTML = "<tr><td colspan='12'>Error loading vitals.</td></tr>"; }
+        }
+
+        function toggleVitalsFilter() {
+            FILTER_FLAGGED_ONLY = !FILTER_FLAGGED_ONLY;
+            const icon = document.getElementById("vitalsFilterIcon");
+            if (icon) {
+                icon.style.color = FILTER_FLAGGED_ONLY ? "var(--alert-red)" : "var(--text-muted)";
+                icon.title = FILTER_FLAGGED_ONLY ? "Show All Vitals" : "Filter Flagged Only";
+            }
+            loadVitals(document.getElementById("recordId").value, true);
+        }
+
+        async function updateVital(id, field, value) {
+            if (!PENDING_VITALS[id]) PENDING_VITALS[id] = {};
+            PENDING_VITALS[id][field] = value;
+            loadVitals(document.getElementById("recordId").value, true);
+        }
+
+        async function saveAllVitals() {
+            const entries = Object.entries(PENDING_VITALS);
+            if (entries.length === 0) return;
+
+            for (const [id, fields] of entries) {
+                try {
+                    const numericFields = {};
+                    for (const [key, val] of Object.entries(fields)) {
+                        const n = parseFloat(val);
+                        numericFields[key] = isNaN(n) ? val : n;
+                    }
+                    await parent.Xrm.WebApi.updateRecord(VITAL_TABLE, id, numericFields);
+                } catch (e) { console.error("Batch Vital Update Error:", e); }
+            }
+            PENDING_VITALS = {};
+        }
+
+        function toggleLimitEditor(id) {
+            const el = document.getElementById("lim_" + id);
+            el.style.display = el.style.display === "none" ? "table-row" : "none";
+        }
+
+        function lockForm() {
+            const fieldsToLock = ["hc_documentationdate", "hc_ipd_patient", "hc_assignednurse", "hc_levelofcare", "hc_shiststarttime", "hc_shiftendtime"];
+            fieldsToLock.forEach(f => setFieldDisabled(f, true));
+        }
+
+        function unlockForm() {
+            document.querySelectorAll("input, select, textarea").forEach(el => {
+                if (!el.id) return;
+                const isSystemField = ["hc_shiftid"].includes(el.id);
+                const isLockedAssignmentField = ["hc_ipd_patient", "hc_assignednurse", "hc_levelofcare", "hc_shiststarttime"].includes(el.id) && el.value !== "";
+                if (isSystemField || isLockedAssignmentField) setFieldDisabled(el.id, true);
+                else setFieldDisabled(el.id, false);
+            });
+        }
+
+        async function saveRecord() {
+            let id = document.getElementById("recordId").value;
+            const payload = {};
+
+            // ── inline validation (mirrors NursingHandoverPortal.tsx formErrors) ──
+            nhpClearFieldErrors();
+            const gv = fid => (document.getElementById(fid) || {}).value || "";
+            const startV = gv("hc_shiststarttime"), endV = gv("hc_shiftendtime");
+            const painV = gv("hc_painscore"), intakeV = gv("hc_intake"), outputV = gv("hc_output");
+            let hasError = false;
+            if (!gv("hc_assignednurse")) { nhpFieldError("hc_assignednurse"); hasError = true; }
+            if (!startV) { nhpFieldError("hc_shiststarttime"); hasError = true; }
+            if (!gv("hc_notes")) { nhpFieldError("hc_notes"); hasError = true; }
+            if (!gv("hc_levelofcare")) { nhpFieldError("hc_levelofcare"); hasError = true; }
+            if (!IS_AMBULANCE_RECORD && !gv("hc_ipd_patient")) { nhpFieldError("hc_ipd_patient"); hasError = true; }
+            if (endV && startV && new Date(endV).getTime() <= new Date(startV).getTime()) { nhpFieldError("hc_shiftendtime"); hasError = true; }
+            if (painV) { const n = Number(painV); if (isNaN(n) || n < 0 || n > 10) { nhpFieldError("hc_painscore"); hasError = true; } }
+            if (intakeV) { const n = Number(intakeV); if (isNaN(n) || n < 0) { nhpFieldError("hc_intake"); hasError = true; } }
+            if (outputV) { const n = Number(outputV); if (isNaN(n) || n < 0) { nhpFieldError("hc_output"); hasError = true; } }
+            if (hasError) { showToast("Please fix the highlighted fields.", "error"); return; }
+
+            const saveBtn = document.getElementById("saveBtn");
+            if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Saving…</span>`; }
+
+            const fields = ["hc_shiftid", "hc_documentationdate", "hc_shiststarttime", "hc_shiftendtime", "hc_cvc_site", "hc_cvc_dateinserted", "hc_cvc_status", "hc_suc_site", "hc_suc_dateinserted", "hc_suc_status", "hc_tt_site", "hc_tt_dateinserted", "hc_tt_status", "hc_extradevicename", "hc_extradevicesite", "hc_extradevicedateinserted", "hc_extradevicestatus", "hc_intake", "hc_output", "hc_painscore", "hc_notes", "hc_plan", "hc_levelofcare"];
+            const dateOnlyFields = new Set(["hc_documentationdate"]);
+            const dateTimeFields = new Set(["hc_shiststarttime", "hc_shiftendtime", "hc_cvc_dateinserted", "hc_suc_dateinserted", "hc_tt_dateinserted"]);
+            const numericFields = new Set(["hc_levelofcare"]);
+            const stringFields = new Set([
+                "hc_shiftid", "hc_cvc_site", "hc_cvc_status", "hc_suc_site", "hc_suc_status",
+                "hc_tt_site", "hc_tt_status", "hc_extradevicename", "hc_extradevicesite",
+                "hc_extradevicedateinserted", "hc_extradevicestatus", "hc_intake", "hc_output",
+                "hc_painscore", "hc_notes", "hc_plan"
+            ]);
+
+            fields.forEach(f => {
+                const el = document.getElementById(f);
+                if (el && el.value) {
+                    if (dateOnlyFields.has(f)) payload[f] = el.value;
+                    else if (dateTimeFields.has(f)) payload[f] = new Date(el.value).toISOString();
+                    else if (numericFields.has(f)) payload[f] = parseInt(el.value, 10);
+                    else if (stringFields.has(f)) payload[f] = String(el.value).trim();
+                    else payload[f] = el.value.toString();
+                }
+            });
+
+            const bind = (fid, coll) => {
+                const v = document.getElementById(fid).value;
+                if (v) payload[`${NAV_PROPS[fid.toLowerCase()] || fid}@odata.bind`] = `/${coll}(${v.toLowerCase().replace(/[{}]/g, "")})`;
+            };
+
+            if (!IS_AMBULANCE_RECORD) {
+                bind("hc_ipd_patient", "ipd_patients");
+            }
+            bind("hc_handoverfrom", "systemusers");
+            const nurseId = document.getElementById("hc_assignednurse").value;
+            const nurseNavProp = await resolveAssignedNurseNavProp(id);
+            setLookupBind(payload, nurseNavProp, "systemusers", nurseId);
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Syncing Handover...");
+                console.log("Saving records with payload:", payload);
+                if (id) await parent.Xrm.WebApi.updateRecord(TABLE, id, payload);
+                else {
+                    const created = await parent.Xrm.WebApi.createRecord(TABLE, payload);
+                    id = created.id;
+                    document.getElementById("recordId").value = id;
+
+                    const fresh = await parent.Xrm.WebApi.retrieveRecord(TABLE, id, "?$select=hc_shiftid");
+                    if (fresh && fresh.hc_shiftid) {
+                        document.getElementById("hc_shiftid").value = fresh.hc_shiftid;
+                    }
+                }
+
+                await saveAllVitals();
+
+                parent.Xrm.Utility.closeProgressIndicator();
+                showToast("Handover saved.", "success");
+                toggleView(false);
+                loadHandovers();
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Clinical Sync Failure Details:", e);
+                const errorDetails = e.message || JSON.stringify(e);
+                const fe = document.getElementById("formError");
+                if (fe) { fe.textContent = "Clinical Sync Failure: " + errorDetails; fe.style.display = "block"; }
+                showToast("Save failed: " + errorDetails, "error");
+            } finally {
+                const saveBtn = document.getElementById("saveBtn");
+                if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>Save Handover Records</span>`; }
+            }
+        }
+
+        function toggleView(isEdit) {
+            document.getElementById("listView").style.display = isEdit ? "none" : "block";
+            document.getElementById("editView").style.display = isEdit ? "block" : "none";
+            window.scrollTo(0, 0);
+        }
+
+        function viewPatient(id) {
+            if (!id) return;
+            parent.Xrm.Navigation.openForm({ entityName: "ipd_patient", entityId: id });
+        }
+
+        // (list search/pagination is handled by filterHandovers / renderHandoverList above)
+
+        function openAlertModal() {
+            const patient = document.getElementById("hc_ipd_patient").value;
+            if (!patient) { showToast("Please select a patient first.", "error"); return; }
+            document.getElementById("alertDrawerOverlay").classList.add("open");
+            document.getElementById("alertDrawer").classList.add("open");
+            setSelectVal("alertType", "122990001");
+            setTimeout(() => { const m = document.getElementById("alertMessage"); if (m) m.focus(); }, 50);
+        }
+
+        function closeAlertModal() {
+            document.getElementById("alertDrawer").classList.remove("open");
+            document.getElementById("alertDrawerOverlay").classList.remove("open");
+            const m = document.getElementById("alertMessage");
+            if (m) m.value = "";
+        }
+
+        async function createManualAlert() {
+            const handoverId = (document.getElementById("recordId").value || "").toLowerCase().replace(/[{}]/g, "");
+            const message = document.getElementById("alertMessage").value.trim();
+            const type = document.getElementById("alertType").value;
+
+            if (!message) { showToast("Please enter an alert message.", "error"); return; }
+            if (!handoverId) { showToast("Please save the shift first before sending a manual alert.", "error"); return; }
+
+            const sendBtn = document.querySelector('#alertDrawer .drawer-footer .btn-primary');
+            if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Sending…"; }
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Initiating Critical Alert...");
+                const handover = await parent.Xrm.WebApi.retrieveRecord(
+                    TABLE,
+                    handoverId,
+                    "?$select=hc_shiftid,_hc_ipd_patient_value,_hc_ipd_visit_value,_hc_ambulancevisit_value,_hc_ambulancevisit_alex_value"
+                );
+                const visitId = (handover._hc_ipd_visit_value || "").toLowerCase().replace(/[{}]/g, "");
+                const patientInfo = await resolvePatientFromRecord(handover);
+                const patientId = (patientInfo?.id || "").toLowerCase().replace(/[{}]/g, "");
+                const ambInfoAlert = getHandoverAmbulanceInfo(handover);
+                const ambId = ambInfoAlert.id;
+                if (ambInfoAlert.key) AMB_ID_ENTITY_CACHE.set(ambInfoAlert.id, ambInfoAlert.key);
+
+                if (!patientId && !ambId) {
+                    throw new Error("This shift is not linked to a patient.");
+                }
+                if (!visitId && !ambId) {
+                    throw new Error("This shift is not linked to a visit.");
+                }
+
+                const shiftId = handover.hc_shiftid || document.getElementById("hc_shiftid").value || "---";
+                const payload = {
+                    "hc_message": `[Shift: ${shiftId}] ${message}`,
+                    "hc_alerttype": parseInt(type, 10),
+                    "hc_alertstatus": 122990000
+                };
+
+                if (patientId && patientId !== ambId) {
+                    payload["hc_ipd_Patient@odata.bind"] = `/ipd_patients(${patientId})`;
+                }
+                if (visitId) {
+                    payload["hc_ipd_Visit@odata.bind"] = `/ipd_visits(${visitId})`;
+                }
+                if (ambId) {
+                    const key = ambInfoAlert.key || await getAmbEntityKey(ambId);
+                    const ent = AMB_ENTITIES[key];
+                    const alertAmbMeta = await resolveAlertAmbulanceVisitNavPropFor(key);
+                    payload[`${alertAmbMeta.nav}@odata.bind`] = `/${ent.entitySet}(${ambId})`;
+                }
+                payload["hc_NursingShiftHandover@odata.bind"] = `/hc_nursingshifthandovers(${handoverId})`;
+
+                const followupId = await findLatestFollowupId(patientId, visitId, ambId);
+                if (followupId) {
+                    const followupMeta = await resolveAlertFollowupNavProp();
+                    payload[`${followupMeta.nav}@odata.bind`] = `/hc_doctorfollowuptreatmentplans(${followupId})`;
+                }
+
+                await parent.Xrm.WebApi.createRecord("hc_alerts", payload);
+                parent.Xrm.Utility.closeProgressIndicator();
+
+                closeAlertModal();
+                showToast("Alert Sent Successfully! The clinical team has been notified.", "success");
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Alert Error:", e);
+                showToast("Failed to send alert: " + (e.message || e), "error");
+            } finally {
+                const sendBtn2 = document.querySelector('#alertDrawer .drawer-footer .btn-primary');
+                if (sendBtn2) { sendBtn2.disabled = false; sendBtn2.textContent = "Send Critical Alert"; }
+            }
+        }
+
+        const CUSTOM_SELECT_DATA = {};
+
+        function initCustomDropdown(id, options, placeholder) {
+            CUSTOM_SELECT_DATA[id] = {
+                options: options,
+                placeholder: placeholder,
+                selectedValue: ""
+            };
+            rebuildCustomOptions(id, options);
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = placeholder;
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) hiddenInput.value = "";
+        }
+
+        function rebuildCustomOptions(id, options) {
+            const list = document.getElementById(`cs_opts_${id}`);
+            if (!list) return;
+            
+            const placeholder = CUSTOM_SELECT_DATA[id]?.placeholder || "Select option";
+            const selectedVal = CUSTOM_SELECT_DATA[id]?.selectedValue;
+            
+            let html = `<div class="custom-option placeholder-option" data-val="" data-text="${placeholder}">${placeholder}</div>`;
+            
+            if (options.length === 0) {
+                html += `<div class="custom-option no-results">No results found</div>`;
+            } else {
+                let displayOptions = options.slice(0, 150);
+                
+                if (selectedVal && !displayOptions.find(o => o.value === selectedVal)) {
+                    const selOpt = options.find(o => o.value === selectedVal);
+                    if (selOpt) {
+                        displayOptions.pop();
+                        displayOptions.unshift(selOpt);
+                    }
+                }
+                
+                html += displayOptions.map(opt => {
+                    const isSel = opt.value === selectedVal;
+                    const css = `custom-option${isSel ? ' selected' : ''}`;
+                    const safeText = opt.text.replace(/"/g, '&quot;');
+                    return `<div class="${css}" data-val="${opt.value}" data-text="${safeText}">${safeText}</div>`;
+                }).join('');
+                
+                if (options.length > 150) {
+                    html += `<div class="custom-option no-results" style="font-size:11px;">+ ${options.length - 150} more. Type to search...</div>`;
+                }
+            }
+            
+            list.innerHTML = html;
+            
+            if (!list.dataset.delegated) {
+                list.dataset.delegated = "true";
+                list.addEventListener("click", (e) => {
+                    const optDiv = e.target.closest(".custom-option");
+                    if (!optDiv) return;
+                    if (optDiv.classList.contains("no-results")) return;
+                    
+                    const val = optDiv.getAttribute("data-val") || "";
+                    const txt = optDiv.getAttribute("data-text") || placeholder;
+                    selectCustomOption(id, val, txt);
+                });
+            }
+        }
+
+        function selectCustomOption(id, value, text) {
+            if (CUSTOM_SELECT_DATA[id]) {
+                CUSTOM_SELECT_DATA[id].selectedValue = value;
+                if (value && !CUSTOM_SELECT_DATA[id].options.some(o => o.value === value)) {
+                    CUSTOM_SELECT_DATA[id].options.push({ value: value, text: text });
+                }
+            }
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) {
+                hiddenInput.value = value;
+                hiddenInput.dispatchEvent(new Event("change"));
+            }
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = text;
+            
+            closeCustomDropdown(id);
+        }
+
+        function toggleCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (!container) return;
+            const isActive = container.classList.contains("active");
+            
+            closeAllCustomDropdowns();
+            
+            if (!isActive) {
+                container.classList.add("active");
+                const searchInput = container.querySelector(".custom-select-search");
+                if (searchInput) {
+                    searchInput.value = "";
+                    filterCustomOptions(searchInput, id);
+                    setTimeout(() => searchInput.focus(), 50);
+                }
+            }
+        }
+
+        function closeCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (container) container.classList.remove("active");
+        }
+
+        function closeAllCustomDropdowns() {
+            document.querySelectorAll(".custom-select-container").forEach(el => el.classList.remove("active"));
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".custom-select-container")) {
+                closeAllCustomDropdowns();
+            }
+        });
+
+        let userSearchTimeout = null;
+
+        const SEARCHABLE_DROPDOWNS = {
+            hc_assignednurse: { entity: "systemuser", idField: "systemuserid", nameField: "fullname", emailField: "internalemailaddress" },
+            hc_handoverfrom:  { entity: "systemuser", idField: "systemuserid", nameField: "fullname", emailField: "internalemailaddress" },
+            hc_ipd_patient:   { entity: "ipd_patient", idField: "ipd_patientid", nameField: "ipd_patientname" }
+        };
+
+        function filterCustomOptions(searchInput, id) {
+            const query = searchInput.value.trim();
+            const queryUpper = query.toUpperCase();
+
+            const cfg = SEARCHABLE_DROPDOWNS[id];
+            if (cfg) {
+                if (userSearchTimeout) clearTimeout(userSearchTimeout);
+
+                const allOptions = CUSTOM_SELECT_DATA[id]?.options || [];
+                const localFiltered = allOptions.filter(opt =>
+                    opt.text.toUpperCase().includes(queryUpper) ||
+                    (opt.email || "").toUpperCase().includes(queryUpper)
+                );
+                rebuildCustomOptions(id, localFiltered);
+
+                if (query) {
+                    userSearchTimeout = setTimeout(async () => {
+                        try {
+                            const escaped = query.replace(/'/g, "''");
+                            const selectFields = cfg.emailField ? `${cfg.idField},${cfg.nameField},${cfg.emailField}` : `${cfg.idField},${cfg.nameField}`;
+                            const filterExpr = cfg.emailField
+                                ? `contains(${cfg.nameField}, '${escaped}') or contains(${cfg.emailField}, '${escaped}')`
+                                : `contains(${cfg.nameField}, '${escaped}')`;
+                            const odataQuery = `?$select=${selectFields}&$filter=${filterExpr}&$orderby=${cfg.nameField} asc&$top=50`;
+                            const res = await parent.Xrm.WebApi.retrieveMultipleRecords(cfg.entity, odataQuery);
+                            const items = res.entities.map(u => {
+                                const email = cfg.emailField ? (u[cfg.emailField] || "") : "";
+                                return {
+                                    value: u[cfg.idField].toLowerCase().replace(/[{}]/g, ""),
+                                    text: email ? `${u[cfg.nameField]} (${email})` : u[cfg.nameField],
+                                    email
+                                };
+                            });
+
+                            const selectedVal = CUSTOM_SELECT_DATA[id]?.selectedValue;
+                            if (selectedVal) {
+                                const hasSelected = items.some(u => u.value === selectedVal);
+                                if (!hasSelected) {
+                                    const matchedOpt = CUSTOM_SELECT_DATA[id]?.options.find(o => o.value === selectedVal);
+                                    if (matchedOpt) {
+                                        items.push(matchedOpt);
+                                    }
+                                }
+                            }
+
+                            rebuildCustomOptions(id, items);
+                        } catch (e) {
+                            console.error(`Error searching ${cfg.entity} on server:`, e);
+                        }
+                    }, 300);
+                } else {
+                    rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id]?.options || []);
+                }
+            } else {
+                const allOptions = CUSTOM_SELECT_DATA[id]?.options || [];
+                const filtered = allOptions.filter(opt => opt.text.toUpperCase().includes(queryUpper));
+                rebuildCustomOptions(id, filtered);
+            }
+        }
+
+        function setSelectVal(id, val) {
+            const hiddenInput = document.getElementById(id); if (!hiddenInput) return;
+            const cleanedVal = (val || "").toString().toLowerCase().replace(/[{}]/g, "");
+            hiddenInput.value = cleanedVal;
+            
+            if (CUSTOM_SELECT_DATA[id]) {
+                CUSTOM_SELECT_DATA[id].selectedValue = cleanedVal;
+                const matchedOpt = CUSTOM_SELECT_DATA[id].options.find(o => o.value.toString().toLowerCase().replace(/[{}]/g, "") === cleanedVal);
+                const text = matchedOpt ? matchedOpt.text : (CUSTOM_SELECT_DATA[id].placeholder || "—");
+                const valSpan = document.getElementById(`cs_val_${id}`);
+                if (valSpan) valSpan.textContent = text;
+                rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id].options);
+            }
+        }
+    </script>
+</body>
+</html>

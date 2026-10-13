@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homecare Patient Portal | Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold-600: #28170c; --gold-500: #A08561; --gold-400: #DBC7AC;
+            --gold-300: #efe2ce; --gold-200: #E6DBCD; --gold-100: #F8E5CA; --gold-50: #FBF8F5;
+            --green-600: #2E372D; --green-500: #49604C; --green-200: #D0DECE; --green-100: #F6F7F0;
+            --primary: #A08561; --primary-dark: #28170c;
+            --bg: #F4EFE8; --card: #ffffff; --text: #2D241E; --muted: #7A6F66; --border: #E8E2D9;
+            --red: #ef4444; --red-light: #fee2e2;
+            --radius-xl: 20px; --radius-lg: 14px; --radius-md: 10px; --radius-sm: 7px;
+            --shadow-sm: 0 1px 3px rgba(45,36,30,.06), 0 1px 8px rgba(45,36,30,.04);
+            --shadow-lg: 0 12px 40px rgba(45,36,30,.14), 0 4px 8px rgba(45,36,30,.06);
+            --gold-gradient: linear-gradient(135deg, #8B6E44 0%, #A88254 40%, #C9A472 70%, #D4AE7A 100%);
+            --green-gradient: linear-gradient(135deg, #3a4f3d, #49604C);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+        @keyframes fadeIn    { from{opacity:0} to{opacity:1} }
+        @keyframes fadeUp    { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes slideDown { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes shimmer   { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+        @keyframes spin      { to{transform:rotate(360deg)} }
+
+        .view { display:none; padding: 20px 28px 28px 28px; }
+        .view.active { display:block; animation:fadeIn .3s ease; }
+
+        /* Main Nav Tabs */
+        .main-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 0px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 6px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            width: fit-content;
+        }
+        .nav-tab {
+            background: transparent;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            font-family: 'Sora', sans-serif;
+        }
+        .nav-tab:hover {
+            color: var(--primary);
+            background: rgba(160, 133, 97, 0.05);
+        }
+        .nav-tab.active {
+            background: var(--gold-gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(160, 133, 97, 0.2);
+        }
+        .nav-count {
+            background: rgba(160, 133, 97, 0.14);
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 99px;
+            margin-left: 2px;
+            min-width: 8px;
+            display: inline-block;
+            text-align: center;
+        }
+        .nav-tab.active .nav-count { background: rgba(255, 255, 255, 0.25); color: white; }
+        .nav-count:empty { display: none; }
+
+        /* Header */
+        .header {
+            background: var(--gold-gradient); padding:30px 40px; border-radius:var(--radius-xl);
+            margin-bottom:24px; display:flex; justify-content:space-between; align-items:center;
+            gap:20px; color:white; box-shadow:var(--shadow-lg); position:relative; overflow:hidden;
+        }
+        .header::before { content:''; position:absolute; top:-80px; right:-80px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.06); pointer-events:none; }
+        .header-title h1 { font-family:'Lora',serif; font-size:24px; font-weight:600; display:flex; align-items:center; gap:12px; }
+        .header-title p { color:rgba(255,255,255,.8); font-size:13px; margin-top:4px; }
+        .search-wrapper { position:relative; width:320px; }
+        .search-wrapper input { width:100%; padding:11px 16px 11px 42px; border-radius:var(--radius-lg); border:1.5px solid rgba(255,255,255,.3); background:rgba(255,255,255,.15); color:white; font-size:13px; outline:none; font-family:'Sora',sans-serif; }
+        .search-wrapper input::placeholder { color:rgba(255,255,255,.6); }
+        .search-wrapper input:focus { background:rgba(255,255,255,.25); border-color:white; }
+        .search-icon { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:rgba(255,255,255,.65); font-size:13px; }
+
+        /* Table card */
+        .content-card { background:var(--card); border-radius:var(--radius-xl); border:1px solid var(--border); box-shadow:var(--shadow-sm); overflow:hidden; }
+        .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+        table { width:100%; border-collapse:collapse; }
+        th { background:var(--gold-50); text-align:left; padding:13px 22px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--primary); border-bottom:2px solid var(--gold-100); }
+        td { padding:17px 22px; border-bottom:1px solid var(--gold-50); font-size:13px; color:var(--text); vertical-align:middle; }
+        tbody tr { cursor:pointer; transition:background .15s; }
+        tbody tr:hover { background:var(--gold-50); box-shadow:inset 4px 0 0 var(--primary); }
+        tr:last-child td { border-bottom:none; }
+
+        .badge { padding:3px 10px; border-radius:99px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; display:inline-flex; align-items:center; gap:4px; }
+        .badge-care   { background:var(--green-100); color:var(--green-600); }
+        .badge-id     { background:var(--gold-100);  color:var(--gold-600); }
+        .badge-nurse  { background:var(--gold-100);  color:var(--gold-600); }
+        .badge-doctor { background:var(--green-100); color:var(--green-600); }
+        .badge-floor  { background:#e0f2fe; color:#0369a1; }
+        .skel { height:13px; border-radius:4px; background:linear-gradient(90deg,#f0ebe4 25%,#e6dfd6 50%,#f0ebe4 75%); background-size:200% 100%; animation:shimmer 1.6s infinite; }
+
+        /* Back button */
+        .back-btn { display:inline-flex; align-items:center; gap:7px; padding:7px 16px; border-radius:99px; border:1.5px solid var(--border); background:white; color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; margin-bottom:20px; font-family:'Sora',sans-serif; transition:all .2s; }
+        .back-btn:hover { background:var(--gold-50); color:var(--primary); border-color:var(--gold-300); }
+
+        /* Patient Hero */
+        .patient-hero { background:var(--gold-gradient); border-radius:var(--radius-xl); padding:34px 42px; margin-bottom:26px; color:white; box-shadow:var(--shadow-lg); position:relative; overflow:hidden; animation:fadeUp .4s ease both; }
+        .patient-hero::before { content:''; position:absolute; top:-90px; right:-70px; width:280px; height:280px; border-radius:50%; background:rgba(255,255,255,.07); pointer-events:none; }
+        .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:28px; flex-wrap:wrap; }
+        .hero-left { display:flex; align-items:center; gap:18px; }
+        .hero-avatar { width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,.2); border:2px solid rgba(255,255,255,.4); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+        .hero-name { font-family:'Lora',serif; font-size:26px; font-weight:600; }
+        .hero-meta { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
+        .hero-chip { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); padding:3px 10px; border-radius:99px; font-size:11px; font-weight:600; }
+        .hero-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); border-top:1px solid rgba(255,255,255,.18); padding-top:22px; gap:0; }
+        .hero-stat { padding:0 18px 0 0; border-right:1px solid rgba(255,255,255,.14); }
+        .hero-stat:last-child { border-right:none; }
+        .hero-stat .slbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,.6); margin-bottom:4px; }
+        .hero-stat .sval { font-size:13px; font-weight:600; }
+
+        /* Care team row — Assigned Nurse / Assigned Doctor as rich cards */
+        .care-team-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px; padding-top:20px; border-top:1px solid rgba(255,255,255,.18); }
+        .care-team-card { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:var(--radius-lg); padding:12px 14px; min-width:0; transition:background .2s ease, border-color .2s ease; }
+        .care-team-card:hover { background:rgba(255,255,255,.17); }
+        .ctc-icon { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.22); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; color:white; }
+        .care-team-card.unassigned .ctc-icon { background:rgba(255,255,255,.1); color:rgba(255,255,255,.55); }
+        .ctc-body { min-width:0; flex:1; }
+        .ctc-label { font-size:9.5px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:rgba(255,255,255,.62); margin-bottom:3px; display:flex; align-items:center; gap:5px; }
+        .ctc-status-dot { width:6px; height:6px; border-radius:50%; background:#6ee7a0; box-shadow:0 0 0 3px rgba(110,231,160,.22); flex-shrink:0; }
+        .care-team-card.unassigned .ctc-status-dot { background:rgba(255,255,255,.35); box-shadow:none; }
+        .ctc-name { font-size:14px; font-weight:700; color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .care-team-card.unassigned .ctc-name { color:rgba(255,255,255,.55); font-weight:600; font-style:italic; }
+
+        @media (max-width:680px) {
+            .care-team-row { grid-template-columns:1fr; gap:10px; margin-top:18px; padding-top:18px; }
+            .care-team-card { padding:13px 14px; border-radius:var(--radius-md); }
+            .ctc-icon { width:36px; height:36px; font-size:14px; }
+            .ctc-name { font-size:13.5px; white-space:normal; overflow-wrap:anywhere; }
+            .ctc-label { font-size:9px; }
+        }
+
+        /* Subgrids */
+        .subgrids { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+        @media(max-width:1060px){ .subgrids{ grid-template-columns:1fr; } }
+        .sg-card { background:var(--card); border-radius:var(--radius-xl); border:1px solid var(--border); box-shadow:var(--shadow-sm); overflow:hidden; animation:fadeUp .45s ease both; display:flex; flex-direction:column; min-height:680px; }
+        .sg-card:nth-child(2){ animation-delay:.07s; }
+        .sg-head { padding:16px 22px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); flex-shrink:0; }
+        .sg-head-left { display:flex; align-items:center; gap:11px; }
+        .sg-icon { width:36px; height:36px; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:15px; }
+        .sg-icon-nurse  { background:var(--gold-100);  color:var(--primary); }
+        .sg-icon-doctor { background:var(--green-100); color:var(--green-500); }
+        .sg-head-title { font-size:14px; font-weight:700; }
+        .sg-head-count { font-size:11px; color:var(--muted); font-weight:400; margin-top:2px; }
+        .sg-add-btn { display:inline-flex; align-items:center; gap:5px; padding:7px 14px; border-radius:99px; border:none; font-size:11px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all .2s; }
+        .sg-add-nurse  { background:var(--gold-100);  color:var(--gold-600); }
+        .sg-add-nurse:hover  { background:var(--gold-200); transform:translateY(-1px); }
+        .sg-add-doctor { background:var(--green-100); color:var(--green-600); }
+        .sg-add-doctor:hover { background:var(--green-200); transform:translateY(-1px); }
+        .sg-table-wrap { overflow:auto; flex:1; -webkit-overflow-scrolling:touch; }
+        .sg-table { width:100%; border-collapse:collapse; }
+        .sg-table th { background:var(--gold-50); text-align:left; padding:10px 16px; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:var(--primary); border-bottom:1px solid var(--gold-100); position:sticky; top:0; z-index:5; }
+        .sg-table td { padding:12px 16px; border-bottom:1px solid #faf6f0; font-size:12px; color:var(--text); vertical-align:middle; }
+        .sg-table tbody tr { cursor:pointer; transition:background .12s; }
+        .sg-table tbody tr:hover { background:#faf6f0; }
+        .sg-table tr:last-child td { border-bottom:none; }
+        .sg-empty { text-align:center; padding:34px 20px; color:var(--muted); display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; }
+        .sg-empty i { font-size:24px; opacity:.22; margin-bottom:9px; display:block; }
+        .sg-empty p { font-size:12px; line-height:1.6; }
+
+        /* Inline assignment panel */
+        .inline-panel { display:none; border-top:2px solid var(--gold-200); background:linear-gradient(to bottom,#fdfaf5,#faf5ee); padding:20px 22px; }
+        .inline-panel.doctor-panel { border-top-color:var(--green-200); background:linear-gradient(to bottom,#f5f9f5,#eef5ed); }
+        .inline-panel.open { display:block; animation:slideDown .22s ease; }
+        .panel-title { font-size:12px; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:7px; }
+        .panel-title.nurse-title  { color:var(--gold-600); }
+        .panel-title.doctor-title { color:var(--green-600); }
+        .assign-row { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; }
+        .assign-fields { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; }
+        .assign-field { display:flex; flex-direction:column; gap:5px; flex:1; min-width:150px; }
+        .assign-field label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+        .assign-field .req { color:var(--red); }
+        .assign-field input.invalid { border-color:var(--red) !important; background:var(--red-light); box-shadow:0 0 0 3px rgba(239,68,68,.12) !important; }
+        .assign-field input.invalid:focus { border-color:var(--red) !important; box-shadow:0 0 0 3px rgba(239,68,68,.16) !important; }
+        .assign-field input:disabled { background:#f3f0eb; color:var(--muted); cursor:not-allowed; opacity:.75; }
+        .field-msg { display:flex; align-items:center; gap:5px; font-size:10.5px; font-weight:600; line-height:1.4; max-height:0; opacity:0; overflow:hidden; transition:max-height .2s ease, opacity .18s ease, margin-top .2s ease; }
+        .field-msg i { font-size:10px; flex-shrink:0; }
+        .field-msg.field-hint { color:var(--muted); font-weight:500; max-height:16px; opacity:.85; margin-top:1px; }
+        .field-msg.field-error-show { color:var(--red); max-height:20px; opacity:1; margin-top:3px; animation:fieldShake .32s ease; }
+        @keyframes fieldShake { 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-3px)} 40%,60%{transform:translateX(3px)} }
+        .assign-field select, .assign-field input { padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); font-size:13px; background:white; outline:none; font-family:'Sora',sans-serif; color:var(--text); transition:border-color .18s,box-shadow .18s; width:100%; }
+        .assign-field select:focus, .assign-field input:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(160,133,97,.12); }
+        .assign-field.doctor-f select:focus, .assign-field.doctor-f input:focus { border-color:var(--green-500); box-shadow:0 0 0 3px rgba(73,96,76,.12); }
+        .assign-actions { display:flex; gap:8px; align-items:flex-end; }
+        .assign-actions-footer {
+            display:flex; gap:10px; align-items:center;
+            margin-top:16px; padding-top:16px; border-top:1px dashed var(--gold-200);
+        }
+        .inline-panel.doctor-panel .assign-actions-footer { border-top-color:var(--green-200); }
+        .assign-actions-footer .btn { min-width:120px; justify-content:center; }
+
+        /* Buttons */
+        .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:var(--radius-sm); border:none; font-size:12px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all .2s; white-space:nowrap; }
+        .btn-gold  { background:var(--gold-gradient); color:white; box-shadow:0 3px 10px rgba(160,133,97,.3); }
+        .btn-gold:hover { transform:translateY(-1px); box-shadow:0 5px 14px rgba(160,133,97,.38); }
+        .btn-green { background:var(--green-gradient); color:white; box-shadow:0 3px 10px rgba(73,96,76,.25); }
+        .btn-green:hover { transform:translateY(-1px); box-shadow:0 5px 12px rgba(73,96,76,.32); }
+        .btn-ghost { background:white; color:var(--muted); border:1.5px solid var(--border); }
+        .btn-ghost:hover { background:var(--gold-50); color:var(--text); }
+        .btn[disabled], .btn-dsave[disabled], .btn-dcancel[disabled] { opacity:.55; cursor:not-allowed; transform:none; box-shadow:none; }
+        .btn-spinner { width:12px; height:12px; border:2px solid rgba(255,255,255,.4); border-top-color:white; border-radius:50%; animation:spin 1s linear infinite; display:none; }
+
+        /* Drawer */
+        .overlay { position:fixed; inset:0; background:rgba(45,36,30,.42); backdrop-filter:blur(4px); z-index:900; display:none; opacity:0; transition:opacity .3s; }
+        .overlay.show { display:block; opacity:1; }
+        .drawer { position:fixed; top:0; right:-460px; width:100%; max-width:420px; height:100%; background:white; z-index:901; box-shadow:-10px 0 40px rgba(45,36,30,.14); transition:right .38s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; }
+        .drawer.open { right:0; }
+        .drawer-head { padding:22px 26px; border-bottom:1px solid var(--border); background:var(--gold-50); display:flex; justify-content:space-between; align-items:center; }
+        .drawer-head h2 { font-size:16px; font-weight:700; }
+        .drawer-head p  { font-size:12px; color:var(--muted); margin-top:3px; }
+        .drawer-close { width:28px; height:28px; border-radius:50%; border:1px solid var(--border); background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; transition:all .2s; flex-shrink:0; }
+        .drawer-close:hover { background:var(--gold-100); color:var(--text); }
+        .drawer-body { flex:1; overflow-y:auto; padding:24px 26px; display:flex; flex-direction:column; gap:16px; -webkit-overflow-scrolling:touch; }
+        .drawer-pat-card { background:var(--gold-50); border:1px solid var(--gold-200); border-radius:var(--radius-md); padding:14px; }
+        .dpc-lbl { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--primary); margin-bottom:10px; }
+        .dpc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .dpc-item .di-l { font-size:10px; color:var(--muted); font-weight:600; margin-bottom:2px; }
+        .dpc-item .di-v { font-size:13px; font-weight:700; word-break:break-word; }
+        .drawer-field { display:flex; flex-direction:column; gap:6px; }
+        .drawer-field label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+        .drawer-field select { padding:10px 13px; border-radius:var(--radius-md); border:1.5px solid var(--border); font-size:13px; background:#fdfaf6; outline:none; font-family:'Sora',sans-serif; color:var(--text); transition:border-color .18s; width:100%; }
+        .drawer-field select:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(160,133,97,.12); background:white; }
+        .custom-select-container { position: relative; width: 100%; }
+        .custom-select-trigger { display: flex; justify-content: space-between; align-items: center; padding: 10px 13px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 13px; background: #fdfaf6; color: var(--text); cursor: pointer; font-family: 'Sora', sans-serif; transition: all .18s; user-select: none; box-sizing: border-box; min-height:42px; }
+        .custom-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; text-align: left; margin-right: 8px; }
+        .custom-select-trigger:hover { border-color: var(--gold-400); }
+        .custom-select-container.is-disabled .custom-select-trigger { background:#f3f0eb; color:var(--muted); cursor:not-allowed; border-color:var(--border); }
+        .custom-select-container.is-disabled .custom-select-trigger:hover { border-color:var(--border); }
+        .custom-select-container.active .custom-select-trigger { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(160,133,97,.12); background: white; }
+        .custom-select-trigger i { font-size: 10px; color: var(--muted); transition: transform .2s ease; flex-shrink:0; }
+        .custom-select-container.active .custom-select-trigger i { transform: rotate(180deg); }
+        .custom-dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); z-index: 1000; margin-top: 5px; display: none; flex-direction: column; overflow: hidden; animation: fadeIn .15s ease; }
+        .custom-select-container.active .custom-dropdown-menu { display: flex; }
+        .custom-search-wrap { position: relative; padding: 8px; border-bottom: 1px solid var(--border); background: #faf6f0; }
+        .custom-select-search { width: 100%; padding: 8px 12px 8px 34px !important; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; outline: none; font-family: 'Sora', sans-serif; box-sizing: border-box; background: white; }
+        .custom-select-search:focus { border-color: var(--primary); }
+        .select-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); pointer-events: none; }
+        .custom-options-list { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling:touch; }
+        .custom-option { padding: 9px 12px; font-size: 12px; cursor: pointer; transition: background .12s; color: var(--text); font-family: 'Sora', sans-serif; }
+        .custom-option:hover { background: #faf6f0; color: var(--primary); }
+        .custom-option.selected { background: var(--gold-100); color: var(--primary); font-weight: 600; }
+        .custom-option.no-results { color: var(--muted); text-align: center; padding: 14px; cursor: default; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+        .drawer-foot { padding:18px 26px; border-top:1px solid var(--border); display:flex; gap:10px; }
+        .btn-dsave { flex:1; padding:11px; border-radius:var(--radius-md); border:none; background:var(--gold-gradient); color:white; font-size:13px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; display:flex; align-items:center; justify-content:center; gap:7px; box-shadow:0 3px 10px rgba(160,133,97,.28); transition:all .2s; }
+        .btn-dsave:hover { transform:translateY(-1px); }
+        .btn-dcancel { flex:1; padding:11px; border-radius:var(--radius-md); border:1.5px solid var(--border); background:white; color:var(--text); font-size:13px; font-weight:600; cursor:pointer; font-family:'Sora',sans-serif; transition:all .2s; }
+        .btn-dcancel:hover { background:var(--gold-50); }
+
+        /* Toast */
+        .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(70px); background:var(--text); color:white; padding:10px 20px; border-radius:99px; font-size:12px; font-weight:600; z-index:9999; transition:transform .3s cubic-bezier(.4,0,.2,1); display:flex; align-items:center; gap:8px; white-space:nowrap; font-family:'Sora',sans-serif; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis; }
+        .toast.show { transform:translateX(-50%) translateY(0); }
+        .toast.success { background:var(--green-600); }
+        .toast.error   { background:var(--red); }
+
+        .filter-segments {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .segment {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.85);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
+            white-space:nowrap;
+        }
+        .segment:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .segment.active {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ══════════════════════════════════════════════════════════
+           RESPONSIVE / MOBILE ENHANCEMENTS
+           ══════════════════════════════════════════════════════════ */
+
+        html { -webkit-text-size-adjust: 100%; }
+        img, svg { max-width: 100%; }
+        button, input, select { font-size: 16px; } /* prevents iOS auto-zoom on focus */
+        .btn, .nav-tab, .segment, .sg-add-btn, .back-btn, .custom-option, .drawer-close { -webkit-tap-highlight-color: transparent; }
+
+        /* Tablet & below */
+        @media (max-width: 900px) {
+            .view { padding: 16px 18px 22px 18px; }
+            .header { padding: 24px 26px; border-radius: var(--radius-lg); }
+            .patient-hero { padding: 26px 26px; }
+            .subgrids { gap: 16px; }
+            .sg-card { min-height: 480px; }
+            .drawer { max-width: 380px; }
+        }
+
+        /* Mobile */
+        @media (max-width: 680px) {
+            body { overflow-x: hidden; }
+            .view { padding: 12px 12px 20px 12px; }
+
+            /* Tab switcher */
+            div[style*="padding: 24px 28px 0 28px"] { padding: 14px 12px 0 12px !important; }
+            .main-nav { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+            .main-nav::-webkit-scrollbar { display: none; }
+            .nav-tab { flex: 1 1 0; justify-content: center; padding: 10px 12px; font-size: 12px; white-space: nowrap; }
+
+            /* Header */
+            .header { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; border-radius: var(--radius-lg); }
+            .header-title h1 { font-size: 19px; flex-wrap: wrap; }
+            .header-title p { font-size: 12px; }
+            .header > div[style*="display:flex; align-items:center; gap:16px"] { flex-direction: column; align-items: stretch !important; gap: 10px !important; }
+            .header > div[style*="display:flex; align-items:center; gap:16px"] > div { width: 100%; }
+            .search-wrapper { width: 100% !important; }
+            .filter-segments { width: 100%; overflow-x: auto; scrollbar-width: none; }
+            .filter-segments::-webkit-scrollbar { display: none; }
+            .segment { padding: 8px 12px; font-size: 11.5px; }
+            #loadVisitsBtn, #loadAmbulanceBtn { width: 100%; justify-content: center; }
+            div[style*="gap:10px; flex-wrap:wrap"] { width: 100%; }
+
+            /* Tables → keep horizontal scroll but tighten cell padding */
+            th { padding: 10px 12px; font-size: 9px; }
+            td { padding: 12px 12px; font-size: 12.5px; }
+            .content-card { border-radius: var(--radius-lg); }
+            #visitsResultCount { font-size: 11px; }
+            .content-card > div[style*="justify-content:space-between"] { padding: 10px 14px !important; }
+
+            /* Patient hero */
+            .patient-hero { padding: 20px; border-radius: var(--radius-lg); }
+            .hero-top { gap: 14px; margin-bottom: 20px; }
+            .hero-left { gap: 12px; }
+            .hero-avatar { width: 48px; height: 48px; font-size: 18px; }
+            .hero-name { font-size: 20px; }
+            .hero-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 0; row-gap: 16px; padding-top: 18px; }
+            .hero-stat { border-right: none; padding: 0; }
+            .hero-stat .slbl { font-size: 9px; }
+            .hero-stat .sval { font-size: 12.5px; }
+
+            /* Back button */
+            .back-btn { width: 100%; justify-content: center; margin-bottom: 14px; }
+
+            /* Subgrid cards */
+            .subgrids { grid-template-columns: 1fr; gap: 14px; }
+            .sg-card { min-height: 380px; border-radius: var(--radius-lg); }
+            .sg-head { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+            .sg-head-title { font-size: 13px; }
+            .sg-add-btn { padding: 7px 12px; font-size: 10.5px; }
+            .sg-table th { padding: 8px 10px; font-size: 8.5px; }
+            .sg-table td { padding: 10px 10px; font-size: 11.5px; }
+
+            /* Inline assign panel */
+            .inline-panel { padding: 16px; }
+            .assign-row, .assign-fields { flex-direction: column; align-items: stretch; gap: 12px; }
+            .assign-field { min-width: 0; width: 100%; }
+            .assign-actions, .assign-actions-footer { width: 100%; }
+            .assign-actions .btn, .assign-actions-footer .btn { flex: 1; justify-content: center; min-width: 0; }
+
+            /* Drawer becomes full-screen sheet */
+            .drawer, #ambDrawer { max-width: 100%; right: -100%; }
+            .drawer-head { padding: 18px 18px; }
+            .drawer-body { padding: 18px; gap: 14px; }
+            .drawer-foot { padding: 14px 18px; }
+            .dpc-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+            /* Toast */
+            .toast { bottom: 16px; font-size: 11.5px; padding: 9px 16px; white-space: normal; text-align: center; }
+        }
+
+        /* Small phones */
+        @media (max-width: 400px) {
+            .header-title h1 { font-size: 17px; }
+            .hero-name { font-size: 18px; }
+            .hero-grid { grid-template-columns: 1fr 1fr; }
+            .nav-tab { font-size: 11px; padding: 9px 8px; gap: 5px; }
+            .nav-tab i { font-size: 11px; }
+            th, td { padding: 9px 10px; }
+        }
+
+        @media (max-width:680px) {
+            .header { flex-direction:column; } .search-wrapper { width:100%; }
+            .hero-top { flex-direction:column; }
+            .assign-row, .assign-fields { flex-direction:column; }
+        }
+
+        /* ══════════════════════════════════════════════════════════
+           MOBILE-ONLY DETAIL TAB SWITCHER — lets the person jump
+           straight to Doctor Follow-ups instead of scrolling past the
+           full Nursing Shifts card first.
+           ══════════════════════════════════════════════════════════ */
+        .detail-tab-switch { display:none; }
+        @media (max-width:680px) {
+            .detail-tab-switch {
+                display:flex; gap:6px; margin-bottom:14px; background:rgba(255,255,255,.75);
+                backdrop-filter:blur(10px); padding:5px; border-radius:var(--radius-lg);
+                border:1px solid var(--border); position:sticky; top:8px; z-index:60;
+                box-shadow:var(--shadow-lg);
+            }
+            .detail-tab {
+                flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+                background:transparent; border:none; padding:10px 8px; border-radius:var(--radius-md);
+                font-size:11.5px; font-weight:700; color:var(--muted); font-family:'Sora',sans-serif;
+                cursor:pointer; transition:all .2s ease; white-space:nowrap;
+            }
+            .detail-tab i { font-size:12px; }
+            .detail-tab[data-target="nursing"].active { background:var(--gold-gradient); color:white; box-shadow:0 3px 10px rgba(160,133,97,.28); }
+            .detail-tab[data-target="doctor"].active  { background:var(--green-gradient); color:white; box-shadow:0 3px 10px rgba(73,96,76,.28); }
+            .detail-tab-count {
+                background:rgba(160,133,97,.14); color:var(--primary); font-size:9px; font-weight:800;
+                padding:1px 6px; border-radius:99px; min-width:6px; text-align:center;
+            }
+            .detail-tab.active .detail-tab-count { background:rgba(255,255,255,.28); color:white; }
+            .detail-tab-count:empty { display:none; }
+
+            /* Only render the active card on mobile — the other one collapses
+               out of the layout instead of requiring a long scroll to reach. */
+            .subgrids.show-nursing .doctor-card-panel { display:none; }
+            .subgrids.show-doctor  .nurse-card-panel  { display:none; }
+        }
+
+        /* ══════════════════════════════════════════════════════════
+           ACCESSIBILITY / MOTION / MICRO-POLISH
+           ══════════════════════════════════════════════════════════ */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+        .nav-tab:focus-visible, .segment:focus-visible, .custom-select-trigger:focus-visible,
+        tbody tr:focus-visible, .sg-table tbody tr:focus-visible {
+            outline: 2.5px solid var(--primary);
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        .content-card, .sg-card { transition: box-shadow .25s ease, transform .25s ease; }
+        .content-card:hover { box-shadow: 0 8px 28px rgba(45,36,30,.09), 0 2px 6px rgba(45,36,30,.05); }
+
+        /* Safe-area support for notched phones */
+        .toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+        .drawer-foot { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+        @media (max-width: 680px) {
+            .toast { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+            .drawer-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+        }
+
+        /* ══════════════════════════════════════════════════════════
+           MOBILE CARD TABLES — replaces horizontal-scroll tables with
+           stacked, labeled cards below 680px for real usability on phones
+           ══════════════════════════════════════════════════════════ */
+        @media (max-width: 680px) {
+            .content-card table { display: block; }
+            .content-card thead { display: none; }
+            .content-card tbody { display: block; }
+            .content-card tbody tr { display: block; }
+            .content-card tbody tr:hover { box-shadow: none; }
+            .content-card tbody tr[data-visit-id] {
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                margin: 10px 12px;
+                padding: 6px 14px;
+                background: var(--card);
+                box-shadow: var(--shadow-sm);
+                transition: transform .15s ease, box-shadow .15s ease;
+            }
+            .content-card tbody tr[data-visit-id]:active {
+                transform: scale(.98);
+            }
+            .content-card tbody tr[data-grp-header] { margin: 14px 12px 0 12px; border-radius: var(--radius-lg); overflow: hidden; }
+            .content-card tbody tr[data-grp-row] { margin: 10px 12px; padding: 6px 14px; border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--card); }
+            .content-card td { display: block; border: none !important; padding: 9px 0 !important; }
+            .content-card tbody tr[data-visit-id] td:not(:last-child),
+            .content-card tbody tr[data-grp-row] td:not(:last-child) { border-bottom: 1px dashed var(--gold-100) !important; }
+            .content-card td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 9px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: .08em;
+                color: var(--primary);
+                margin-bottom: 4px;
+            }
+            .content-card tr[data-grp-header] td { padding: 10px !important; }
+
+            /* ── Nursing Shifts / Doctor Follow-up subgrids ──────────
+               These were still relying on inner horizontal scroll inside
+               an already-narrow card. Convert to the same stacked, labeled
+               card pattern as the main tables above for consistency. */
+            .sg-table { display: block; }
+            .sg-table thead { display: none; }
+            .sg-table tbody { display: block; }
+            .sg-table tbody tr { display: block; }
+            .sg-table tbody tr:hover { background: none; }
+            .sg-table tbody tr[onclick] {
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                margin: 10px 14px;
+                padding: 4px 14px;
+                background: var(--card);
+                box-shadow: var(--shadow-sm);
+                transition: transform .15s ease;
+            }
+            .sg-table tbody tr[onclick]:active { transform: scale(.98); }
+            .sg-table td {
+                display: block;
+                border: none !important;
+                padding: 8px 0 !important;
+                white-space: normal !important;
+                max-width: none !important;
+                overflow: visible !important;
+                text-overflow: unset !important;
+            }
+            .sg-table tbody tr[onclick] td:not(:last-child) { border-bottom: 1px dashed var(--gold-100) !important; }
+            .sg-table td[data-label]::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 8.5px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: .08em;
+                color: var(--primary);
+                margin-bottom: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+    <i id="toastIcon" class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg"></span>
+</div>
+
+<!-- TAB SWITCHER -->
+<div style="padding: 24px 28px 0 28px; display: flex; justify-content: flex-start;">
+    <div class="main-nav">
+        <button class="nav-tab active" id="tabActiveVisits" onclick="switchMainTab('active-visits')">
+            <i class="fa-solid fa-hospital-user"></i> Cash Patients <span class="nav-count" id="navCountVisits"></span>
+        </button>
+        <button class="nav-tab" id="tabCreditPatients" onclick="switchMainTab('credit-patients')">
+            <i class="fa-solid fa-truck-medical"></i> Credit Patients <span class="nav-count" id="navCountCredit"></span>
+        </button>
+    </div>
+</div>
+
+<!-- VIEW 1: PORTAL -->
+<div id="portalView" class="view active">
+    <header class="header">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-users-gear"></i> Clinical Assignment Portal</h1>
+            <p>Managing Active Virtual Care Visits &amp; Team Attribution</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div class="filter-segments">
+                    <button class="segment active" data-region="all" onclick="selectRegion('all')">All Sites</button>
+                    <button class="segment" data-region="cairo" onclick="selectRegion('cairo')">Cairo (AMH)</button>
+                    <button class="segment" data-region="alex" onclick="selectRegion('alex')">Alexandria</button>
+                </div>
+                <button class="btn btn-gold" id="loadVisitsBtn" onclick="applyRegionFilter()" style="height:38px;padding:0 18px;font-size:13px;">
+                    <i class="fa-solid fa-rotate"></i> Load
+                </button>
+            </div>
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchVisits" placeholder="Search by patient name or ID…" oninput="filterVisits()">
+            </div>
+        </div>
+    </header>
+    <div class="content-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 22px; border-bottom:1px solid var(--border);">
+            <div style="font-size:12px; color:var(--muted); font-weight:600;" id="visitsResultCount">Loading visits…</div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient</th><th>Visit Ref</th><th>Admission</th><th>Floor</th><th>Level of Care</th><th>Assigned Staff</th>
+                    </tr>
+                </thead>
+                <tbody id="visitsData">
+                    <tr><td colspan="6" style="padding:20px 22px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:65%;"></div><div class="skel" style="width:42%;"></div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- VIEW 3: CREDIT PORTAL -->
+<div id="creditPortalView" class="view">
+    <header class="header" style="background: var(--green-gradient);">
+        <div class="header-title">
+            <h1><i class="fa-solid fa-truck-medical"></i> Credit Patients</h1>
+            <p>Ambulance Visits &amp; Credit Lookup</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div class="filter-segments">
+                    <button class="segment active" data-cregion="all" onclick="selectCreditRegion('all')">All Sites</button>
+                    <button class="segment" data-cregion="cairo" onclick="selectCreditRegion('cairo')">Cairo</button>
+                    <button class="segment" data-cregion="alex" onclick="selectCreditRegion('alex')">Alexandria</button>
+                </div>
+            </div>
+            <div class="search-wrapper" style="width: 380px;">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchAmbulance" placeholder="Search by name, patient code, or visit ID…" oninput="handleAmbulanceSearchInput()">
+            </div>
+            <button class="btn" id="loadAmbulanceBtn" onclick="loadAmbulanceVisits()" style="height:38px;padding:0 18px;font-size:13px;background:white;color:var(--green-600);border:none;font-weight:600;box-shadow:var(--shadow-sm);">
+                <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+        </div>
+    </header>
+    <div class="content-card">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="padding-left: 40px;">Visit ID</th>
+                        <th>Arrival Date</th>
+                        <th>Assigned Staff</th>
+                    </tr>
+                </thead>
+                <tbody id="ambulanceData">
+                    <tr>
+                        <td colspan="3" style="padding:40px; text-align:center; color:var(--muted);">
+                            <div style="font-size: 24px; opacity: 0.3; margin-bottom: 12px;"><i class="fa-solid fa-search"></i></div>
+                            <div>Type a Patient Name, Code, or Visit ID to search for Credit Patients.</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- DRAWER -->
+<div id="drawerOverlay" class="overlay" onclick="closeDrawer()"></div>
+<div id="drawer" class="drawer">
+    <div class="drawer-head">
+        <div><h2 id="drawerTitle">Assign Clinical Team</h2><p id="drawerSub">Visit Clinical Assignment</p></div>
+        <button class="drawer-close" onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+        <input type="hidden" id="drawerVisitId">
+        <div class="drawer-pat-card">
+            <div class="dpc-lbl"><i class="fa-solid fa-user" style="margin-right:5px;"></i>Patient Profile</div>
+            <div class="dpc-grid">
+                <div class="dpc-item"><div class="di-l">Code</div><div class="di-v"><span id="drawerPatientCode" class="badge badge-id">—</span></div></div>
+                <div class="dpc-item"><div class="di-l">Age</div><div class="di-v" id="drawerPatientAge">—</div></div>
+                <div class="dpc-item"><div class="di-l">Gender</div><div class="di-v" id="drawerPatientGender">—</div></div>
+            </div>
+        </div>
+        <div class="drawer-field">
+            <label>Level of Care</label>
+            <div class="custom-select-container" id="cs_inputVisitCare">
+                <div class="custom-select-trigger" onclick="toggleCustomDropdown('inputVisitCare')">
+                    <span id="cs_val_inputVisitCare">Loading…</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown-menu" id="cs_menu_inputVisitCare">
+                    <div class="custom-options-list" id="cs_opts_inputVisitCare"></div>
+                </div>
+                <input type="hidden" id="inputVisitCare" value="">
+            </div>
+        </div>
+        <div class="drawer-field">
+            <label>Assigned Nurse</label>
+            <div class="custom-select-container" id="cs_inputNurse">
+                <div class="custom-select-trigger" onclick="toggleCustomDropdown('inputNurse')">
+                    <span id="cs_val_inputNurse">— Select Nurse —</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown-menu" id="cs_menu_inputNurse">
+                    <div class="custom-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'inputNurse')" placeholder="Search by name or email…">
+                    </div>
+                    <div class="custom-options-list" id="cs_opts_inputNurse"></div>
+                </div>
+                <input type="hidden" id="inputNurse" value="">
+            </div>
+        </div>
+        <div class="drawer-field">
+            <label>Doctor (Follow-up)</label>
+            <div class="custom-select-container" id="cs_inputDoctorFollowUp">
+                <div class="custom-select-trigger" onclick="toggleCustomDropdown('inputDoctorFollowUp')">
+                    <span id="cs_val_inputDoctorFollowUp">— Select Doctor —</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="custom-dropdown-menu" id="cs_menu_inputDoctorFollowUp">
+                    <div class="custom-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'inputDoctorFollowUp')" placeholder="Search by name or email…">
+                    </div>
+                    <div class="custom-options-list" id="cs_opts_inputDoctorFollowUp"></div>
+                </div>
+                <input type="hidden" id="inputDoctorFollowUp" value="">
+            </div>
+        </div>
+    </div>
+    <div class="drawer-foot">
+        <button class="btn-dsave" id="drawerSaveBtn" onclick="saveAssignment()">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span id="saveLabel">Save Assignment</span>
+            <div class="btn-spinner" id="saveSpinner"></div>
+        </button>
+        <button class="btn-dcancel" onclick="closeDrawer()">Close</button>
+    </div>
+</div>
+
+<!-- AMBULANCE DRAWER -->
+<div id="ambDrawerOverlay" class="overlay" onclick="closeAmbulanceDrawer()"></div>
+<div id="ambDrawer" class="drawer" style="max-width: 500px; right: -540px;">
+    <div class="drawer-head" style="background: var(--green-100); border-bottom: 1.5px solid var(--green-200);">
+        <div>
+            <h2 id="ambDrawerTitle" style="color: var(--green-600);">Ambulance Visit Details</h2>
+            <p id="ambDrawerSub">Credit Patient Profile &amp; Invoice</p>
+        </div>
+        <button class="drawer-close" onclick="closeAmbulanceDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" style="gap: 20px;">
+        <div class="drawer-pat-card" style="background: var(--green-100); border-color: var(--green-200);">
+            <div class="dpc-lbl" style="color: var(--green-600);"><i class="fa-solid fa-id-card" style="margin-right:5px;"></i>Patient Identity</div>
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+                <div><strong>English Name:</strong> <span id="ambPatEnName">—</span></div>
+                <div><strong>Arabic Name:</strong> <span id="ambPatArName">—</span></div>
+                <div><strong>Patient Code:</strong> <span id="ambPatCode" class="badge badge-care">—</span></div>
+            </div>
+        </div>
+        
+        <!-- Financial Box -->
+        <div class="drawer-pat-card" style="background: #f0fdf4; border-color: #bbf7d0;">
+            <div class="dpc-lbl" style="color: #166534;"><i class="fa-solid fa-wallet" style="margin-right:5px;"></i>Financial Summary</div>
+            <div class="dpc-grid">
+                <div class="dpc-item"><div class="di-l">Amount Due</div><div class="di-v" id="ambAmtDue" style="font-weight:700;">—</div></div>
+                <div class="dpc-item"><div class="di-l">Amount Paid</div><div class="di-v" id="ambAmtPaid" style="color:green;font-weight:700;">—</div></div>
+                <div class="dpc-item"><div class="di-l">Balance</div><div class="di-v" id="ambAmtBal" style="color:red;font-weight:700;">—</div></div>
+                <div class="dpc-item"><div class="di-l">Wallet</div><div class="di-v" id="ambWallet">—</div></div>
+            </div>
+        </div>
+
+        <!-- Visit Information -->
+        <div class="drawer-pat-card" style="background: #f8fafc; border-color: #e2e8f0;">
+            <div class="dpc-lbl" style="color: #475569;"><i class="fa-solid fa-hospital" style="margin-right:5px;"></i>Visit Details</div>
+            <div class="dpc-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="dpc-item"><div class="di-l">Visit ID</div><div class="di-v" id="ambVisitId">—</div></div>
+                <div class="dpc-item"><div class="di-l">Invoice Code</div><div class="di-v" id="ambInvoiceCode">—</div></div>
+                <div class="dpc-item"><div class="di-l">Arrival Time</div><div class="di-v" id="ambArrivalTime">—</div></div>
+                <div class="dpc-item"><div class="di-l">Discharge Time</div><div class="di-v" id="ambDischargeTime">—</div></div>
+                <div class="dpc-item"><div class="di-l">Visit Type ID</div><div class="di-v" id="ambVisitType">—</div></div>
+                <div class="dpc-item"><div class="di-l">Classification ID</div><div class="di-v" id="ambClassification">—</div></div>
+            </div>
+        </div>
+
+        <!-- Contact & Demographics -->
+        <div class="drawer-pat-card" style="background: #fffbeb; border-color: #fde68a;">
+            <div class="dpc-lbl" style="color: #b45309;"><i class="fa-solid fa-phone" style="margin-right:5px;"></i>Contact &amp; Demographics</div>
+            <div class="dpc-grid">
+                <div class="dpc-item"><div class="di-l">Phone</div><div class="di-v" id="ambPhone">—</div></div>
+                <div class="dpc-item"><div class="di-l">Gender</div><div class="di-v" id="ambGender">—</div></div>
+                <div class="dpc-item"><div class="di-l">Birth Date</div><div class="di-v" id="ambDOB">—</div></div>
+                <div class="dpc-item"><div class="di-l">Nationality</div><div class="di-v" id="ambNationality">—</div></div>
+                <div class="dpc-item" style="grid-column: span 2;"><div class="di-l">ID Document</div><div class="di-v" id="ambIDDoc">—</div></div>
+            </div>
+        </div>
+        
+        <!-- Specialty Info -->
+        <div class="drawer-pat-card" style="background: #fdf4ff; border-color: #f5d0fe;">
+            <div class="dpc-lbl" style="color: #86198f;"><i class="fa-solid fa-stethoscope" style="margin-right:5px;"></i>Medical Specialties</div>
+            <div class="dpc-grid" style="grid-template-columns: 1fr;">
+                <div class="dpc-item"><div class="di-l">Main Specialty</div><div class="di-v" id="ambMainSpecialty">—</div></div>
+                <div class="dpc-item" style="margin-top:6px;"><div class="di-l">Specialty</div><div class="di-v" id="ambSpecialty">—</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="drawer-foot" style="background: var(--green-100); border-top: 1.5px solid var(--green-200);">
+        <button class="btn btn-green" style="width: 100%; justify-content: center; padding: 11px;" onclick="closeAmbulanceDrawer()">
+            <i class="fa-solid fa-check"></i> Done
+        </button>
+    </div>
+</div>
+
+<!-- VIEW 2: VISIT DETAIL -->
+<div id="visitDetailView" class="view">
+    <button class="back-btn" onclick="showView(LAST_PORTAL_VIEW)"><i class="fa-solid fa-arrow-left"></i> Back to Portal</button>
+
+    <div class="patient-hero">
+        <div class="hero-top">
+            <div class="hero-left">
+                <div class="hero-avatar"><i class="fa-solid fa-user-injured"></i></div>
+                <div>
+                    <div class="hero-name" id="heroName">—</div>
+                    <div class="hero-meta">
+                        <span class="hero-chip" id="heroCode">—</span>
+                        <span class="hero-chip" id="heroFloor">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-grid">
+            <div class="hero-stat"><div class="slbl">Age</div><div class="sval" id="heroAge">—</div></div>
+            <div class="hero-stat"><div class="slbl">Gender</div><div class="sval" id="heroGender">—</div></div>
+            <div class="hero-stat"><div class="slbl">Phone</div><div class="sval" id="heroPhone">—</div></div>
+            <div class="hero-stat"><div class="slbl">Admission</div><div class="sval" id="heroAdmission">—</div></div>
+        </div>
+    </div>
+
+    <div class="detail-tab-switch" id="detailTabSwitch">
+        <button class="detail-tab active" data-target="nursing" onclick="switchDetailTab('nursing')">
+            <i class="fa-solid fa-user-nurse"></i> Nursing <span class="detail-tab-count" id="tabCountNursing"></span>
+        </button>
+        <button class="detail-tab" data-target="doctor" onclick="switchDetailTab('doctor')">
+            <i class="fa-solid fa-user-doctor"></i> Doctor <span class="detail-tab-count" id="tabCountDoctor"></span>
+        </button>
+    </div>
+
+    <div class="subgrids show-nursing" id="subgridsContainer">
+
+        <!-- NURSING SHIFTS -->
+        <div class="sg-card nurse-card-panel">
+            <div class="sg-head">
+                <div class="sg-head-left">
+                    <div class="sg-icon sg-icon-nurse"><i class="fa-solid fa-user-nurse"></i></div>
+                    <div><div class="sg-head-title">Nursing Shifts</div><div class="sg-head-count" id="shiftCount">—</div></div>
+                </div>
+                <button class="sg-add-btn sg-add-nurse" id="addNurseBtn" onclick="toggleNursePanel('new')"><i class="fa-solid fa-plus"></i> Assign Nurse</button>
+            </div>
+
+            <div id="nursePanel" class="inline-panel">
+                <div class="panel-title nurse-title"><i class="fa-solid fa-user-nurse"></i><span id="nursePanelTitle">Assign Nurse to Shift</span></div>
+                <input type="hidden" id="nurseShiftId">
+                <div class="assign-fields">
+                    <div class="assign-field">
+                        <label>Nurse <span class="req">*</span></label>
+                        <div class="custom-select-container" id="cs_ns_nurse">
+                            <div class="custom-select-trigger" onclick="toggleCustomDropdown('ns_nurse')">
+                                <span id="cs_val_ns_nurse">— Select Nurse —</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="custom-dropdown-menu" id="cs_menu_ns_nurse">
+                                <div class="custom-search-wrap">
+                                    <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                    <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'ns_nurse')" placeholder="Search by name or email…">
+                                </div>
+                                <div class="custom-options-list" id="cs_opts_ns_nurse"></div>
+                            </div>
+                            <input type="hidden" id="ns_nurse" value="">
+                        </div>
+                    </div>
+                    <div class="assign-field">
+                        <label>Level of Care <span class="req">*</span></label>
+                        <div class="custom-select-container" id="cs_ns_care">
+                            <div class="custom-select-trigger" onclick="toggleCustomDropdown('ns_care')">
+                                <span id="cs_val_ns_care">— Select Level —</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="custom-dropdown-menu" id="cs_menu_ns_care">
+                                <div class="custom-options-list" id="cs_opts_ns_care"></div>
+                            </div>
+                            <input type="hidden" id="ns_care" value="">
+                        </div>
+                    </div>
+                    <div class="assign-field">
+                        <label>Shift Start <span class="req">*</span></label>
+                        <input type="datetime-local" id="ns_start" onchange="onShiftStartChange()">
+                    </div>
+                    <div class="assign-field">
+                        <label>Shift End</label>
+                        <input type="datetime-local" id="ns_end" onchange="validateShiftDates()">
+                     
+                    </div>
+                </div>
+                <div class="assign-actions-footer">
+                    <button class="btn btn-gold" id="nurseSaveBtn" onclick="saveNurseShift()">
+                        <i class="fa-solid fa-check"></i>
+                        <span id="nurseSaveLbl">Save</span>
+                        <div class="btn-spinner" id="nurseSpinner"></div>
+                    </button>
+                    <button class="btn btn-ghost" onclick="closeNursePanel()">Cancel</button>
+                </div>
+            </div>
+
+            <div class="sg-table-wrap">
+                <table class="sg-table">
+                    <thead><tr><th>Shift ID</th><th>Nurse</th><th>Start</th><th>End</th></tr></thead>
+                    <tbody id="shiftsBody"><tr><td colspan="4" style="padding:16px;"><div class="skel" style="width:75%;"></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DOCTOR FOLLOW-UPS -->
+        <div class="sg-card doctor-card-panel">
+            <div class="sg-head">
+                <div class="sg-head-left">
+                    <div class="sg-icon sg-icon-doctor"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div><div class="sg-head-title">Doctor Follow-ups</div><div class="sg-head-count" id="followupCount">—</div></div>
+                </div>
+                <button class="sg-add-btn sg-add-doctor" id="addDoctorBtn" onclick="toggleDoctorPanel('new')"><i class="fa-solid fa-plus"></i> Assign Doctor</button>
+            </div>
+
+            <div id="doctorPanel" class="inline-panel doctor-panel">
+                <div class="panel-title doctor-title"><i class="fa-solid fa-user-doctor"></i><span id="doctorPanelTitle">Assign Doctor to Follow-up</span></div>
+                <input type="hidden" id="doctorFollowupId">
+                <div class="assign-fields">
+                    <div class="assign-field doctor-f">
+                        <label>Doctor <span class="req">*</span></label>
+                        <div class="custom-select-container" id="cs_df_doctor">
+                            <div class="custom-select-trigger" onclick="toggleCustomDropdown('df_doctor')">
+                                <span id="cs_val_df_doctor">— Select Doctor —</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <div class="custom-dropdown-menu" id="cs_menu_df_doctor">
+                                <div class="custom-search-wrap">
+                                    <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                    <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'df_doctor')" placeholder="Search by name or email…">
+                                </div>
+                                <div class="custom-options-list" id="cs_opts_df_doctor"></div>
+                            </div>
+                            <input type="hidden" id="df_doctor" value="">
+                        </div>
+                    </div>
+                    <div class="assign-field doctor-f">
+                        <label>Visit Date <span class="req">*</span></label>
+                        <input type="date" id="df_visitdate" onchange="onFollowupVisitDateChange()">
+                    </div>
+                    <div class="assign-field doctor-f">
+                        <label>Next Follow-up</label>
+                        <input type="date" id="df_nextdate" onchange="validateFollowupDates()">
+                        
+                    </div>
+                </div>
+                <div class="assign-actions-footer">
+                    <button class="btn btn-green" id="doctorSaveBtn" onclick="saveDoctorFollowup()">
+                        <i class="fa-solid fa-check"></i>
+                        <span id="doctorSaveLbl">Save</span>
+                        <div class="btn-spinner" id="doctorSpinner"></div>
+                    </button>
+                    <button class="btn btn-ghost" onclick="closeDoctorPanel()">Cancel</button>
+                </div>
+            </div>
+
+            <div class="sg-table-wrap">
+                <table class="sg-table">
+                    <thead><tr><th>Doctor</th><th>Patient</th><th>Visit Date</th><th>Diagnosis</th><th>Next</th></tr></thead>
+                    <tbody id="followupsBody"><tr><td colspan="5" style="padding:16px;"><div class="skel" style="width:75%;"></div></td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// ── TABLE NAMES ──────────────────────────────────────────
+const T_VISIT    = "ipd_visit";
+const T_PATIENT  = "ipd_patient";
+const T_SHIFT    = "hc_nursingshifthandover";
+const T_FOLLOWUP = "hc_doctorfollowuptreatmentplan";
+
+let CURRENT_VISIT_ID   = null;
+let CURRENT_PATIENT_ID = null;
+let CURRENT_TEAM_ID    = null;
+let PORTAL_TEAM_ID     = null;
+let SHIFT_ASSIGNED_NURSE_NAV = null;
+let FOLLOWUP_ASSIGNED_DOCTOR_NAV = null;
+let ALL_VISITS = [];
+let REGION_FILTER = 'all';
+let CURRENT_RENDER_ID = 0;
+let IS_CURRENT_AMBULANCE = false;
+let LAST_PORTAL_VIEW = 'portalView';
+let AMB_SHIFT_LOOKUP = null;
+let AMB_FOLLOWUP_LOOKUP = null;
+let AMB_SHIFT_LOOKUP_NAV = null;
+let AMB_FOLLOWUP_LOOKUP_NAV = null;
+let SHIFT_PATIENT_NAV_PROP = "hc_ipd_Patient";
+let FOLLOWUP_PATIENT_NAV_PROP = "hc_ipd_Patient";
+
+// ── MULTI-REGION AMBULANCE ENTITIES ──────────────────────
+// Cairo (Maadi/AMH) reads from vrt_visitmgtvisit.
+// Alexandria reads from the separate vrt_visitmgtvisit_anc table.
+// NOTE: creditClassificationId — the value of vrt_visitclassificationid that
+// identifies a "credit" (ambulance) visit. Confirmed 3 for Cairo. A live Alex
+// sample record returned vrt_visitclassificationid: 1 — confirm the correct
+// value with the Alex data owner before relying on this filter in production.
+const AMB_ENTITIES = {
+    cairo: { logical: "vrt_visitmgtvisit",     entitySet: "vrt_visitmgtvisits",     idField: "vrt_visitmgtvisitid",     creditClassificationId: 3 },
+    alex:  { logical: "vrt_visitmgtvisit_anc", entitySet: "vrt_visitmgtvisit_ancs", idField: "vrt_visitmgtvisit_ancid", creditClassificationId: 3 }
+};
+let AMB_LOOKUPS = { cairo: null, alex: null };
+let CREDIT_REGION_FILTER = 'all';
+let CURRENT_AMB_ENTITY_KEY = 'cairo';
+
+const webApi    = () => parent.Xrm.WebApi;
+const clientUrl = () => parent.Xrm.Utility.getGlobalContext().getClientUrl();
+const clean     = id => (id||"").toString().replace(/[{}]/g,"").toLowerCase();
+const VISIT_NAME_CACHE = new Map();
+
+// Region-aware id getter — reads whichever primary-key field actually exists
+// on the record based on its `_srcKey` ('cairo' | 'alex'), since Cairo's
+// vrt_visitmgtvisit uses vrt_visitmgtvisitid while Alex's vrt_visitmgtvisit_anc
+// uses vrt_visitmgtvisit_ancid. Never assume the Cairo field name applies to Alex.
+function getAmbRecordId(r) {
+    const key = (r && r._srcKey) || 'cairo';
+    return r ? r[AMB_ENTITIES[key].idField] : undefined;
+}
+
+// Dataverse enforces service protection limits (~6 concurrent requests per user,
+// ~52 requests / 10s). Firing large chunked batches via a raw Promise.all() blows
+// past that and the platform throws a generic "An unexpected error occurred from
+// ISV code." with no useful detail. This runs any list of request-factory functions
+// with a safe concurrency ceiling instead of all at once, and never lets one failed
+// chunk take down the whole batch — failures are logged and skipped, not thrown.
+const REQUEST_CONCURRENCY_LIMIT = 4;
+async function runWithConcurrency(taskFactories, limit = REQUEST_CONCURRENCY_LIMIT) {
+    const results = new Array(taskFactories.length);
+    let cursor = 0;
+    async function worker() {
+        while (cursor < taskFactories.length) {
+            const current = cursor++;
+            try {
+                results[current] = await taskFactories[current]();
+            } catch (e) {
+                console.warn(`Batched request #${current} failed:`, e);
+                results[current] = { entities: [], value: [], __failed: true };
+            }
+        }
+    }
+    const workerCount = Math.max(1, Math.min(limit, taskFactories.length));
+    await Promise.all(Array.from({ length: workerCount }, worker));
+    return results;
+}
+
+function getVisitPatientName(visit = {}) {
+    return visit.sickleav_patientname ||
+        visit["sickleav_patientname@OData.Community.Display.V1.FormattedValue"] ||
+        visit["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+        "Unknown";
+}
+
+function getVisitPatientCode(visit = {}) {
+    return visit.ipd_patientcode ||
+        visit["ipd_patientcode@OData.Community.Display.V1.FormattedValue"] ||
+        "";
+}
+
+function getAssignedDoctorName(record = {}) {
+    return record["_hc_assigneddoctor_value@OData.Community.Display.V1.FormattedValue"] ||
+        "—";
+}
+
+function getAssignedDoctorId(record = {}) {
+    return clean(record._hc_assigneddoctor_value || "");
+}
+
+// Updates the Assigned Nurse / Assigned Doctor care-team card: fills in the
+// name and toggles the "unassigned" (greyed, dashed-feel) state so the two
+// states are visually obvious at a glance, especially on narrow screens.
+function setCareTeamMember(kind, name) {
+    const nameEl = document.getElementById(kind === "nurse" ? "heroNurse" : "heroDoctor");
+    const cardEl = document.getElementById(kind === "nurse" ? "nurseCareCard" : "doctorCareCard");
+    const isAssigned = !!(name && name !== "—");
+    if (nameEl) nameEl.textContent = isAssigned ? name : "Not assigned";
+    if (cardEl) cardEl.classList.toggle("unassigned", !isAssigned);
+}
+
+// Shows/hides the "Assign Nurse" / "Assign Doctor" buttons based on patient
+// type — credit (ambulance) patients are read-only here and must not be able
+// to create new nursing-shift / doctor-followup assignments from this screen.
+function setAssignButtonsVisible(visible) {
+    const nurseBtn  = document.getElementById("addNurseBtn");
+    const doctorBtn = document.getElementById("addDoctorBtn");
+    if (nurseBtn)  nurseBtn.style.display  = visible ? "" : "none";
+    if (doctorBtn) doctorBtn.style.display = visible ? "" : "none";
+}
+
+function setLookupBind(payload, navProp, entitySetName, id) {
+    if (!navProp || !id) return;
+    payload[`${navProp}@odata.bind`] = `/${entitySetName}(${clean(id)})`;
+}
+
+async function resolveShiftAssignedNurseNavProp(recordId = null) {
+    if (SHIFT_ASSIGNED_NURSE_NAV) return SHIFT_ASSIGNED_NURSE_NAV;
+
+    const candidates = ["hc_AssignedNurse", "hc_assignednurse"];
+
+    if (recordId) {
+        try {
+            const response = await fetch(
+                `${clientUrl()}/api/data/v9.2/${T_SHIFT}s(${clean(recordId)})?$select=_hc_assignednurse_value`,
+                { headers: { "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } }
+            );
+            const data = await response.json();
+            const navKey = Object.keys(data).find(k => k === "_hc_assignednurse_value@Microsoft.Dynamics.CRM.associatednavigationproperty");
+            if (navKey && data[navKey]) {
+                SHIFT_ASSIGNED_NURSE_NAV = data[navKey];
+                return SHIFT_ASSIGNED_NURSE_NAV;
+            }
+        } catch (e) {
+            console.warn("Could not resolve assigned nurse nav property from existing shift:", e);
+        }
+    }
+
+    SHIFT_ASSIGNED_NURSE_NAV = candidates[0];
+    return SHIFT_ASSIGNED_NURSE_NAV;
+}
+
+async function resolveFollowupAssignedDoctorNavProp(recordId = null) {
+    if (FOLLOWUP_ASSIGNED_DOCTOR_NAV) return FOLLOWUP_ASSIGNED_DOCTOR_NAV;
+
+    const candidates = ["hc_AssignedDoctor", "hc_assigneddoctor"];
+
+    if (recordId) {
+        try {
+            const response = await fetch(
+                `${clientUrl()}/api/data/v9.2/${T_FOLLOWUP}s(${clean(recordId)})?$select=_hc_assigneddoctor_value`,
+                { headers: { "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } }
+            );
+            const data = await response.json();
+            const navKey = Object.keys(data).find(k => k === "_hc_assigneddoctor_value@Microsoft.Dynamics.CRM.associatednavigationproperty");
+            if (navKey && data[navKey]) {
+                FOLLOWUP_ASSIGNED_DOCTOR_NAV = data[navKey];
+                return FOLLOWUP_ASSIGNED_DOCTOR_NAV;
+            }
+        } catch (e) {
+            console.warn("Could not resolve assigned doctor nav property from existing follow-up:", e);
+        }
+    }
+
+    FOLLOWUP_ASSIGNED_DOCTOR_NAV = candidates[0];
+    return FOLLOWUP_ASSIGNED_DOCTOR_NAV;
+}
+
+async function getVisitPatientNameById(visitId) {
+    const key = clean(visitId);
+    if (!key) return "—";
+    if (VISIT_NAME_CACHE.has(key)) return VISIT_NAME_CACHE.get(key);
+
+    try {
+        const visit = await webApi().retrieveRecord(T_VISIT, key, "?$select=sickleav_patientname");
+        const name = getVisitPatientName(visit);
+        VISIT_NAME_CACHE.set(key, name);
+        return name;
+    } catch (e) {
+        console.warn("Visit patient name lookup failed:", e);
+        return "—";
+    }
+}
+
+async function resolvePatientNavProps() {
+    try {
+        const [shiftRes, followRes] = await Promise.all([
+            webApi().retrieveMultipleRecords(T_SHIFT, "?$select=_hc_ipd_patient_value&$top=1"),
+            webApi().retrieveMultipleRecords(T_FOLLOWUP, "?$select=_hc_ipd_patient_value&$top=1")
+        ]);
+        if (shiftRes.entities.length) {
+            const annotation = shiftRes.entities[0]["_hc_ipd_patient_value@Microsoft.Dynamics.CRM.associatednavigationproperty"];
+            if (annotation) SHIFT_PATIENT_NAV_PROP = annotation;
+        }
+        if (followRes.entities.length) {
+            const annotation = followRes.entities[0]["_hc_ipd_patient_value@Microsoft.Dynamics.CRM.associatednavigationproperty"];
+            if (annotation) FOLLOWUP_PATIENT_NAV_PROP = annotation;
+        }
+        console.log("Resolved Patient Nav Props: Shift =", SHIFT_PATIENT_NAV_PROP, ", Followup =", FOLLOWUP_PATIENT_NAV_PROP);
+    } catch (e) {
+        console.warn("Could not dynamically resolve patient navigation properties:", e);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all([ loadCarePicklist(), loadSystemUsers(), loadActiveVisits(), resolveAmbulanceLookups(), resolvePatientNavProps() ]);
+});
+
+function showView(id) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    if (id === 'portalView') {
+        document.getElementById("tabActiveVisits").classList.add("active");
+        document.getElementById("tabCreditPatients").classList.remove("active");
+    } else if (id === 'creditPortalView') {
+        document.getElementById("tabActiveVisits").classList.remove("active");
+        document.getElementById("tabCreditPatients").classList.add("active");
+    }
+}
+
+// Mobile-only quick switch between the Nursing Shifts and Doctor Follow-ups
+// cards inside the visit detail view, so the person can jump straight to
+// whichever one they need instead of scrolling past the other on a phone.
+// Keeps the small badge on the mobile Nursing/Doctor tab buttons in sync
+// with the record counts already computed for each card's header.
+function setDetailTabCount(kind, count) {
+    const el = document.getElementById(kind === "nursing" ? "tabCountNursing" : "tabCountDoctor");
+    if (el) el.textContent = count > 0 ? count : "";
+}
+
+function switchDetailTab(target) {
+    document.querySelectorAll('.detail-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === target);
+    });
+    const subgrids = document.getElementById('subgridsContainer');
+    if (subgrids) {
+        subgrids.classList.remove('show-nursing', 'show-doctor');
+        subgrids.classList.add(target === 'doctor' ? 'show-doctor' : 'show-nursing');
+    }
+}
+
+function switchMainTab(tabName) {
+    if (tabName === 'active-visits') {
+        LAST_PORTAL_VIEW = 'portalView';
+        document.getElementById("tabActiveVisits").classList.add("active");
+        document.getElementById("tabCreditPatients").classList.remove("active");
+        
+        document.getElementById("portalView").classList.add("active");
+        document.getElementById("creditPortalView").classList.remove("active");
+        document.getElementById("visitDetailView").classList.remove("active");
+    } else if (tabName === 'credit-patients') {
+        LAST_PORTAL_VIEW = 'creditPortalView';
+        document.getElementById("tabActiveVisits").classList.remove("active");
+        document.getElementById("tabCreditPatients").classList.add("active");
+        
+        document.getElementById("portalView").classList.remove("active");
+        document.getElementById("creditPortalView").classList.add("active");
+        document.getElementById("visitDetailView").classList.remove("active");
+
+        // Automatically load history when switching to this tab
+        loadAmbulanceVisits();
+    }
+}
+
+// ── FILTER ───────────────────────────────────────────────
+function filterVisits() {
+    renderVisits();
+}
+
+// Select region visually only — does NOT load data
+function selectRegion(region) {
+    REGION_FILTER = region;
+    document.querySelectorAll(".filter-segments .segment").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-region") === region);
+    });
+}
+
+// Execute the load with the selected region
+function applyRegionFilter() {
+    const btn = document.getElementById("loadVisitsBtn");
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading…`;
+    loadActiveVisits().finally(() => {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Load`;
+    });
+}
+
+// Credit patients region selector — reloads immediately, like the tab load
+function selectCreditRegion(region) {
+    CREDIT_REGION_FILTER = region;
+    document.querySelectorAll('#creditPortalView .filter-segments .segment').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cregion') === region);
+    });
+    loadAmbulanceVisits();
+}
+
+// ── LOAD VISITS LIST ─────────────────────────────────────
+let RESOLVED_VIRTUAL_FLOOR_FILTER = null;
+
+async function resolveVirtualFloorFilter() {
+    if (RESOLVED_VIRTUAL_FLOOR_FILTER) return RESOLVED_VIRTUAL_FLOOR_FILTER;
+    try {
+        const url = `${clientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='${T_VISIT}')/Attributes(LogicalName='ipd_floor')/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?$expand=OptionSet`;
+        const res = await fetch(url, { headers: { "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json" } });
+        if (res.ok) {
+            const json = await res.json();
+            const opts = json.OptionSet?.Options || [];
+            const matchedOpts = opts.filter(o => {
+                const lbl = (o.Label?.UserLocalizedLabel?.Label || o.Label?.LocalizedLabels?.[0]?.Label || "").toLowerCase();
+                return lbl.includes("virtual") || lbl.includes("10-floor");
+            });
+            if (matchedOpts.length > 0) {
+                RESOLVED_VIRTUAL_FLOOR_FILTER = matchedOpts.map(o => `ipd_floor eq ${o.Value}`).join(" or ");
+                return RESOLVED_VIRTUAL_FLOOR_FILTER;
+            }
+        }
+    } catch(e) {}
+    RESOLVED_VIRTUAL_FLOOR_FILTER = "contains(ipd_floor, 'Virtual') or contains(ipd_floor, 'virtual') or contains(ipd_floor, 'VIRTUAL') or contains(ipd_floor, '10-FLOOR') or contains(ipd_floor, '10-floor')";
+    return RESOLVED_VIRTUAL_FLOOR_FILTER;
+}
+
+async function loadActiveVisits() {
+    const list = document.getElementById("visitsData");
+    list.innerHTML = skeletonRows(6, 5);
+    try {
+        const baseFilter = await resolveVirtualFloorFilter();
+        const t0 = performance.now();
+        const result = await webApi().retrieveMultipleRecords(T_VISIT,
+            `?$select=ipd_visitid,ipd_patientcode,ipd_name,ipd_floor,ipd_visitbu,ipd_bu,ipd_accommodationstartdate,sickleav_patientname,_ipd_patient_value` +
+            `&$filter=(${baseFilter}) and ipd_bu ne 'AHJ' and ipd_visitbu ne 'AHJ' and ipd_financialdischargedate eq null` +
+            `&$orderby=createdon desc&$top=5000`);
+
+        ALL_VISITS = result.entities || [];
+        const navVisits = document.getElementById("navCountVisits");
+        if (navVisits) navVisits.textContent = ALL_VISITS.length ? ALL_VISITS.length : "";
+
+        // Paint the list immediately with whatever we already know (visit-level fields),
+        // then fill in patient + care-team details in a handful of BATCHED queries instead
+        // of one round trip per row. This is the change that removes the "slow to open" delay.
+        renderVisits();
+        await enrichVisitsBatch(ALL_VISITS);
+        renderVisits();
+        console.log(`Visits loaded + enriched in ${Math.round(performance.now() - t0)}ms for ${ALL_VISITS.length} rows`);
+    } catch(e) {
+        console.error("loadActiveVisits failed:", e);
+        list.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--red);">Error loading visits: ${e.message}</td></tr>`;
+    }
+}
+
+function skeletonRows(colspan, rows) {
+    let html = "";
+    for (let i = 0; i < rows; i++) {
+        html += `<tr><td colspan="${colspan}" style="padding:16px 22px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:${60+Math.random()*20|0}%;"></div><div class="skel" style="width:${30+Math.random()*20|0}%;"></div></div></td></tr>`;
+    }
+    return html;
+}
+
+// Fetch patient records + latest nursing-shift + latest doctor-followup for a whole batch of
+// visits using a small number of OR-chunked OData queries — instead of 3 sequential requests
+// per visit. All chunks (across all 3 groups) are run through a shared concurrency-limited
+// queue so a large hospital's worth of visits can't blow past Dataverse's service protection
+// limits and trigger "An unexpected error occurred from ISV code."
+async function enrichVisitsBatch(visits) {
+    if (!visits || !visits.length) return;
+    const CHUNK = 40; // larger chunks = fewer total requests, staying well under URL length limits
+
+    const chunk = (arr, size) => {
+        const out = [];
+        for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+        return out;
+    };
+
+    // ── Patients (unique, de-duplicated) ─────────────────────────────
+    const patientIds = [...new Set(visits.map(v => clean(v._ipd_patient_value)).filter(Boolean))];
+    const patientChunks = chunk(patientIds, CHUNK);
+    const patientTasks = patientChunks.map(ids => () => {
+        const filter = ids.map(id => `ipd_patientid eq ${id}`).join(' or ');
+        return webApi().retrieveMultipleRecords(T_PATIENT,
+            `?$select=ipd_patientid,ipd_patientname,ipd_patientcode,ipd_age,ipd_gender,ipd_phonenumber&$filter=${filter}`
+        );
+    });
+
+    // ── Latest shift + latest follow-up per visit ────────────────────
+    const visitIds = visits.map(v => v.ipd_visitid);
+    const visitChunks = chunk(visitIds, CHUNK);
+    const shiftTasks = visitChunks.map(ids => () => {
+        const filter = ids.map(id => `_hc_ipd_visit_value eq ${id}`).join(' or ');
+        return webApi().retrieveMultipleRecords(T_SHIFT,
+            `?$select=_hc_ipd_visit_value,_hc_assignednurse_value,hc_levelofcare&$filter=(${filter})&$orderby=createdon desc`
+        );
+    });
+    const followTasks = visitChunks.map(ids => () => {
+        const filter = ids.map(id => `_hc_ipd_visit_value eq ${id}`).join(' or ');
+        return webApi().retrieveMultipleRecords(T_FOLLOWUP,
+            `?$select=_hc_ipd_visit_value,_hc_assigneddoctor_value&$filter=(${filter})&$orderby=createdon desc`
+        );
+    });
+
+    // Run every chunk — across all three groups — through one shared throttle so the
+    // total concurrent request count never exceeds the safe ceiling, regardless of
+    // how many visits/patients are involved.
+    const allTasks = [...patientTasks, ...shiftTasks, ...followTasks];
+    const allResults = await runWithConcurrency(allTasks);
+    const patientResults = allResults.slice(0, patientTasks.length);
+    const shiftResults   = allResults.slice(patientTasks.length, patientTasks.length + shiftTasks.length);
+    const followResults  = allResults.slice(patientTasks.length + shiftTasks.length);
+
+    const patientMap = new Map();
+    patientResults.forEach(res => (res.entities || []).forEach(p => patientMap.set(clean(p.ipd_patientid), p)));
+
+    // Each chunk is already ordered createdon desc, so the FIRST match we see per visit is the latest.
+    const shiftMap = new Map();
+    shiftResults.forEach(res => (res.entities || []).forEach(s => {
+        const vid = clean(s._hc_ipd_visit_value);
+        if (!shiftMap.has(vid)) shiftMap.set(vid, s);
+    }));
+    const followMap = new Map();
+    followResults.forEach(res => (res.entities || []).forEach(f => {
+        const vid = clean(f._hc_ipd_visit_value);
+        if (!followMap.has(vid)) followMap.set(vid, f);
+    }));
+
+    visits.forEach(v => {
+        const pid = clean(v._ipd_patient_value);
+        if (pid && patientMap.has(pid)) v._patient = patientMap.get(pid);
+
+        const vid = clean(v.ipd_visitid);
+        const teamInfo = { nurse: '—', doctor: '—', care: '—' };
+        if (shiftMap.has(vid)) {
+            const s = shiftMap.get(vid);
+            teamInfo.nurse = s["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || '—';
+            teamInfo.care  = s["hc_levelofcare@OData.Community.Display.V1.FormattedValue"] || '—';
+        }
+        if (followMap.has(vid)) {
+            teamInfo.doctor = getAssignedDoctorName(followMap.get(vid));
+        }
+        v._teamInfo = teamInfo;
+    });
+}
+
+function renderVisits() {
+    const list = document.getElementById("visitsData");
+    const searchVal = (document.getElementById("searchVisits").value || "").toUpperCase();
+
+    // Filter by region: simple check on ipd_bu and ipd_visitbu
+    let filtered = ALL_VISITS;
+    if (REGION_FILTER === 'cairo') {
+        filtered = filtered.filter(v =>
+            (v.ipd_bu || '').toUpperCase().includes('AMH') ||
+            (v.ipd_visitbu || '').toUpperCase().includes('AMH')
+        );
+    } else if (REGION_FILTER === 'alex') {
+        filtered = filtered.filter(v =>
+            !(v.ipd_bu || '').toUpperCase().includes('AMH') &&
+            !(v.ipd_visitbu || '').toUpperCase().includes('AMH')
+        );
+    }
+
+    if (searchVal) {
+        filtered = filtered.filter(v => {
+            const text = `${getVisitPatientName(v)} ${getVisitPatientCode(v)} ${v.ipd_name || ''}`.toUpperCase();
+            return text.includes(searchVal);
+        });
+    }
+
+    const countEl = document.getElementById("visitsResultCount");
+    if (countEl) {
+        const enrichedCount = filtered.filter(v => v._teamInfo).length;
+        const stillLoading = enrichedCount < filtered.length;
+        countEl.innerHTML = stillLoading
+            ? `<i class="fa-solid fa-spinner fa-spin" style="margin-right:6px;color:var(--primary);"></i>${filtered.length} visit${filtered.length!==1?'s':''} — loading care team details…`
+            : `${filtered.length} visit${filtered.length!==1?'s':''} shown`;
+    }
+
+    if (!filtered.length) {
+        list.innerHTML = `<tr><td colspan="6"><div class="sg-empty" style="padding:48px 20px;"><i class="fa-solid fa-clipboard-question"></i><p>No visits found for the selected criteria.</p></div></td></tr>`;
+        return;
+    }
+
+    // Fully synchronous now — everything needed is already attached to each visit object
+    // by enrichVisitsBatch(), so this just paints rows with no network calls in the loop.
+    const teamPending = `<div class="skel" style="width:56px;height:16px;border-radius:99px;display:inline-block;"></div>`;
+
+    const rowsHtml = filtered.map((v, idx) => {
+        const p = v._patient || {};
+        const isEnriched = !!v._teamInfo;
+        const teamInfo = v._teamInfo || { nurse: '—', doctor: '—', care: '—' };
+        const patientName = p.ipd_patientname || getVisitPatientName(v);
+        const admDate  = v.ipd_accommodationstartdate ? v.ipd_accommodationstartdate.split('T')[0] : '—';
+        const floor    = v.ipd_floor || v[`ipd_floor@OData.Community.Display.V1.FormattedValue`] || '—';
+        const patCode  = p.ipd_patientcode || getVisitPatientCode(v) || '';
+        const careCell = isEnriched ? `<span class="badge badge-care">${teamInfo.care}</span>` : teamPending;
+        const staffCell = isEnriched
+            ? `<div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="badge badge-nurse">${teamInfo.nurse}</span><span class="badge badge-doctor">${teamInfo.doctor}</span></div>`
+            : `<div style="display:flex;gap:5px;">${teamPending}${teamPending}</div>`;
+
+        return `<tr data-visit-id="${v.ipd_visitid}" style="animation:fadeUp .28s ease both; animation-delay:${Math.min(idx*10,200)}ms;">
+            <td data-label="Patient"><div style="font-weight:700;font-size:14px;">${patientName}</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">${patCode}</div></td>
+            <td data-label="Visit Ref"><span class="badge badge-id">${v.ipd_visitbu||v.ipd_name||'—'}</span></td>
+            <td data-label="Admission" style="font-size:12px;">${admDate}</td>
+            <td data-label="Floor"><span class="badge badge-floor">${floor}</span></td>
+            <td data-label="Level of Care">${careCell}</td>
+            <td data-label="Assigned Staff">${staffCell}</td>
+        </tr>`;
+    }).join('');
+
+    list.innerHTML = rowsHtml;
+
+    // Attach click handlers once via delegation-friendly lookup instead of per-row closures during string build
+    list.querySelectorAll('tr[data-visit-id]').forEach(row => {
+        const v = filtered.find(fv => fv.ipd_visitid === row.getAttribute('data-visit-id'));
+        if (v) row.onclick = () => openVisitDetail(v.ipd_visitid, v._patient, v);
+    });
+}
+
+// ── DRAWER ───────────────────────────────────────────────
+async function openDrawer(visitId, patientName, patientCode, age, gender) {
+    CURRENT_PATIENT_ID = null;
+    document.getElementById("drawerVisitId").value = visitId;
+    document.getElementById("drawerTitle").innerText = patientName;
+    document.getElementById("drawerPatientCode").innerText   = patientCode || "";
+    document.getElementById("drawerPatientCode").style.display = patientCode ? "inline-flex" : "none";
+    document.getElementById("drawerPatientAge").innerText    = (age||"0") + " yrs";
+    document.getElementById("drawerPatientGender").innerText = gender || "—";
+    
+    // Close other custom dropdowns
+    closeAllCustomDropdowns();
+    setCustomDropdownDisabled("inputVisitCare", false);
+    setCustomDropdownDisabled("inputNurse", false);
+    setCustomDropdownDisabled("inputDoctorFollowUp", false);
+    
+    const ov = document.getElementById("drawerOverlay");
+    const dr = document.getElementById("drawer");
+    ov.style.display = "block";
+    setTimeout(() => { ov.classList.add("show"); dr.classList.add("open"); }, 10);
+    
+    // Fetch patient ID from visit if not already set
+    if (!CURRENT_PATIENT_ID) {
+        try {
+            const visitRes = await webApi().retrieveRecord(T_VISIT, clean(visitId), "?$select=_ipd_patient_value");
+            CURRENT_PATIENT_ID = visitRes._ipd_patient_value || null;
+        } catch(e) { console.error("Patient fetch:", e); }
+    }
+    
+    try {
+        // Fetch latest shift for nurse and care
+        const shiftRes = await webApi().retrieveMultipleRecords(T_SHIFT, `?$filter=_hc_ipd_visit_value eq ${visitId}&$orderby=createdon desc&$top=1`);
+        if (shiftRes.entities.length) {
+            const s = shiftRes.entities[0];
+            setSelectVal("inputNurse", clean(s._hc_assignednurse_value||""), s["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"]);
+            setSelectVal("inputVisitCare", s.hc_levelofcare || "");
+            setCustomDropdownDisabled("inputVisitCare", true);
+            setCustomDropdownDisabled("inputNurse", false);
+        } else {
+            setSelectVal("inputNurse", "");
+            setSelectVal("inputVisitCare", "");
+            setCustomDropdownDisabled("inputVisitCare", false);
+            setCustomDropdownDisabled("inputNurse", false);
+        }
+        // Fetch latest followup for doctor
+        const followRes = await webApi().retrieveMultipleRecords(T_FOLLOWUP, `?$filter=_hc_ipd_visit_value eq ${visitId}&$orderby=createdon desc&$top=1`);
+        if (followRes.entities.length) {
+            const f = followRes.entities[0];
+            setSelectVal("inputDoctorFollowUp", getAssignedDoctorId(f), getAssignedDoctorName(f));
+            setCustomDropdownDisabled("inputDoctorFollowUp", false);
+        } else {
+            setSelectVal("inputDoctorFollowUp", "");
+            setCustomDropdownDisabled("inputDoctorFollowUp", false);
+        }
+    } catch(e) { console.error("Drawer team:", e); }
+}
+
+function closeDrawer() {
+    document.getElementById("drawer").classList.remove("open");
+    const ov = document.getElementById("drawerOverlay");
+    ov.classList.remove("show");
+    setTimeout(() => { ov.style.display = "none"; }, 400);
+}
+
+async function saveAssignment() {
+    const visitId    = document.getElementById("drawerVisitId").value;
+    const careVal    = document.getElementById("inputVisitCare").value;
+    const nurseId    = document.getElementById("inputNurse").value;
+    const followUpId = document.getElementById("inputDoctorFollowUp").value;
+    const sp = document.getElementById("saveSpinner"); const lb = document.getElementById("saveLabel");
+    const createdParts = [];
+    try {
+        sp.style.display="block"; lb.innerText="Saving…";
+        
+        // ──── SAVE NURSING SHIFT (Assigned Nurse + Level of Care + Patient) ────
+        if (nurseId || careVal) {
+            let shiftId = null;
+            let existingNurseId = null;
+            try {
+                const res = await webApi().retrieveMultipleRecords(T_SHIFT, `?$filter=_hc_ipd_visit_value eq ${clean(visitId)}&$orderby=createdon desc&$top=1`);
+                if (res.entities.length) {
+                    shiftId = res.entities[0].hc_nursingshifthandoverid;
+                    existingNurseId = clean(res.entities[0]._hc_assignednurse_value || "");
+                }
+            } catch(e) {}
+
+            const nurseNavProp = await resolveShiftAssignedNurseNavProp(shiftId);
+            
+            if (shiftId) {
+                // If it exists, update the assigned nurse if changed
+                if (nurseId && clean(nurseId) !== clean(existingNurseId)) {
+                    const updatePayload = {};
+                    setLookupBind(updatePayload, nurseNavProp, "systemusers", nurseId);
+                    await webApi().updateRecord(T_SHIFT, shiftId, updatePayload);
+                    createdParts.push("nurse assignment");
+                }
+            } else {
+                const shiftPayload = {
+                    "hc_ipd_Visit@odata.bind": `/ipd_visits(${clean(visitId)})`
+                };
+                
+                // Add Level of Care if selected
+                if (careVal) {
+                    shiftPayload["hc_levelofcare"] = parseInt(careVal);
+                }
+                
+                // Add Assigned Nurse if selected
+                if (nurseId) {
+                    setLookupBind(shiftPayload, nurseNavProp, "systemusers", nurseId);
+                }
+                
+                // Add Patient from IPD Visit lookup (read from visit, write to shift)
+                if (CURRENT_PATIENT_ID) {
+                    shiftPayload[`${SHIFT_PATIENT_NAV_PROP}@odata.bind`] = `/ipd_patients(${clean(CURRENT_PATIENT_ID)})`;
+                }
+                
+                await webApi().createRecord(T_SHIFT, shiftPayload);
+                createdParts.push("nurse assignment");
+            }
+        }
+        
+        // ──── SAVE DOCTOR FOLLOW-UP (Doctor Assignment) ────
+        if (followUpId) {
+            let followId = null;
+            let existingDoctorId = null;
+            try {
+                const res = await webApi().retrieveMultipleRecords(T_FOLLOWUP, `?$filter=_hc_ipd_visit_value eq ${clean(visitId)}&$orderby=createdon desc&$top=1`);
+                if (res.entities.length) {
+                    followId = res.entities[0].hc_doctorfollowuptreatmentplanid;
+                    existingDoctorId = getAssignedDoctorId(res.entities[0]);
+                }
+            } catch(e) {}
+            const doctorNavProp = await resolveFollowupAssignedDoctorNavProp(followId);
+            
+            if (followId) {
+                if (followUpId && clean(followUpId) !== clean(existingDoctorId)) {
+                    const updatePayload = {};
+                    setLookupBind(updatePayload, doctorNavProp, "systemusers", followUpId);
+                    await webApi().updateRecord(T_FOLLOWUP, followId, updatePayload);
+                    createdParts.push("doctor assignment");
+                }
+            } else {
+                const followPayload = {
+                    "hc_ipd_Visit@odata.bind": `/ipd_visits(${clean(visitId)})`,
+                    "hc_visitdate": new Date().toISOString().split('T')[0]
+                };
+                if (CURRENT_PATIENT_ID) {
+                    followPayload[`${FOLLOWUP_PATIENT_NAV_PROP}@odata.bind`] = `/ipd_patients(${clean(CURRENT_PATIENT_ID)})`;
+                }
+                setLookupBind(followPayload, doctorNavProp, "systemusers", followUpId);
+                await webApi().createRecord(T_FOLLOWUP, followPayload);
+                createdParts.push("doctor assignment");
+            }
+        }
+        
+        if (createdParts.length) {
+            showToast(`${createdParts.join(" and ")} saved.`, "success");
+        } else {
+            showToast("No changes detected or fields are locked.", "success");
+        }
+        closeDrawer(); await loadActiveVisits();
+    } catch(e) { showToast("Error: "+e.message,"error"); }
+    finally { sp.style.display="none"; lb.innerText="Save Assignment"; }
+}
+
+// ── OPEN VISIT DETAIL ────────────────────────────────────
+async function openVisitDetail(visitId, patientObj, visitObj) {
+    IS_CURRENT_AMBULANCE = false;
+    LAST_PORTAL_VIEW = 'portalView';
+    CURRENT_VISIT_ID   = visitId;
+    CURRENT_PATIENT_ID = visitObj?._ipd_patient_value || null;
+    CURRENT_TEAM_ID    = null;
+    closeNursePanel(); closeDoctorPanel();
+    switchDetailTab('nursing');
+    setAssignButtonsVisible(true);
+    showView("visitDetailView");
+
+    const p = patientObj || {};
+    document.getElementById("heroName").textContent      = p.ipd_patientname || getVisitPatientName(visitObj || {}) || "Unknown Patient";
+    const patientCode = p.ipd_patientcode || getVisitPatientCode(visitObj || {});
+    document.getElementById("heroCode").textContent      = patientCode;
+    document.getElementById("heroCode").style.display    = patientCode ? "inline-flex" : "none";
+    document.getElementById("heroFloor").innerHTML       = `<i class="fa-solid fa-building" style="margin-right:4px;font-size:9px;opacity:.7;"></i>${visitObj?.ipd_floor||"—"}`;
+    document.getElementById("heroAge").textContent       = p.ipd_age ? p.ipd_age+" yrs" : "—";
+    document.getElementById("heroGender").textContent    = p.ipd_gender || "—";
+    document.getElementById("heroPhone").textContent     = p.ipd_phonenumber || p.mobilephone || p.telephone1 || p.telephone2 || "—";
+    const adm = visitObj?.ipd_accommodationstartdate;
+    document.getElementById("heroAdmission").textContent = adm ? new Date(adm).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : "—";
+
+    await loadDetailTeamInfo(visitId);
+    await Promise.all([ loadShifts(), loadFollowups() ]);
+}
+
+async function loadDetailTeamInfo(visitId) {
+    try {
+        // When ambulance mode is active, only query if the lookup attribute has been resolved.
+        // NEVER use _hc_ipd_visit_value for an ambulance visit ID — it will throw entity-not-found.
+        if (IS_CURRENT_AMBULANCE) {
+            setCareTeamMember("nurse", null);
+            setCareTeamMember("doctor", null);
+            const lk = AMB_LOOKUPS[CURRENT_AMB_ENTITY_KEY] || AMB_LOOKUPS.cairo;
+            if (lk && lk.shift) {
+                const sr = await webApi().retrieveMultipleRecords(T_SHIFT,
+                    `?$filter=_${lk.shift}_value eq ${clean(visitId)}&$orderby=createdon desc&$top=1`);
+                if (sr.entities.length) {
+                    CURRENT_TEAM_ID = sr.entities[0].hc_nursingshifthandoverid;
+                    setCareTeamMember("nurse", sr.entities[0]["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || null);
+                }
+            }
+            if (lk && lk.followup) {
+                const fr = await webApi().retrieveMultipleRecords(T_FOLLOWUP,
+                    `?$filter=_${lk.followup}_value eq ${clean(visitId)}&$orderby=createdon desc&$top=1`);
+                if (fr.entities.length) {
+                    setCareTeamMember("doctor", getAssignedDoctorName(fr.entities[0]));
+                }
+            }
+            return;
+        }
+        // Cash patient (ipd_visit) path
+        const shiftRes = await webApi().retrieveMultipleRecords(T_SHIFT,
+            `?$filter=_hc_ipd_visit_value eq ${visitId}&$orderby=createdon desc&$top=1`);
+        if (shiftRes.entities.length) {
+            const s = shiftRes.entities[0];
+            CURRENT_TEAM_ID = s.hc_nursingshifthandoverid;
+            setCareTeamMember("nurse", s["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || null);
+        } else {
+            setCareTeamMember("nurse", null);
+        }
+        const followRes = await webApi().retrieveMultipleRecords(T_FOLLOWUP,
+            `?$filter=_hc_ipd_visit_value eq ${visitId}&$orderby=createdon desc&$top=1`);
+        if (followRes.entities.length) {
+            setCareTeamMember("doctor", getAssignedDoctorName(followRes.entities[0]));
+        } else {
+            setCareTeamMember("doctor", null);
+        }
+    } catch(e) { console.warn("Team info:", e); }
+}
+
+// ── LEVEL OF CARE ────────────────────────────────────────
+async function saveLevelOfCare() {
+    if (!document.getElementById("careSelect") || !document.getElementById("careSaving")) return;
+    const val    = document.getElementById("careSelect").value;
+    const saving = document.getElementById("careSaving");
+    saving.textContent = "Saving…";
+    try {
+        // Update latest shift or create new
+        let shiftId = null;
+        try {
+            const res = await webApi().retrieveMultipleRecords(T_SHIFT,
+                `?$filter=_hc_ipd_visit_value eq ${clean(CURRENT_VISIT_ID)}&$orderby=createdon desc&$top=1`);
+            if (res.entities.length) shiftId = res.entities[0].hc_nursingshifthandoverid;
+        } catch(e) {}
+        const payload = { "hc_levelofcare": val ? parseInt(val) : null };
+        if (shiftId) {
+            saving.textContent = "Locked";
+            setTimeout(() => { saving.textContent = ""; }, 2000);
+            return;
+        } else {
+            payload["hc_ipd_Visit@odata.bind"] = `/ipd_visits(${clean(CURRENT_VISIT_ID)})`;
+            const r = await webApi().createRecord(T_SHIFT, payload);
+            CURRENT_TEAM_ID = r.id;
+        }
+        saving.textContent = "✓ Saved";
+        setTimeout(() => { saving.textContent = ""; }, 2000);
+    } catch(e) { saving.textContent = "⚠ Failed"; }
+}
+
+// ── CARE PICKLIST ────────────────────────────────────────
+async function loadCarePicklist() {
+    try {
+        const url  = `${clientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='${T_SHIFT}')/Attributes(LogicalName='hc_levelofcare')/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?$expand=OptionSet`;
+        const res  = await fetch(url, { headers:{"OData-MaxVersion":"4.0","OData-Version":"4.0","Accept":"application/json","Prefer":'odata.include-annotations="*"'} });
+        const json = await res.json();
+        const opts = (json.OptionSet?.Options || []).map(o => ({
+            value: String(o.Value),
+            text: o.Label?.UserLocalizedLabel?.Label || "Option"
+        }));
+        initCustomDropdown("inputVisitCare", opts, "— Select Level —");
+        initCustomDropdown("ns_care", opts, "— Select Level —");
+    } catch(e) {
+        console.warn("Care picklist load failed:", e);
+        initCustomDropdown("inputVisitCare", [], "— Select Level —");
+        initCustomDropdown("ns_care", [], "— Select Level —");
+    }
+}
+
+// ── SYSTEM USERS ─────────────────────────────────────────
+async function loadSystemUsers() {
+    try {
+        const res  = await webApi().retrieveMultipleRecords("systemuser","?$select=systemuserid,fullname,internalemailaddress&$orderby=fullname asc");
+        const users = res.entities.map(u => ({ value: clean(u.systemuserid), text: u.fullname, email: u.internalemailaddress || "" }));
+        
+        // Initialize our custom dropdown components
+        initCustomDropdown("inputNurse", users, "— Select Nurse —");
+        initCustomDropdown("inputDoctorFollowUp", users, "— Select Doctor —");
+        initCustomDropdown("ns_nurse", users, "— Select Nurse —");
+        initCustomDropdown("df_doctor", users, "— Select Doctor —");
+    } catch(e) { console.error("Users:", e); }
+}
+
+// ── NURSING SHIFTS ────────────────────────────────────────
+async function loadShifts() {
+    const tbody = document.getElementById("shiftsBody");
+    try {
+        let entities = [];
+        if (IS_CURRENT_AMBULANCE) {
+            // MUST NOT fall through to _hc_ipd_visit_value — ambulance GUID is not an ipd_visit.
+            const lk = AMB_LOOKUPS[CURRENT_AMB_ENTITY_KEY] || AMB_LOOKUPS.cairo;
+            if (!lk || !lk.shift || !CURRENT_VISIT_ID) {
+                document.getElementById("shiftCount").textContent = "—";
+                tbody.innerHTML = `<tr><td colspan="4"><div class="sg-empty"><i class="fa-solid fa-clipboard-list"></i><p>No nursing shifts yet.<br>Use the button above to assign a nurse.</p></div></td></tr>`;
+                return;
+            }
+            const r = await webApi().retrieveMultipleRecords(T_SHIFT,
+                `?$filter=_${lk.shift}_value eq ${clean(CURRENT_VISIT_ID)}&$orderby=hc_shiststarttime desc&$top=50`);
+            entities = r.entities;
+        } else if (CURRENT_VISIT_ID) {
+            const r = await webApi().retrieveMultipleRecords(T_SHIFT,
+                `?$filter=_hc_ipd_visit_value eq ${clean(CURRENT_VISIT_ID)}&$orderby=hc_shiststarttime desc&$top=50`);
+            entities = r.entities;
+        } else if (CURRENT_PATIENT_ID) {
+            const r = await webApi().retrieveMultipleRecords(T_SHIFT,
+                `?$filter=_hc_ipd_patient_value eq ${clean(CURRENT_PATIENT_ID)}&$orderby=hc_shiststarttime desc&$top=50`);
+            entities = r.entities;
+        }
+        document.getElementById("shiftCount").textContent = entities.length ? `${entities.length} record${entities.length!==1?'s':''}` : "No records";
+        setDetailTabCount("nursing", entities.length);
+        if (!entities.length) {
+            tbody.innerHTML = `<tr><td colspan="4"><div class="sg-empty"><i class="fa-solid fa-clipboard-list"></i><p>No nursing shifts yet.<br>Use the button above to assign a nurse.</p></div></td></tr>`;
+            return;
+        }
+        tbody.innerHTML = entities.map(r => {
+            const nurse = r["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || "—";
+            const start = r.hc_shiststarttime ? fmtDT(r.hc_shiststarttime) : "—";
+            const end   = r.hc_shiftendtime   ? fmtDT(r.hc_shiftendtime)   : "—";
+            // Flags pre-existing records where End is earlier than Start (invalid range) —
+            // applies uniformly to Cash and Credit patients since both render through here.
+            const isInvalidRange = r.hc_shiststarttime && r.hc_shiftendtime &&
+                new Date(r.hc_shiftendtime) < new Date(r.hc_shiststarttime);
+            const endCell = isInvalidRange
+                ? `<span style="color:var(--red);font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="End is before Start"><i class="fa-solid fa-triangle-exclamation"></i>${end}</span>`
+                : end;
+            return `<tr onclick="editNurseShift('${r.hc_nursingshifthandoverid}')" title="Locked after creation"${isInvalidRange ? ' style="background:var(--red-light);"' : ''}>
+                <td data-label="Shift ID"><code style="font-size:10px;color:var(--muted);">${r.hc_shiftid||"—"}</code></td>
+                <td data-label="Nurse"><span class="badge badge-nurse"><i class="fa-solid fa-lock" style="font-size:8px;"></i>${nurse}</span></td>
+                <td data-label="Start" style="font-size:11px;color:var(--muted);white-space:nowrap;">${start}</td>
+                <td data-label="End" style="font-size:11px;white-space:nowrap;">${endCell}</td>
+            </tr>`;
+        }).join('');
+    } catch(e) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--red);font-size:12px;">Error: ${e.message}</td></tr>`;
+        document.getElementById("shiftCount").textContent = "Error";
+    }
+}
+
+function toggleNursePanel(mode) {
+    const panel = document.getElementById("nursePanel");
+    if (panel.classList.contains("open") && mode !== "edit") { closeNursePanel(); return; }
+    
+    closeAllCustomDropdowns();
+
+    const isEdit = mode === "edit";
+    setCustomDropdownDisabled("ns_nurse", false);
+    setCustomDropdownDisabled("ns_care", isEdit);
+    setFieldsDisabled(["ns_start", "ns_end"], isEdit);
+    document.getElementById("nurseSaveBtn").disabled = false;
+    if (mode === "new") {
+        document.getElementById("nurseShiftId").value = "";
+        document.getElementById("nursePanelTitle").textContent = "Assign Nurse to New Shift";
+        setSelectVal("ns_nurse", "");
+        setSelectVal("ns_care", "");
+        document.getElementById("ns_start").value  = toLocalISO(new Date());
+        document.getElementById("ns_end").value    = "";
+        document.getElementById("ns_end").min = document.getElementById("ns_start").value;
+        clearFieldError("ns_end");
+    }
+    panel.classList.add("open");
+    panel.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function closeNursePanel() { document.getElementById("nursePanel").classList.remove("open"); }
+
+async function editNurseShift(id) {
+    toggleNursePanel("edit");
+    document.getElementById("nurseShiftId").value = id;
+    document.getElementById("nursePanelTitle").textContent = "Locked Nurse Assignment";
+    try {
+        const r = await webApi().retrieveRecord(T_SHIFT, id, "?$select=hc_shiststarttime,hc_shiftendtime,_hc_assignednurse_value,hc_levelofcare");
+        setSelectVal("ns_nurse", clean(r._hc_assignednurse_value||""));
+        setSelectVal("ns_care", r.hc_levelofcare || "");
+        setDTLocal("ns_start", r.hc_shiststarttime);
+        setDTLocal("ns_end",   r.hc_shiftendtime);
+        const startVal = document.getElementById("ns_start").value;
+        if (startVal) document.getElementById("ns_end").min = startVal;
+    } catch(e) { showToast("Load failed: "+e.message,"error"); }
+}
+
+// ── DATE VALIDATION ───────────────────────────────────────
+// Shared helper: flips a field into/out of an error state (red border +
+// native tooltip) without blocking typing — the hard stop still happens
+// in the save functions below.
+function setFieldError(id, message) {
+    const el  = document.getElementById(id);
+    const msg = document.getElementById(`${id}_msg`);
+    if (!el) return;
+    el.setCustomValidity(message || "");
+    el.classList.toggle("invalid", !!message);
+    if (msg) {
+        if (message) {
+            msg.querySelector("span").textContent = message;
+            msg.querySelector("i").className = "fa-solid fa-triangle-exclamation";
+            msg.classList.remove("field-hint");
+            msg.classList.add("field-error-show");
+        } else {
+            const hintText = msg.getAttribute("data-hint") || "";
+            msg.querySelector("i").className = "fa-solid fa-circle-info";
+            msg.classList.remove("field-error-show");
+            msg.classList.add("field-hint");
+        }
+    }
+}
+function clearFieldError(id) { setFieldError(id, ""); }
+
+// Capture each hint's original text so we can restore it after an error clears
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".field-msg.field-hint").forEach(el => {
+        el.setAttribute("data-hint", el.querySelector("span")?.textContent || "");
+    });
+});
+
+// As soon as a Shift Start / Visit Date is picked, push it into the paired field's
+// `min` attribute — this disables (greys out) every earlier date directly inside the
+// native calendar picker, not just after the fact via a toast.
+function onShiftStartChange() {
+    const startEl = document.getElementById("ns_start");
+    const endEl   = document.getElementById("ns_end");
+    if (startEl.value) {
+        endEl.min = startEl.value;
+        // If an already-picked End now falls before the new Start, clear it rather
+        // than silently keeping an invalid value.
+        if (endEl.value && endEl.value <= startEl.value) endEl.value = "";
+    } else {
+        endEl.removeAttribute("min");
+    }
+    validateShiftDates();
+}
+
+function onFollowupVisitDateChange() {
+    const visitEl = document.getElementById("df_visitdate");
+    const nextEl  = document.getElementById("df_nextdate");
+    if (visitEl.value) {
+        // date input min must be strictly after the visit date (no same-day next date)
+        const d = new Date(visitEl.value + "T00:00:00");
+        d.setDate(d.getDate() + 1);
+        nextEl.min = d.toISOString().split('T')[0];
+        if (nextEl.value && nextEl.value <= visitEl.value) nextEl.value = "";
+    } else {
+        nextEl.removeAttribute("min");
+    }
+    validateFollowupDates();
+}
+
+function validateShiftDates() {
+    const startVal = document.getElementById("ns_start").value;
+    const endVal   = document.getElementById("ns_end").value;
+    if (startVal && endVal && new Date(endVal) <= new Date(startVal)) {
+        setFieldError("ns_end", "Must be later than Shift Start.");
+        return false;
+    }
+    clearFieldError("ns_end");
+    return true;
+}
+
+function validateFollowupDates() {
+    const visitVal = document.getElementById("df_visitdate").value;
+    const nextVal  = document.getElementById("df_nextdate").value;
+    if (visitVal && nextVal && new Date(nextVal) <= new Date(visitVal)) {
+        setFieldError("df_nextdate", "Must be later than Visit Date.");
+        return false;
+    }
+    clearFieldError("df_nextdate");
+    return true;
+}
+
+async function saveNurseShift() {
+    const id    = document.getElementById("nurseShiftId").value;
+    const nurse = document.getElementById("ns_nurse").value;
+    const care  = document.getElementById("ns_care").value;
+    const start = document.getElementById("ns_start").value;
+    const end   = document.getElementById("ns_end").value;
+    if (!nurse) return showToast("Please select a nurse.","error");
+    if (!care)  return showToast("Level of Care is required.","error");
+    if (!start) return showToast("Shift Start is required.","error");
+    if (end && new Date(end) <= new Date(start)) {
+        setFieldError("ns_end", "Must be later than Shift Start.");
+        return showToast("Shift End must be later than Shift Start.","error");
+    }
+    setSaving("nurseSpinner","nurseSaveLbl","Saving…",true);
+    const nurseNavProp = await resolveShiftAssignedNurseNavProp(id);
+
+    try {
+        if (id) {
+            const updatePayload = {};
+            setLookupBind(updatePayload, nurseNavProp, "systemusers", nurse);
+            await webApi().updateRecord(T_SHIFT, id, updatePayload);
+            showToast("Nurse assignment updated.","success");
+        } else {
+            const payload = { hc_shiststarttime: new Date(start).toISOString(), "hc_levelofcare": parseInt(care) };
+            if (end) payload.hc_shiftendtime = new Date(end).toISOString();
+
+            if (IS_CURRENT_AMBULANCE) {
+                // MUST NOT bind to ipd_visits — this is an ambulance visit.
+                const lk  = AMB_LOOKUPS[CURRENT_AMB_ENTITY_KEY] || AMB_LOOKUPS.cairo;
+                const ent = AMB_ENTITIES[CURRENT_AMB_ENTITY_KEY] || AMB_ENTITIES.cairo;
+                if (!lk || !lk.shift) {
+                    showToast("Ambulance visit link not configured (lookup not resolved). Cannot save.", "error");
+                    setSaving("nurseSpinner","nurseSaveLbl","Save",false);
+                    return;
+                }
+                payload[`${lk.shiftNav || lk.shift}@odata.bind`] = `/${ent.entitySet}(${clean(CURRENT_VISIT_ID)})`;
+            } else if (CURRENT_VISIT_ID) {
+                payload["hc_ipd_Visit@odata.bind"] = `/ipd_visits(${clean(CURRENT_VISIT_ID)})`;
+                if (CURRENT_PATIENT_ID) {
+                    payload[`${SHIFT_PATIENT_NAV_PROP}@odata.bind`] = `/ipd_patients(${clean(CURRENT_PATIENT_ID)})`;
+                }
+            }
+            setLookupBind(payload, nurseNavProp, "systemusers", nurse);
+            await webApi().createRecord(T_SHIFT, payload);
+            showToast("Shift saved.","success");
+        }
+        closeNursePanel(); await loadShifts(); await loadDetailTeamInfo(CURRENT_VISIT_ID);
+    } catch(e) { showToast("Save failed: "+e.message,"error"); }
+    finally { setSaving("nurseSpinner","nurseSaveLbl","Save",false); }
+}
+
+// ── DOCTOR FOLLOW-UPS ────────────────────────────────────
+async function loadFollowups() {
+    const tbody = document.getElementById("followupsBody");
+    try {
+        let entities = [];
+        if (IS_CURRENT_AMBULANCE) {
+            // MUST NOT fall through to _hc_ipd_visit_value — ambulance GUID is not an ipd_visit.
+            const lk = AMB_LOOKUPS[CURRENT_AMB_ENTITY_KEY] || AMB_LOOKUPS.cairo;
+            if (!lk || !lk.followup || !CURRENT_VISIT_ID) {
+                document.getElementById("followupCount").textContent = "—";
+                tbody.innerHTML = `<tr><td colspan="5"><div class="sg-empty"><i class="fa-solid fa-stethoscope"></i><p>No follow-ups yet.<br>Use the button above to assign a doctor.</p></div></td></tr>`;
+                return;
+            }
+            const r = await webApi().retrieveMultipleRecords(T_FOLLOWUP,
+                `?$filter=_${lk.followup}_value eq ${clean(CURRENT_VISIT_ID)}&$orderby=hc_visitdate desc&$top=50`);
+            entities = r.entities;
+        } else if (CURRENT_VISIT_ID) {
+            const r = await webApi().retrieveMultipleRecords(T_FOLLOWUP,
+                `?$filter=_hc_ipd_visit_value eq ${clean(CURRENT_VISIT_ID)}&$orderby=hc_visitdate desc&$top=50`);
+            entities = r.entities;
+        } else if (CURRENT_PATIENT_ID) {
+            const r = await webApi().retrieveMultipleRecords(T_FOLLOWUP,
+                `?$filter=_hc_ipd_patient_value eq ${clean(CURRENT_PATIENT_ID)}&$orderby=hc_visitdate desc&$top=50`);
+            entities = r.entities;
+        }
+        document.getElementById("followupCount").textContent = entities.length ? `${entities.length} record${entities.length!==1?'s':''}` : "No records";
+        setDetailTabCount("doctor", entities.length);
+        if (!entities.length) {
+            tbody.innerHTML = `<tr><td colspan="5"><div class="sg-empty"><i class="fa-solid fa-stethoscope"></i><p>No follow-ups yet.<br>Use the button above to assign a doctor.</p></div></td></tr>`;
+            return;
+        }
+        const rows = await Promise.all(entities.map(async r => {
+            const doctorName = getAssignedDoctorName(r);
+            // For ambulance visits use the patient name from the record's own fields
+            let patient = IS_CURRENT_AMBULANCE
+                ? (r.vrt_patientenname || r.vrt_patientarname || document.getElementById("heroName").textContent || "—")
+                : await getVisitPatientNameById(r._hc_ipd_visit_value);
+            const vdate = r.hc_visitdate ? new Date(r.hc_visitdate).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : "—";
+            const next  = r.hc_nextfollowupdate ? new Date(r.hc_nextfollowupdate).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}) : "—";
+            const diag  = truncate(r.hc_diagnosis,48);
+            return `<tr onclick="editDoctorFollowup('${r.hc_doctorfollowuptreatmentplanid}')" title="Locked after creation">
+                <td data-label="Doctor"><span class="badge badge-doctor"><i class="fa-solid fa-lock" style="font-size:8px;"></i>Dr. ${doctorName}</span></td>
+                <td data-label="Patient" style="font-size:11px;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${patient}</td>
+                <td data-label="Visit Date" style="font-size:11px;color:var(--muted);white-space:nowrap;">${vdate}</td>
+                <td data-label="Diagnosis" style="font-size:11px;color:var(--muted);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${diag||"—"}</td>
+                <td data-label="Next Follow-up" style="font-size:11px;color:var(--muted);white-space:nowrap;">${next}</td>
+            </tr>`;
+        }));
+        tbody.innerHTML = rows.join('');
+    } catch(e) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--red);font-size:12px;">Error: ${e.message}</td></tr>`;
+    }
+}
+
+function toggleDoctorPanel(mode) {
+    const panel = document.getElementById("doctorPanel");
+    if (panel.classList.contains("open") && mode !== "edit") { closeDoctorPanel(); return; }
+    
+    closeAllCustomDropdowns();
+
+    const isEdit = mode === "edit";
+    setCustomDropdownDisabled("df_doctor", false);
+    setFieldsDisabled(["df_visitdate", "df_nextdate"], isEdit);
+    document.getElementById("doctorSaveBtn").disabled = false;
+    if (mode === "new") {
+        document.getElementById("doctorFollowupId").value = "";
+        document.getElementById("doctorPanelTitle").textContent = "Assign Doctor to New Follow-up";
+        setSelectVal("df_doctor", "");
+        document.getElementById("df_visitdate").value = new Date().toISOString().split('T')[0];
+        document.getElementById("df_nextdate").value  = "";
+        onFollowupVisitDateChange();
+        clearFieldError("df_nextdate");
+    }
+    panel.classList.add("open");
+    panel.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function closeDoctorPanel() { document.getElementById("doctorPanel").classList.remove("open"); }
+
+async function editDoctorFollowup(id) {
+    toggleDoctorPanel("edit");
+    document.getElementById("doctorFollowupId").value = id;
+    document.getElementById("doctorPanelTitle").textContent = "Locked Doctor Assignment";
+    try {
+        const r = await webApi().retrieveRecord(T_FOLLOWUP, id, "?$select=hc_visitdate,hc_nextfollowupdate,_hc_assigneddoctor_value");
+        setSelectVal("df_doctor", getAssignedDoctorId(r));
+        document.getElementById("df_visitdate").value = r.hc_visitdate         ? r.hc_visitdate.split('T')[0]        : "";
+        document.getElementById("df_nextdate").value  = r.hc_nextfollowupdate  ? r.hc_nextfollowupdate.split('T')[0] : "";
+        const visitVal = document.getElementById("df_visitdate").value;
+        if (visitVal) {
+            const d = new Date(visitVal + "T00:00:00");
+            d.setDate(d.getDate() + 1);
+            document.getElementById("df_nextdate").min = d.toISOString().split('T')[0];
+        }
+    } catch(e) { showToast("Load failed: "+e.message,"error"); }
+}
+
+async function saveDoctorFollowup() {
+    const id     = document.getElementById("doctorFollowupId").value;
+    const doctor = document.getElementById("df_doctor").value;
+    const vdate  = document.getElementById("df_visitdate").value;
+    const nxt    = document.getElementById("df_nextdate").value;
+    if (!doctor) return showToast("Please select a doctor.","error");
+    if (!vdate)  return showToast("Visit Date is required.","error");
+    if (nxt && new Date(nxt) <= new Date(vdate)) {
+        setFieldError("df_nextdate", "Must be later than Visit Date.");
+        return showToast("Next Follow-up must be later than Visit Date.","error");
+    }
+    setSaving("doctorSpinner","doctorSaveLbl","Saving…",true);
+    const doctorNavProp = await resolveFollowupAssignedDoctorNavProp(id);
+
+    try {
+        if (id) {
+            const updatePayload = {};
+            setLookupBind(updatePayload, doctorNavProp, "systemusers", doctor);
+            await webApi().updateRecord(T_FOLLOWUP, id, updatePayload);
+            showToast("Doctor assignment updated.","success");
+        } else {
+            const payload = { hc_visitdate: vdate };
+            if (nxt) payload.hc_nextfollowupdate = nxt;
+
+            if (IS_CURRENT_AMBULANCE) {
+                // MUST NOT bind to ipd_visits — this is an ambulance visit.
+                const lk  = AMB_LOOKUPS[CURRENT_AMB_ENTITY_KEY] || AMB_LOOKUPS.cairo;
+                const ent = AMB_ENTITIES[CURRENT_AMB_ENTITY_KEY] || AMB_ENTITIES.cairo;
+                if (!lk || !lk.followup) {
+                    showToast("Ambulance visit link not configured (lookup not resolved). Cannot save.", "error");
+                    setSaving("doctorSpinner","doctorSaveLbl","Save",false);
+                    return;
+                }
+                payload[`${lk.followupNav || lk.followup}@odata.bind`] = `/${ent.entitySet}(${clean(CURRENT_VISIT_ID)})`;
+            } else if (CURRENT_VISIT_ID) {
+                payload["hc_ipd_Visit@odata.bind"] = `/ipd_visits(${clean(CURRENT_VISIT_ID)})`;
+                if (CURRENT_PATIENT_ID) {
+                    payload[`${FOLLOWUP_PATIENT_NAV_PROP}@odata.bind`] = `/ipd_patients(${clean(CURRENT_PATIENT_ID)})`;
+                }
+            }
+            setLookupBind(payload, doctorNavProp, "systemusers", doctor);
+            await webApi().createRecord(T_FOLLOWUP, payload);
+            showToast("Follow-up saved.","success");
+        }
+        closeDoctorPanel(); await loadFollowups(); await loadDetailTeamInfo(CURRENT_VISIT_ID);
+    } catch(e) { showToast("Save failed: "+e.message,"error"); }
+    finally { setSaving("doctorSpinner","doctorSaveLbl","Save",false); }
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+const CUSTOM_SELECT_DATA = {};
+
+function initCustomDropdown(id, options, placeholder) {
+    CUSTOM_SELECT_DATA[id] = {
+        options: options,
+        placeholder: placeholder,
+        selectedValue: ""
+    };
+    rebuildCustomOptions(id, options);
+    const valSpan = document.getElementById(`cs_val_${id}`);
+    if (valSpan) valSpan.textContent = placeholder;
+    const hiddenInput = document.getElementById(id);
+    if (hiddenInput) hiddenInput.value = "";
+}
+
+function rebuildCustomOptions(id, options) {
+    const list = document.getElementById(`cs_opts_${id}`);
+    if (!list) return;
+    list.innerHTML = "";
+    
+    const placeholder = CUSTOM_SELECT_DATA[id]?.placeholder || "Select option";
+    
+    const placeholderDiv = document.createElement("div");
+    placeholderDiv.className = "custom-option placeholder-option";
+    placeholderDiv.textContent = placeholder;
+    placeholderDiv.onclick = () => selectCustomOption(id, "", placeholder);
+    list.appendChild(placeholderDiv);
+    
+    if (options.length === 0) {
+        const emptyDiv = document.createElement("div");
+        emptyDiv.className = "custom-option no-results";
+        emptyDiv.textContent = "No results found";
+        list.appendChild(emptyDiv);
+        return;
+    }
+    
+    options.forEach(opt => {
+        const optDiv = document.createElement("div");
+        const isSel = opt.value === CUSTOM_SELECT_DATA[id]?.selectedValue;
+        optDiv.className = `custom-option${isSel ? ' selected' : ''}`;
+        optDiv.textContent = opt.text;
+        optDiv.onclick = () => selectCustomOption(id, opt.value, opt.text);
+        list.appendChild(optDiv);
+    });
+}
+
+function selectCustomOption(id, value, text) {
+    if (CUSTOM_SELECT_DATA[id]) {
+        CUSTOM_SELECT_DATA[id].selectedValue = value;
+    }
+    const hiddenInput = document.getElementById(id);
+    if (hiddenInput) {
+        hiddenInput.value = value;
+        hiddenInput.dispatchEvent(new Event("change"));
+    }
+    const valSpan = document.getElementById(`cs_val_${id}`);
+    if (valSpan) valSpan.textContent = text;
+    
+    closeCustomDropdown(id);
+}
+
+function toggleCustomDropdown(id) {
+    const container = document.getElementById(`cs_${id}`);
+    if (!container) return;
+    if (container.classList.contains("is-disabled")) return;
+    const isActive = container.classList.contains("active");
+    
+    closeAllCustomDropdowns();
+    
+    if (!isActive) {
+        container.classList.add("active");
+        const searchInput = container.querySelector(".custom-select-search");
+        if (searchInput) {
+            searchInput.value = "";
+            filterCustomOptions(searchInput, id);
+            setTimeout(() => searchInput.focus(), 50);
+        }
+    }
+}
+
+function closeCustomDropdown(id) {
+    const container = document.getElementById(`cs_${id}`);
+    if (container) container.classList.remove("active");
+}
+
+function closeAllCustomDropdowns() {
+    document.querySelectorAll(".custom-select-container").forEach(el => el.classList.remove("active"));
+}
+
+function setCustomDropdownDisabled(id, disabled) {
+    const container = document.getElementById(`cs_${id}`);
+    const hiddenInput = document.getElementById(id);
+    if (container) {
+        container.classList.toggle("is-disabled", !!disabled);
+        container.setAttribute("aria-disabled", disabled ? "true" : "false");
+        if (disabled) container.classList.remove("active");
+    }
+    if (hiddenInput) hiddenInput.disabled = !!disabled;
+}
+
+function setFieldsDisabled(ids, disabled) {
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !!disabled;
+    });
+}
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest(".custom-select-container")) {
+        closeAllCustomDropdowns();
+    }
+});
+
+// ── USER SEARCH (Nurse & Doctor dropdowns) ─────────────────
+// Both nurse and doctor dropdowns now search by NAME and EMAIL.
+let userSearchTimeout = null;
+
+function filterCustomOptions(searchInput, id) {
+    const query = searchInput.value.trim();
+    const queryUpper = query.toUpperCase();
+    
+    const userDropdowns = ["inputNurse", "inputDoctorFollowUp", "ns_nurse", "df_doctor"];
+    if (userDropdowns.includes(id)) {
+        if (userSearchTimeout) clearTimeout(userSearchTimeout);
+        
+        // Show local search results instantly first to be responsive.
+        // Matches on BOTH name and email for every user dropdown (nurse + doctor).
+        const allOptions = CUSTOM_SELECT_DATA[id]?.options || [];
+        const localFiltered = allOptions.filter(opt =>
+            opt.text.toUpperCase().includes(queryUpper) ||
+            (opt.email || "").toUpperCase().includes(queryUpper)
+        );
+        rebuildCustomOptions(id, localFiltered);
+        
+        if (query) {
+            userSearchTimeout = setTimeout(async () => {
+                try {
+                    const escaped = query.replace(/'/g, "''");
+                    // Search fullname OR email for every user dropdown (nurse + doctor)
+                    const filterExpr = `contains(fullname, '${escaped}') or contains(internalemailaddress, '${escaped}')`;
+                    const odataQuery = `?$select=systemuserid,fullname,internalemailaddress&$filter=${filterExpr}&$orderby=fullname asc`;
+                    const res = await webApi().retrieveMultipleRecords("systemuser", odataQuery);
+                    const users = res.entities.map(u => ({
+                        value: clean(u.systemuserid),
+                        text: u.internalemailaddress ? `${u.fullname} (${u.internalemailaddress})` : u.fullname,
+                        email: u.internalemailaddress || ""
+                    }));
+                    
+                    const selectedVal = CUSTOM_SELECT_DATA[id]?.selectedValue;
+                    if (selectedVal) {
+                        const hasSelected = users.some(u => clean(u.value) === clean(selectedVal));
+                        if (!hasSelected) {
+                            const matchedOpt = CUSTOM_SELECT_DATA[id]?.options.find(o => clean(o.value) === clean(selectedVal));
+                            if (matchedOpt) {
+                                users.push(matchedOpt);
+                            }
+                        }
+                    }
+                    
+                    rebuildCustomOptions(id, users);
+                } catch (e) {
+                    console.error("Error searching users on server:", e);
+                }
+            }, 300); // 300ms debounce
+        } else {
+            rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id]?.options || []);
+        }
+    } else {
+        const allOptions = CUSTOM_SELECT_DATA[id]?.options || [];
+        const filtered = allOptions.filter(opt => opt.text.toUpperCase().includes(queryUpper));
+        rebuildCustomOptions(id, filtered);
+    }
+}
+
+function setSelectVal(id, val, textVal) {
+    const hiddenInput = document.getElementById(id); if (!hiddenInput) return;
+    const cleanedVal = clean(val || "");
+    hiddenInput.value = cleanedVal;
+    
+    if (CUSTOM_SELECT_DATA[id]) {
+        CUSTOM_SELECT_DATA[id].selectedValue = cleanedVal;
+        let matchedOpt = CUSTOM_SELECT_DATA[id].options.find(o => clean(o.value) === cleanedVal);
+        
+        if (!matchedOpt && cleanedVal) {
+            if (textVal) {
+                matchedOpt = { value: cleanedVal, text: textVal };
+                CUSTOM_SELECT_DATA[id].options.push(matchedOpt);
+            } else {
+                const userDropdowns = ["inputNurse", "inputDoctorFollowUp", "ns_nurse", "df_doctor"];
+                if (userDropdowns.includes(id)) {
+                    webApi().retrieveRecord("systemuser", cleanedVal, "?$select=fullname,internalemailaddress").then(u => {
+                        if (u && u.fullname && hiddenInput.value === cleanedVal) {
+                            const displayText = u.internalemailaddress ? `${u.fullname} (${u.internalemailaddress})` : u.fullname;
+                            const newOpt = { value: cleanedVal, text: displayText, email: u.internalemailaddress || "" };
+                            if (!CUSTOM_SELECT_DATA[id].options.some(o => clean(o.value) === cleanedVal)) {
+                                CUSTOM_SELECT_DATA[id].options.push(newOpt);
+                            }
+                            const valSpan = document.getElementById(`cs_val_${id}`);
+                            if (valSpan) valSpan.textContent = displayText;
+                            rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id].options);
+                        }
+                    }).catch(err => console.warn("Failed to retrieve user name for dropdown:", err));
+                }
+            }
+        }
+        
+        const text = matchedOpt ? matchedOpt.text : (textVal || CUSTOM_SELECT_DATA[id].placeholder || "—");
+        const valSpan = document.getElementById(`cs_val_${id}`);
+        if (valSpan) valSpan.textContent = text;
+        rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id].options);
+    } else {
+        for (let o of hiddenInput.options) {
+            if (clean(o.value) === cleanedVal) { hiddenInput.value = o.value; return; }
+        }
+    }
+}
+
+function setDTLocal(id, iso) {
+    if (!iso) return; const d = new Date(iso); if (isNaN(d)) return;
+    document.getElementById(id).value = toLocalISO(d);
+}
+function toLocalISO(d) { return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().substring(0,16); }
+function fmtDT(iso) {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+function truncate(s,n) { if(!s) return ""; return s.length>n ? s.substring(0,n)+"…" : s; }
+function setSaving(spId,lblId,text,saving) {
+    document.getElementById(spId).style.display = saving?"inline-block":"none";
+    document.getElementById(lblId).textContent  = text;
+}
+function showToast(msg,type="success") {
+    const t = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    document.getElementById("toastIcon").className  = type==="success" ? "fa-solid fa-circle-check" : "fa-solid fa-circle-exclamation";
+    t.className = `toast show ${type}`;
+    setTimeout(() => { t.className = "toast"; }, 3500);
+}
+
+// ── CREDIT / AMBULANCE VISITS ──────────────────────────────────────────
+let ambulanceSearchTimeout = null;
+
+function handleAmbulanceSearchInput() {
+    if (ambulanceSearchTimeout) clearTimeout(ambulanceSearchTimeout);
+    ambulanceSearchTimeout = setTimeout(() => {
+        loadAmbulanceVisits();
+    }, 400); // 400ms debounce
+}
+
+// Region-agnostic $select builder. The id field differs per entity
+// (vrt_visitmgtvisitid for Cairo, vrt_visitmgtvisit_ancid for Alex), so this
+// must be built per-region rather than shared as one hardcoded string.
+const selectFieldsBase = "vrt_externalprimarykey,vrt_patientcode,vrt_patientenname,vrt_patientarname,vrt_invoicecode,vrt_invoicedate,vrt_arrivaldatetime,vrt_patientphone,vrt_genderenname,vrt_genderarname,vrt_amountdue,vrt_amountpaid,vrt_balanceamount,vrt_visittypeid,vrt_nationalityenname,vrt_nationalityarname,vrt_dateofbirth,vrt_wallet,vrt_dischargedate,vrt_identificationtypeenname,vrt_identificationtypearname,vrt_identificationvalue,vrt_mainspecialityenname,vrt_mainspecialityarname,vrt_specialtyenname,vrt_specialtyarname,vrt_visitclassificationid";
+
+function selectFieldsFor(key) {
+    return `${AMB_ENTITIES[key].idField},${selectFieldsBase}`;
+}
+
+async function loadAmbulanceVisits() {
+    const list = document.getElementById("ambulanceData");
+    const searchVal = (document.getElementById("searchAmbulance").value || "").trim();
+    const btn = document.getElementById("loadAmbulanceBtn");
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading...`;
+    }
+    
+    list.innerHTML = `<tr><td colspan="3" style="padding:20px 22px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:65%;"></div><div class="skel" style="width:42%;"></div></div></td></tr>`;
+
+    // أنهي regions لازم نسحب منها بناءً على الفلتر المختار
+    const keysToLoad = CREDIT_REGION_FILTER === 'all' ? ['cairo', 'alex']
+                      : CREDIT_REGION_FILTER === 'cairo' ? ['cairo']
+                      : ['alex'];
+
+    try {
+        await resolveAmbulanceLookups();
+
+        if (!searchVal) {
+            // ── وضع "History": بس اللي عنده shift أو followup مربوط بيه ──
+            let combined = [];
+            for (const key of keysToLoad) {
+                const ent = AMB_ENTITIES[key];
+                const lk  = AMB_LOOKUPS[key];
+                const shiftValCol    = lk && lk.shift    ? `_${lk.shift}_value`    : null;
+                const followupValCol = lk && lk.followup ? `_${lk.followup}_value` : null;
+
+                const reqHeaders = { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" };
+                const activeIds = new Set();
+
+                if (shiftValCol) {
+                    const shiftUrl = `${clientUrl()}/api/data/v9.2/${T_SHIFT}s?$select=hc_nursingshifthandoverid,${shiftValCol}&$filter=${shiftValCol} ne null&$orderby=createdon desc&$top=2000`;
+                    const shiftRes = await fetch(shiftUrl, { headers: reqHeaders });
+                    const shiftsData = shiftRes.ok ? await shiftRes.json() : { value: [] };
+                    (shiftsData.value || []).forEach(s => { const id = clean(s[shiftValCol]); if (id) activeIds.add(id); });
+                }
+                if (followupValCol) {
+                    const followUrl = `${clientUrl()}/api/data/v9.2/${T_FOLLOWUP}s?$select=_hc_assigneddoctor_value,${followupValCol}&$filter=${followupValCol} ne null&$orderby=createdon desc&$top=2000`;
+                    const followRes = await fetch(followUrl, { headers: reqHeaders });
+                    const followupsData = followRes.ok ? await followRes.json() : { value: [] };
+                    (followupsData.value || []).forEach(f => { const id = clean(f[followupValCol]); if (id) activeIds.add(id); });
+                }
+
+                if (activeIds.size === 0) continue;
+
+                // Fetch exactly those Ambulance visits in chunks, throttled so we never exceed
+                // Dataverse's concurrent-request ceiling.
+                const idsArr = Array.from(activeIds);
+                const chunkSize = 40;
+                const taskFactories = [];
+
+                for (let i = 0; i < idsArr.length; i += chunkSize) {
+                    const chunkIds = idsArr.slice(i, i + chunkSize);
+                    const filterQuery = chunkIds.map(id => `${ent.idField} eq ${id}`).join(' or ');
+                    const chunkUrl = `?$select=${selectFieldsFor(key)}&$filter=(${filterQuery}) and vrt_visitclassificationid eq ${ent.creditClassificationId}&$orderby=vrt_createddate desc`;
+                    taskFactories.push(() => webApi().retrieveMultipleRecords(ent.logical, chunkUrl));
+                }
+
+                const chunkResults = await runWithConcurrency(taskFactories);
+                chunkResults.forEach(res => {
+                    (res.entities || []).forEach(rec => { rec._srcKey = key; });
+                    combined.push(...(res.entities || []));
+                });
+            }
+
+            if (combined.length === 0) {
+                list.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="padding:40px; text-align:center; color:var(--muted);">
+                            <div style="font-size: 24px; opacity: 0.3; margin-bottom: 12px;"><i class="fa-solid fa-history"></i></div>
+                            <div>No history of credit patients found for this region. Type a name to search.</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            renderAmbulanceVisits(combined);
+        } else {
+            // Search by text, Visit ID (externalprimarykey), Patient Code, Names, Phone, or Invoice Code —
+            // searched across every region entity included in the current filter.
+            const trimmed = searchVal.trim();
+            const escaped = trimmed.replace(/'/g, "''");
+            const isGuid = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(trimmed);
+            const isNumber = /^\d+(\.\d+)?$/.test(trimmed);
+
+            let combined = [];
+            for (const key of keysToLoad) {
+                const ent = AMB_ENTITIES[key];
+                let searchConditions = `contains(vrt_patientcode, '${escaped}') or contains(vrt_patientenname, '${escaped}') or contains(vrt_patientarname, '${escaped}') or contains(vrt_invoicecode, '${escaped}') or contains(vrt_patientphone, '${escaped}')`;
+
+                if (isGuid) {
+                    searchConditions += ` or ${ent.idField} eq ${trimmed}`;
+                }
+                if (isNumber) {
+                    const numVal = parseFloat(trimmed);
+                    searchConditions += ` or vrt_externalprimarykey eq ${numVal} or vrt_externalprimarykey eq ${numVal.toFixed(2)}`;
+                }
+                // Allow matching this entity's credit classification or null when searching explicitly
+                const filterQuery = `&$filter=(${searchConditions}) and (vrt_visitclassificationid eq ${ent.creditClassificationId} or vrt_visitclassificationid eq null)`;
+                const urlOptions = `?$select=${selectFieldsFor(key)}${filterQuery}&$orderby=vrt_createddate desc&$top=150`;
+                try {
+                    const result = await webApi().retrieveMultipleRecords(ent.logical, urlOptions);
+                    (result.entities || []).forEach(rec => { rec._srcKey = key; });
+                    combined.push(...(result.entities || []));
+                } catch (e) {
+                    console.warn(`Search failed on ${ent.logical}:`, e);
+                }
+            }
+            renderAmbulanceVisits(combined);
+        }
+    } catch(e) {
+        console.error("loadAmbulanceVisits failed:", e);
+        list.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:40px;color:var(--red);">Error loading credit patients: ${e.message}</td></tr>`;
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh`;
+        }
+    }
+}
+
+// ── RESOLVE AMBULANCE VISIT LOOKUP FIELD NAMES (per region) ────────────────
+async function resolveAmbulanceLookupsFor(key) {
+    if (AMB_LOOKUPS[key]) return AMB_LOOKUPS[key];
+    const entityLogical = AMB_ENTITIES[key].logical;
+    const result = { shift: null, shiftNav: null, followup: null, followupNav: null };
+    try {
+        const shiftMetaUrl = `${clientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='${T_SHIFT}')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+        const shiftMeta = await fetch(shiftMetaUrl, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+        const shiftJson = await shiftMeta.json();
+        const shiftRel = (shiftJson.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === entityLogical.toLowerCase());
+        if (shiftRel) {
+            result.shift = shiftRel.ReferencingAttribute;
+            result.shiftNav = shiftRel.ReferencingEntityNavigationPropertyName || shiftRel.ReferencingAttribute;
+        }
+
+        const followMetaUrl = `${clientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='${T_FOLLOWUP}')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+        const followMeta = await fetch(followMetaUrl, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+        const followJson = await followMeta.json();
+        const followRel = (followJson.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === entityLogical.toLowerCase());
+        if (followRel) {
+            result.followup = followRel.ReferencingAttribute;
+            result.followupNav = followRel.ReferencingEntityNavigationPropertyName || followRel.ReferencingAttribute;
+        }
+
+        console.log(`Resolved AMB lookups [${key}]:`, result.shift, result.followup);
+    } catch(e) {
+        console.warn(`Could not resolve ambulance lookups for ${key}:`, e);
+    } finally {
+        // Fallback guesses if relationship metadata lookup failed — adjust these
+        // to match your real schema if the automatic resolution doesn't find them.
+        if (key === 'cairo') {
+            if (!result.shift)    { result.shift    = "hc_vrt_visitmgtvisit";     result.shiftNav    = "hc_vrt_visitmgtvisits"; }
+            if (!result.followup) { result.followup = "hc_vrt_visitmgtvisit";     result.followupNav = "hc_vrt_visitmgtvisits"; }
+        } else {
+            if (!result.shift)    { result.shift    = "hc_vrt_visitmgtvisit_anc"; result.shiftNav    = "hc_vrt_visitmgtvisit_ancs"; }
+            if (!result.followup) { result.followup = "hc_vrt_visitmgtvisit_anc"; result.followupNav = "hc_vrt_visitmgtvisit_ancs"; }
+        }
+    }
+    AMB_LOOKUPS[key] = result;
+    return result;
+}
+
+async function resolveAmbulanceLookups() {
+    await Promise.all([ resolveAmbulanceLookupsFor('cairo'), resolveAmbulanceLookupsFor('alex') ]);
+    // Backward-compat globals — keep pointing at Cairo so any older code path
+    // that still references these directly keeps working.
+    const cairo = AMB_LOOKUPS.cairo;
+    AMB_SHIFT_LOOKUP = cairo.shift; AMB_SHIFT_LOOKUP_NAV = cairo.shiftNav;
+    AMB_FOLLOWUP_LOOKUP = cairo.followup; AMB_FOLLOWUP_LOOKUP_NAV = cairo.followupNav;
+}
+
+// Batch-fetch the latest nurse/doctor for a set of ambulance visit records across BOTH
+// region entities in a few OR-chunked queries — throttled through the shared concurrency
+// runner instead of firing every chunk from every group simultaneously. Records must carry
+// `_srcKey` ('cairo' | 'alex') set by the caller so we know which lookup field to use.
+async function enrichAmbulanceStaffBatch(records) {
+    if (!records.length) return { nurseMap: new Map(), doctorMap: new Map() };
+    await resolveAmbulanceLookups();
+    const CHUNK = 40;
+    const chunk = (arr, size) => { const out = []; for (let i=0;i<arr.length;i+=size) out.push(arr.slice(i,i+size)); return out; };
+
+    const nurseMap = new Map();
+    const doctorMap = new Map();
+    const byKey = { cairo: [], alex: [] };
+    records.forEach(r => { byKey[r._srcKey || 'cairo'].push(r); });
+
+    const allTasks = [];
+    for (const key of ['cairo', 'alex']) {
+        const recs = byKey[key];
+        if (!recs.length) continue;
+        const lk = AMB_LOOKUPS[key];
+        if (!lk) continue;
+        // Use the region-aware id getter — Cairo records carry vrt_visitmgtvisitid,
+        // Alex records carry vrt_visitmgtvisit_ancid. Reading the wrong property
+        // silently produces "undefined" ids and breaks the OR-chunked filters below.
+        const ids = recs.map(r => clean(getAmbRecordId(r)));
+        const idChunks = chunk(ids, CHUNK);
+
+        if (lk.shift) {
+            idChunks.forEach(c => allTasks.push({ type: 'shift', key, task: () => {
+                const filter = c.map(id => `_${lk.shift}_value eq ${id}`).join(' or ');
+                return webApi().retrieveMultipleRecords(T_SHIFT, `?$select=_${lk.shift}_value,_hc_assignednurse_value&$filter=(${filter})&$orderby=createdon desc`);
+            }}));
+        }
+        if (lk.followup) {
+            idChunks.forEach(c => allTasks.push({ type: 'followup', key, task: () => {
+                const filter = c.map(id => `_${lk.followup}_value eq ${id}`).join(' or ');
+                return webApi().retrieveMultipleRecords(T_FOLLOWUP, `?$select=_${lk.followup}_value,_hc_assigneddoctor_value&$filter=(${filter})&$orderby=createdon desc`);
+            }}));
+        }
+    }
+
+    if (!allTasks.length) return { nurseMap, doctorMap };
+
+    const results = await runWithConcurrency(allTasks.map(t => t.task));
+    results.forEach((res, i) => {
+        const { type, key } = allTasks[i];
+        const lk = AMB_LOOKUPS[key];
+        if (type === 'shift') {
+            (res.entities || []).forEach(s => {
+                const vid = clean(s[`_${lk.shift}_value`]);
+                if (!nurseMap.has(vid)) nurseMap.set(vid, s["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || "—");
+            });
+        } else {
+            (res.entities || []).forEach(f => {
+                const vid = clean(f[`_${lk.followup}_value`]);
+                if (!doctorMap.has(vid)) doctorMap.set(vid, getAssignedDoctorName(f));
+            });
+        }
+    });
+    return { nurseMap, doctorMap };
+}
+
+async function renderAmbulanceVisits(records) {
+    const list = document.getElementById("ambulanceData");
+    list.innerHTML = "";
+    const navCredit = document.getElementById("navCountCredit");
+    if (navCredit) navCredit.textContent = records.length ? records.length : "";
+
+    if (!records.length) {
+        list.innerHTML = `<tr><td colspan="3" style="text-align:center;padding:40px;color:var(--muted);">No credit patients found matching that search.</td></tr>`;
+        return;
+    }
+
+    // Fetch all staff assignments up front, in parallel, instead of per-row.
+    const { nurseMap, doctorMap } = await enrichAmbulanceStaffBatch(records);
+
+    // Group records by patient code (or name if no code)
+    const groups = new Map();
+    for (const r of records) {
+        const groupKey = r.vrt_patientcode || `${r.vrt_patientenname||""}|${r.vrt_patientarname||""}`;
+        if (!groups.has(groupKey)) {
+            groups.set(groupKey, {
+                code: r.vrt_patientcode || "",
+                enName: r.vrt_patientenname || "",
+                arName: r.vrt_patientarname || "",
+                phone: r.vrt_patientphone || "",
+                gender: r.vrt_genderenname || r.vrt_genderarname || "",
+                dob: r.vrt_dateofbirth || "",
+                visits: []
+            });
+        }
+        groups.get(groupKey).visits.push(r);
+    }
+
+    let groupIndex = 0;
+    for (const [, grp] of groups) {
+        const gid = `amb-grp-${groupIndex++}`;
+        const displayName = grp.enName && grp.arName
+            ? `${grp.enName} / ${grp.arName}`
+            : (grp.enName || grp.arName || "Unknown Patient");
+        const dobStr = grp.dob ? new Date(grp.dob).toLocaleDateString('en-GB') : "";
+
+        // ── Patient group header row (collapsible) ─────────────────────
+        const headerRow = document.createElement("tr");
+        headerRow.setAttribute("data-grp-header", gid);
+        headerRow.style.cssText = "background: linear-gradient(135deg,#3a4f3d,#49604C); cursor:pointer; user-select:none;";
+        headerRow.setAttribute("title", "Click to expand / collapse");
+        headerRow.onclick = () => toggleAmbGroup(gid);
+        headerRow.innerHTML = `
+            <td colspan="3" style="padding:10px 22px;">
+                <div style="display:flex;align-items:center;gap:12px;color:white;">
+                    <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <i class="fa-solid fa-user" style="font-size:14px;"></i>
+                    </div>
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-weight:700;font-size:14px;">${displayName}</div>
+                        <div style="font-size:11px;opacity:.8;margin-top:2px;display:flex;gap:10px;flex-wrap:wrap;">
+                            ${grp.code   ? `<span><i class="fa-solid fa-id-card"    style="margin-right:3px;"></i>${grp.code}</span>`   : ""}
+                            ${grp.phone  ? `<span><i class="fa-solid fa-phone"      style="margin-right:3px;"></i>${grp.phone}</span>`  : ""}
+                            ${grp.gender ? `<span><i class="fa-solid fa-venus-mars" style="margin-right:3px;"></i>${grp.gender}</span>` : ""}
+                            ${dobStr     ? `<span><i class="fa-solid fa-cake-candles" style="margin-right:3px;"></i>${dobStr}</span>`   : ""}
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                        <span style="font-size:11px;opacity:.7;">${grp.visits.length} visit${grp.visits.length!==1?'s':''}</span>
+                        <i class="fa-solid fa-chevron-down" id="chev-${gid}" style="font-size:11px;opacity:.8;transition:transform .25s;"></i>
+                    </div>
+                </div>
+            </td>`;
+        list.appendChild(headerRow);
+
+        // ── Visit sub-rows ─────────────────────────────────────────────
+        for (const r of grp.visits) {
+            const visitId  = r.vrt_externalprimarykey || r.vrt_patientcode || getAmbRecordId(r) || "—";
+            const arrival  = r.vrt_arrivaldatetime
+                ? new Date(r.vrt_arrivaldatetime).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})
+                : "—";
+            const ambRecId = getAmbRecordId(r);
+            const nurseText = nurseMap.get(clean(ambRecId)) || "—";
+            const doctorText = doctorMap.get(clean(ambRecId)) || "—";
+            const regionBadge = r._srcKey === 'alex'
+                ? `<span class="badge badge-floor" style="margin-left:4px;">Alex</span>`
+                : `<span class="badge badge-floor" style="margin-left:4px;">Cairo</span>`;
+
+            const row = document.createElement("tr");
+            row.setAttribute("data-grp-row", gid);
+            row.style.cssText = "cursor:pointer;";
+            row.onclick = () => openAmbulanceVisitDetail(ambRecId, r);
+            row.innerHTML = `
+                <td data-label="Visit ID" style="padding-left:40px;">
+                    <span class="badge badge-id">${visitId}</span>${regionBadge}
+                </td>
+                <td data-label="Arrival Date" style="font-size:12px;color:var(--muted);">${arrival}</td>
+                <td data-label="Assigned Staff" style="font-size:12px;color:var(--muted);">
+                    <span class="badge badge-nurse" style="margin-right:4px;"><i class="fa-solid fa-user-nurse" style="font-size:9px;margin-right:3px;"></i>${nurseText}</span><span class="badge badge-doctor"><i class="fa-solid fa-user-doctor" style="font-size:9px;margin-right:3px;"></i>${doctorText}</span>
+                </td>`;
+            list.appendChild(row);
+        }
+    }
+}
+
+function toggleAmbGroup(gid) {
+    const rows  = document.querySelectorAll(`[data-grp-row="${gid}"]`);
+    const chev  = document.getElementById(`chev-${gid}`);
+    const isOpen = rows.length && rows[0].style.display !== "none";
+    rows.forEach(r => { r.style.display = isOpen ? "none" : ""; });
+    if (chev) chev.style.transform = isOpen ? "rotate(-90deg)" : "";
+}
+
+async function openAmbulanceVisitDetail(visitId, record) {
+    IS_CURRENT_AMBULANCE = true;
+    LAST_PORTAL_VIEW     = 'creditPortalView';
+    CURRENT_AMB_ENTITY_KEY = record._srcKey || 'cairo';
+    CURRENT_VISIT_ID     = visitId;
+    CURRENT_PATIENT_ID   = visitId; // use visitId as a non-null sentinel so loadShifts/loadFollowups proceed
+    CURRENT_TEAM_ID      = null;
+    closeNursePanel(); closeDoctorPanel();
+
+    // Populate the hero panel with ambulance patient data
+    const enName = record.vrt_patientenname || "";
+    const arName = record.vrt_patientarname || "";
+    const displayName = enName && arName ? `${enName} / ${arName}` : (enName || arName || "Unknown Patient");
+    document.getElementById("heroName").textContent      = displayName;
+    const code = record.vrt_patientcode || "";
+    document.getElementById("heroCode").textContent      = code;
+    document.getElementById("heroCode").style.display    = code ? "inline-flex" : "none";
+    const regionLabel = CURRENT_AMB_ENTITY_KEY === 'alex' ? 'Alexandria' : 'Cairo';
+    document.getElementById("heroFloor").innerHTML       = `<i class="fa-solid fa-truck-medical" style="margin-right:4px;font-size:9px;opacity:.7;"></i>Ambulance Visit — ${regionLabel}`;
+    document.getElementById("heroAge").textContent       = record.vrt_dateofbirth
+        ? Math.floor((Date.now() - new Date(record.vrt_dateofbirth)) / 31557600000) + " yrs" : "—";
+    const genderEn = record.vrt_genderenname || record.vrt_genderarname || "";
+    document.getElementById("heroGender").textContent    = genderEn || "—";
+    document.getElementById("heroPhone").textContent     = record.vrt_patientphone || "—";
+    const arrival = record.vrt_arrivaldatetime;
+    document.getElementById("heroAdmission").textContent = arrival
+        ? new Date(arrival).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : "—";
+
+    showView("visitDetailView");
+    switchDetailTab('nursing');
+    await loadDetailTeamInfo(visitId);
+    await Promise.all([ loadShifts(), loadFollowups() ]);
+}
+
+</script>
+</body>
+</html>

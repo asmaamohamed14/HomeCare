@@ -1,0 +1,891 @@
+{
+  "name": "vrt_visitmgtvisit",
+  "title": "VisitMgt.Visits",
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "x-ms-dataverse-entity": true,
+      "x-ms-dataverse-entityset": "vrt_visitmgtvisits",
+      "x-ms-dataverse-primary-id": "vrt_visitmgtvisitid",
+      "x-ms-dataverse-primary-name": "vrt_patientcode",
+      "properties": {
+        "vrt_amountdue": {
+          "type": "string",
+          "title": "AmountDue",
+          "x-ms-dataverse-attribute": "vrt_amountdue",
+          "x-ms-dataverse-type": "DoubleType",
+          "x-ms-schema-name": "vrt_AmountDue"
+        },
+        "vrt_amountpaid": {
+          "type": "string",
+          "title": "AmountPaid",
+          "x-ms-dataverse-attribute": "vrt_amountpaid",
+          "x-ms-dataverse-type": "DoubleType",
+          "x-ms-schema-name": "vrt_AmountPaid"
+        },
+        "vrt_appoinmentruleid": {
+          "type": "string",
+          "title": "AppoinmentRuleID",
+          "x-ms-dataverse-attribute": "vrt_appoinmentruleid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_AppoinmentRuleID"
+        },
+        "vrt_arrivaldatetime": {
+          "type": "string",
+          "title": "ArrivalDateTime",
+          "x-ms-dataverse-attribute": "vrt_arrivaldatetime",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_ArrivalDateTime"
+        },
+        "vrt_balanceamount": {
+          "type": "string",
+          "title": "BalanceAmount",
+          "x-ms-dataverse-attribute": "vrt_balanceamount",
+          "x-ms-dataverse-type": "DoubleType",
+          "x-ms-schema-name": "vrt_BalanceAmount"
+        },
+        "vrt_byordersamevisit": {
+          "type": "string",
+          "title": "ByOrderSameVisit",
+          "x-ms-dataverse-attribute": "vrt_byordersamevisit",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_ByOrderSameVisit",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "18842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "ByOrderSameVisit",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_byordersamevisitname": {
+          "type": "string",
+          "title": "vrt_byordersamevisitname",
+          "x-ms-dataverse-attribute": "vrt_byordersamevisitname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_byordersamevisitName",
+          "x-ms-read-only": true
+        },
+        "vrt_claimdate": {
+          "type": "string",
+          "title": "CLaimDate",
+          "x-ms-dataverse-attribute": "vrt_claimdate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_CLaimDate"
+        },
+        "vrt_claimstatusid": {
+          "type": "string",
+          "title": "ClaimStatusID",
+          "x-ms-dataverse-attribute": "vrt_claimstatusid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_ClaimStatusID"
+        },
+        "vrt_createdby": {
+          "type": "string",
+          "title": "CreatedBy",
+          "x-ms-dataverse-attribute": "vrt_createdby",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_CreatedBy"
+        },
+        "vrt_createddate": {
+          "type": "string",
+          "title": "CreatedDate",
+          "x-ms-dataverse-attribute": "vrt_createddate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_CreatedDate"
+        },
+        "vrt_createdfromvisitid": {
+          "type": "string",
+          "title": "CreatedFromVisitID",
+          "x-ms-dataverse-attribute": "vrt_createdfromvisitid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_CreatedFromVisitID"
+        },
+        "vrt_creationsourceid": {
+          "type": "string",
+          "title": "CreationSourceID",
+          "x-ms-dataverse-attribute": "vrt_creationsourceid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_CreationSourceID"
+        },
+        "vrt_currencyid": {
+          "type": "string",
+          "title": "CurrencyID",
+          "x-ms-dataverse-attribute": "vrt_currencyid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_CurrencyID"
+        },
+        "vrt_dateofbirth": {
+          "type": "string",
+          "title": "DateOfBirth",
+          "x-ms-dataverse-attribute": "vrt_dateofbirth",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_DateOfBirth"
+        },
+        "vrt_dischargedate": {
+          "type": "string",
+          "title": "DischargeDate",
+          "x-ms-dataverse-attribute": "vrt_dischargedate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_DischargeDate"
+        },
+        "vrt_entityid": {
+          "type": "string",
+          "title": "EntityID",
+          "x-ms-dataverse-attribute": "vrt_entityid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_EntityID"
+        },
+        "vrt_externalprimarykey": {
+          "type": "string",
+          "title": "ID",
+          "x-ms-dataverse-attribute": "vrt_externalprimarykey",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_externalprimarykey"
+        },
+        "vrt_financialstatusid": {
+          "type": "string",
+          "title": "FinancialStatusID",
+          "x-ms-dataverse-attribute": "vrt_financialstatusid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_FinancialStatusID"
+        },
+        "vrt_genderarname": {
+          "type": "string",
+          "title": "GenderArName",
+          "x-ms-dataverse-attribute": "vrt_genderarname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_GenderArName",
+          "maxLength": 250
+        },
+        "vrt_genderenname": {
+          "type": "string",
+          "title": "GenderEnName",
+          "x-ms-dataverse-attribute": "vrt_genderenname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_GenderEnName",
+          "maxLength": 250
+        },
+        "vrt_genderid": {
+          "type": "string",
+          "title": "GenderID",
+          "x-ms-dataverse-attribute": "vrt_genderid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_GenderID"
+        },
+        "vrt_haschanges": {
+          "type": "string",
+          "title": "HasChanges",
+          "x-ms-dataverse-attribute": "vrt_haschanges",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_HasChanges",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "1a842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "HasChanges",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_haschangesname": {
+          "type": "string",
+          "title": "vrt_haschangesname",
+          "x-ms-dataverse-attribute": "vrt_haschangesname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_haschangesName",
+          "x-ms-read-only": true
+        },
+        "vrt_identificationtypearname": {
+          "type": "string",
+          "title": "IdentificationTypeArName",
+          "x-ms-dataverse-attribute": "vrt_identificationtypearname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_IdentificationTypeArName",
+          "maxLength": 4000
+        },
+        "vrt_identificationtypeenname": {
+          "type": "string",
+          "title": "IdentificationTypeEnName",
+          "x-ms-dataverse-attribute": "vrt_identificationtypeenname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_IdentificationTypeEnName",
+          "maxLength": 4000
+        },
+        "vrt_identificationtypeid": {
+          "type": "string",
+          "title": "IdentificationTypeID",
+          "x-ms-dataverse-attribute": "vrt_identificationtypeid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_IdentificationTypeID"
+        },
+        "vrt_identificationvalue": {
+          "type": "string",
+          "title": "IdentificationValue",
+          "x-ms-dataverse-attribute": "vrt_identificationvalue",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_IdentificationValue",
+          "maxLength": 50
+        },
+        "vrt_invoicecode": {
+          "type": "string",
+          "title": "InvoiceCode",
+          "x-ms-dataverse-attribute": "vrt_invoicecode",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_InvoiceCode",
+          "maxLength": 4000
+        },
+        "vrt_invoicedate": {
+          "type": "string",
+          "title": "InvoiceDate",
+          "x-ms-dataverse-attribute": "vrt_invoicedate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_InvoiceDate"
+        },
+        "vrt_invoiceid": {
+          "type": "string",
+          "title": "InvoiceId",
+          "x-ms-dataverse-attribute": "vrt_invoiceid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_InvoiceId"
+        },
+        "vrt_iscreatedfrompharmacy": {
+          "type": "string",
+          "title": "IsCreatedFromPharmacy",
+          "x-ms-dataverse-attribute": "vrt_iscreatedfrompharmacy",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_IsCreatedFromPharmacy",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "1c842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "IsCreatedFromPharmacy",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_iscreatedfrompharmacyname": {
+          "type": "string",
+          "title": "vrt_iscreatedfrompharmacyname",
+          "x-ms-dataverse-attribute": "vrt_iscreatedfrompharmacyname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_iscreatedfrompharmacyName",
+          "x-ms-read-only": true
+        },
+        "vrt_isfrommobile": {
+          "type": "string",
+          "title": "IsFromMobile",
+          "x-ms-dataverse-attribute": "vrt_isfrommobile",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_IsFromMobile",
+          "required": true,
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "1e842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "IsFromMobile",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_isfrommobilename": {
+          "type": "string",
+          "title": "vrt_isfrommobilename",
+          "x-ms-dataverse-attribute": "vrt_isfrommobilename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_isfrommobileName",
+          "x-ms-read-only": true
+        },
+        "vrt_isneedreprice": {
+          "type": "string",
+          "title": "IsNeedReprice",
+          "x-ms-dataverse-attribute": "vrt_isneedreprice",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_IsNeedReprice",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "20842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "IsNeedReprice",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_isneedrepricename": {
+          "type": "string",
+          "title": "vrt_isneedrepricename",
+          "x-ms-dataverse-attribute": "vrt_isneedrepricename",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_isneedrepriceName",
+          "x-ms-read-only": true
+        },
+        "vrt_isnphiesclaimresubmitted": {
+          "type": "string",
+          "title": "IsNphiesClaimResubmitted",
+          "x-ms-dataverse-attribute": "vrt_isnphiesclaimresubmitted",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_IsNphiesClaimResubmitted",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "23842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "IsNphiesClaimResubmitted",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_isnphiesclaimresubmittedname": {
+          "type": "string",
+          "title": "vrt_isnphiesclaimresubmittedname",
+          "x-ms-dataverse-attribute": "vrt_isnphiesclaimresubmittedname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_isnphiesclaimresubmittedName",
+          "x-ms-read-only": true
+        },
+        "vrt_ispendingcancelnphies": {
+          "type": "string",
+          "title": "IsPendingCancelNphies",
+          "x-ms-dataverse-attribute": "vrt_ispendingcancelnphies",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_IsPendingCancelNphies",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "25842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "IsPendingCancelNphies",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_ispendingcancelnphiesname": {
+          "type": "string",
+          "title": "vrt_ispendingcancelnphiesname",
+          "x-ms-dataverse-attribute": "vrt_ispendingcancelnphiesname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_ispendingcancelnphiesName",
+          "x-ms-read-only": true
+        },
+        "vrt_isreferredpatient": {
+          "type": "string",
+          "title": "IsReferredPatient",
+          "x-ms-dataverse-attribute": "vrt_isreferredpatient",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_IsReferredPatient",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "27842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "IsReferredPatient",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_isreferredpatientname": {
+          "type": "string",
+          "title": "vrt_isreferredpatientname",
+          "x-ms-dataverse-attribute": "vrt_isreferredpatientname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_isreferredpatientName",
+          "x-ms-read-only": true
+        },
+        "vrt_lastaddedaccommodation": {
+          "type": "string",
+          "title": "LastAddedAccommodation",
+          "x-ms-dataverse-attribute": "vrt_lastaddedaccommodation",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_LastAddedAccommodation"
+        },
+        "vrt_lastaddedcompanionaccommodation": {
+          "type": "string",
+          "title": "LastAddedCompanionAccommodation",
+          "x-ms-dataverse-attribute": "vrt_lastaddedcompanionaccommodation",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_LastAddedCompanionAccommodation"
+        },
+        "vrt_lastsyncsucsseseddate": {
+          "type": "string",
+          "title": "LastSyncSucssesedDate",
+          "x-ms-dataverse-attribute": "vrt_lastsyncsucsseseddate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_LastSyncSucssesedDate"
+        },
+        "vrt_lkplocationid": {
+          "type": "string",
+          "title": "LKP_LocationID",
+          "x-ms-dataverse-attribute": "vrt_lkplocationid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_LKPLocationID"
+        },
+        "vrt_mainspecialityarname": {
+          "type": "string",
+          "title": "MainSpecialityArName",
+          "x-ms-dataverse-attribute": "vrt_mainspecialityarname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_MainSpecialityArName",
+          "maxLength": 250
+        },
+        "vrt_mainspecialityenname": {
+          "type": "string",
+          "title": "MainSpecialityEnName",
+          "x-ms-dataverse-attribute": "vrt_mainspecialityenname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_MainSpecialityEnName",
+          "maxLength": 250
+        },
+        "vrt_mainspecialityid": {
+          "type": "string",
+          "title": "MainSpecialityID",
+          "x-ms-dataverse-attribute": "vrt_mainspecialityid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_MainSpecialityID"
+        },
+        "vrt_mergeddate": {
+          "type": "string",
+          "title": "MergedDate",
+          "x-ms-dataverse-attribute": "vrt_mergeddate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_MergedDate"
+        },
+        "vrt_nationalityarname": {
+          "type": "string",
+          "title": "NationalityArName",
+          "x-ms-dataverse-attribute": "vrt_nationalityarname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_NationalityArName",
+          "maxLength": 4000
+        },
+        "vrt_nationalityenname": {
+          "type": "string",
+          "title": "NationalityEnName",
+          "x-ms-dataverse-attribute": "vrt_nationalityenname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_NationalityEnName",
+          "maxLength": 4000
+        },
+        "vrt_nationalityid": {
+          "type": "string",
+          "title": "NationalityID",
+          "x-ms-dataverse-attribute": "vrt_nationalityid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_NationalityID"
+        },
+        "vrt_needconfirmauthorizationstatus": {
+          "type": "string",
+          "title": "NeedConfirmAuthorizationStatus",
+          "x-ms-dataverse-attribute": "vrt_needconfirmauthorizationstatus",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_NeedConfirmAuthorizationStatus",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "2a842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "NeedConfirmAuthorizationStatus",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_needconfirmauthorizationstatusname": {
+          "type": "string",
+          "title": "vrt_needconfirmauthorizationstatusname",
+          "x-ms-dataverse-attribute": "vrt_needconfirmauthorizationstatusname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_needconfirmauthorizationstatusName",
+          "x-ms-read-only": true
+        },
+        "vrt_nphiesstatusid": {
+          "type": "string",
+          "title": "NphiesStatusId",
+          "x-ms-dataverse-attribute": "vrt_nphiesstatusid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_NphiesStatusId"
+        },
+        "vrt_offlineauthorizationdate": {
+          "type": "string",
+          "title": "OfflineAuthorizationDate",
+          "x-ms-dataverse-attribute": "vrt_offlineauthorizationdate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_OfflineAuthorizationDate"
+        },
+        "vrt_offlinepreauthref": {
+          "type": "string",
+          "title": "OfflinePreAuthRef",
+          "x-ms-dataverse-attribute": "vrt_offlinepreauthref",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_OfflinePreAuthRef",
+          "maxLength": 250
+        },
+        "vrt_oldpatientid": {
+          "type": "string",
+          "title": "OldPatientID",
+          "x-ms-dataverse-attribute": "vrt_oldpatientid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_OldPatientID"
+        },
+        "vrt_patientarname": {
+          "type": "string",
+          "title": "PatientArName",
+          "x-ms-dataverse-attribute": "vrt_patientarname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_PatientArName",
+          "maxLength": 250
+        },
+        "vrt_patientcode": {
+          "type": "string",
+          "title": "PatientCode",
+          "x-ms-dataverse-attribute": "vrt_patientcode",
+          "x-ms-dataverse-type": "StringType",
+          "x-ms-schema-name": "vrt_PatientCode",
+          "x-ms-dataverse-primary-name": true,
+          "required": true,
+          "maxLength": 850
+        },
+        "vrt_patientenname": {
+          "type": "string",
+          "title": "PatientEnName",
+          "x-ms-dataverse-attribute": "vrt_patientenname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_PatientEnName",
+          "maxLength": 250
+        },
+        "vrt_patientid": {
+          "type": "string",
+          "title": "PatientID",
+          "x-ms-dataverse-attribute": "vrt_patientid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_PatientID"
+        },
+        "vrt_patientphone": {
+          "type": "string",
+          "title": "PatientPhone",
+          "x-ms-dataverse-attribute": "vrt_patientphone",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_PatientPhone",
+          "maxLength": 50
+        },
+        "vrt_qrcode": {
+          "type": "string",
+          "title": "QrCode",
+          "x-ms-dataverse-attribute": "vrt_qrcode",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_QrCode",
+          "maxLength": 4000
+        },
+        "vrt_referraldate": {
+          "type": "string",
+          "title": "ReferralDate",
+          "x-ms-dataverse-attribute": "vrt_referraldate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_ReferralDate"
+        },
+        "vrt_referralnumber": {
+          "type": "string",
+          "title": "ReferralNumber",
+          "x-ms-dataverse-attribute": "vrt_referralnumber",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_ReferralNumber",
+          "maxLength": 250
+        },
+        "vrt_referralphysician": {
+          "type": "string",
+          "title": "ReferralPhysician",
+          "x-ms-dataverse-attribute": "vrt_referralphysician",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_ReferralPhysician",
+          "maxLength": 250
+        },
+        "vrt_relatedipdvisitid": {
+          "type": "string",
+          "title": "RelatedIPDVisitID",
+          "x-ms-dataverse-attribute": "vrt_relatedipdvisitid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_RelatedIPDVisitID"
+        },
+        "vrt_relativepatientid": {
+          "type": "string",
+          "title": "RelativePatientId",
+          "x-ms-dataverse-attribute": "vrt_relativepatientid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_RelativePatientId"
+        },
+        "vrt_reservedbyid": {
+          "type": "string",
+          "title": "ReservedById",
+          "x-ms-dataverse-attribute": "vrt_reservedbyid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_ReservedById"
+        },
+        "vrt_reservedbynamear": {
+          "type": "string",
+          "title": "ReservedByNameAr",
+          "x-ms-dataverse-attribute": "vrt_reservedbynamear",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_ReservedByNameAr",
+          "maxLength": 250
+        },
+        "vrt_reservedbynameen": {
+          "type": "string",
+          "title": "ReservedByNameEn",
+          "x-ms-dataverse-attribute": "vrt_reservedbynameen",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_ReservedByNameEn",
+          "maxLength": 250
+        },
+        "vrt_reserveddate": {
+          "type": "string",
+          "title": "ReservedDate",
+          "x-ms-dataverse-attribute": "vrt_reserveddate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_ReservedDate"
+        },
+        "vrt_sendclaimtonphiesstatus": {
+          "type": "string",
+          "title": "SendClaimToNphiesStatus",
+          "x-ms-dataverse-attribute": "vrt_sendclaimtonphiesstatus",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_SendClaimToNphiesStatus"
+        },
+        "vrt_sendclaimtonphiestimestamp": {
+          "type": "string",
+          "title": "SendClaimToNphiesTimestamp",
+          "x-ms-dataverse-attribute": "vrt_sendclaimtonphiestimestamp",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_SendClaimToNphiesTimestamp"
+        },
+        "vrt_sobid": {
+          "type": "string",
+          "title": "SOBID",
+          "x-ms-dataverse-attribute": "vrt_sobid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_SOBID"
+        },
+        "vrt_specialtyarname": {
+          "type": "string",
+          "title": "SpecialtyArName",
+          "x-ms-dataverse-attribute": "vrt_specialtyarname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_SpecialtyArName",
+          "maxLength": 250
+        },
+        "vrt_specialtyenname": {
+          "type": "string",
+          "title": "SpecialtyEnName",
+          "x-ms-dataverse-attribute": "vrt_specialtyenname",
+          "x-ms-dataverse-type": "MemoType",
+          "x-ms-schema-name": "vrt_SpecialtyEnName",
+          "maxLength": 250
+        },
+        "vrt_specialtyid": {
+          "type": "string",
+          "title": "SpecialtyID",
+          "x-ms-dataverse-attribute": "vrt_specialtyid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_SpecialtyID"
+        },
+        "vrt_statementid": {
+          "type": "string",
+          "title": "StatementID",
+          "x-ms-dataverse-attribute": "vrt_statementid",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_StatementID"
+        },
+        "vrt_statusid": {
+          "type": "string",
+          "title": "StatusID",
+          "x-ms-dataverse-attribute": "vrt_statusid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_StatusID"
+        },
+        "vrt_supervisorflag": {
+          "type": "string",
+          "title": "SupervisorFlag",
+          "x-ms-dataverse-attribute": "vrt_supervisorflag",
+          "x-ms-dataverse-type": "BooleanType",
+          "x-ms-schema-name": "vrt_SupervisorFlag",
+          "enum": [
+            "False",
+            "True"
+          ],
+          "x-ms-enum-values": [
+            0,
+            1
+          ],
+          "Color": [
+            null,
+            null
+          ],
+          "x-ms-optionsetmetadataid": "2d842261-2f84-f111-ab0f-6045bd893ff5",
+          "x-ms-isGlobal": false,
+          "x-ms-optionsetdisplayname": "SupervisorFlag",
+          "x-ms-optionSetType": "Boolean"
+        },
+        "vrt_supervisorflagname": {
+          "type": "string",
+          "title": "vrt_supervisorflagname",
+          "x-ms-dataverse-attribute": "vrt_supervisorflagname",
+          "x-ms-dataverse-type": "VirtualType",
+          "x-ms-schema-name": "vrt_supervisorflagName",
+          "x-ms-read-only": true
+        },
+        "vrt_syncstateid": {
+          "type": "string",
+          "title": "SyncStateID",
+          "x-ms-dataverse-attribute": "vrt_syncstateid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_SyncStateID"
+        },
+        "vrt_totalmasterpatienttaxamountdue": {
+          "type": "string",
+          "title": "TotalMasterPatientTaxAmountDue",
+          "x-ms-dataverse-attribute": "vrt_totalmasterpatienttaxamountdue",
+          "x-ms-dataverse-type": "DoubleType",
+          "x-ms-schema-name": "vrt_TotalMasterPatientTaxAmountDue"
+        },
+        "vrt_updatedby": {
+          "type": "string",
+          "title": "UpdatedBy",
+          "x-ms-dataverse-attribute": "vrt_updatedby",
+          "x-ms-dataverse-type": "DecimalType",
+          "x-ms-schema-name": "vrt_UpdatedBy"
+        },
+        "vrt_updateddate": {
+          "type": "string",
+          "title": "UpdatedDate",
+          "x-ms-dataverse-attribute": "vrt_updateddate",
+          "x-ms-dataverse-type": "DateTimeType",
+          "x-ms-schema-name": "vrt_UpdatedDate"
+        },
+        "vrt_visitclaimstatusid": {
+          "type": "string",
+          "title": "VisitClaimStatusID",
+          "x-ms-dataverse-attribute": "vrt_visitclaimstatusid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_VisitClaimStatusID"
+        },
+        "vrt_visitclassificationid": {
+          "type": "string",
+          "title": "VisitClassificationID",
+          "x-ms-dataverse-attribute": "vrt_visitclassificationid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_VisitClassificationID"
+        },
+        "vrt_visitmgtvisitid": {
+          "type": "string",
+          "title": "VisitMgt.Visit",
+          "x-ms-dataverse-attribute": "vrt_visitmgtvisitid",
+          "x-ms-dataverse-type": "UniqueidentifierType",
+          "x-ms-schema-name": "vrt_VisitMgtVisitId",
+          "x-ms-dataverse-primary-id": true,
+          "required": true,
+          "x-ms-keyType": "primary"
+        },
+        "vrt_visitsourceid": {
+          "type": "string",
+          "title": "VisitSourceID",
+          "x-ms-dataverse-attribute": "vrt_visitsourceid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_VisitSourceID"
+        },
+        "vrt_visitstatusid": {
+          "type": "string",
+          "title": "VisitStatusID",
+          "x-ms-dataverse-attribute": "vrt_visitstatusid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_VisitStatusID"
+        },
+        "vrt_visittypeid": {
+          "type": "string",
+          "title": "VisitTypeID",
+          "x-ms-dataverse-attribute": "vrt_visittypeid",
+          "x-ms-dataverse-type": "IntegerType",
+          "x-ms-schema-name": "vrt_VisitTypeID"
+        },
+        "vrt_wallet": {
+          "type": "string",
+          "title": "Wallet",
+          "x-ms-dataverse-attribute": "vrt_wallet",
+          "x-ms-dataverse-type": "DoubleType",
+          "x-ms-schema-name": "vrt_Wallet"
+        }
+      },
+      "required": [
+        "vrt_isfrommobile",
+        "vrt_patientcode",
+        "vrt_visitmgtvisitid"
+      ]
+    }
+  }
+}

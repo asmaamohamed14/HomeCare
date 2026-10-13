@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Services | HomeCare</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Gold Palette */
+            --gold-600: #28170c;
+            --gold-500: #A08561;
+            /* Main */
+            --gold-400: #DBC7AC;
+            --gold-300: #efe2ce;
+            --gold-200: #E6DBCD;
+            --gold-100: #F8E5CA;
+            --gold-50: #FBF8F5;
+
+            /* Green Palette */
+            --green-600: #2E372D;
+            --green-500: #49604C;
+            /* Main */
+            --green-400: #51604e;
+            --green-300: #A4A996;
+            --green-200: #D0DECE;
+            --green-100: #F6F7F0;
+
+            --primary: var(--gold-500);
+            --primary-dark: var(--gold-600);
+            --primary-light: var(--gold-50);
+            --secondary: var(--green-500);
+            --accent: var(--gold-400);
+            --bg: #FBF8F5;
+            --card-bg: #ffffff;
+            --text-main: #2D241E;
+            --text-muted: #7A6F66;
+            --border: #E8E2D9;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 2px 0 rgba(45, 36, 30, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(45, 36, 30, 0.1), 0 2px 4px -2px rgba(45, 36, 30, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(45, 36, 30, 0.1), 0 4px 6px -4px rgba(45, 36, 30, 0.1);
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --gold-gradient: linear-gradient(135deg, #A08058, #DBB78A);
+            --alert-red: #ef4444;
+            --alert-red-light: #fee2e2;
+
+            /* Fluid spacing / type scale so layout scales smoothly instead of jumping at fixed breakpoints */
+            --space-page: clamp(10px, 3vw, 30px);
+            --space-card: clamp(12px, 2.2vw, 30px);
+            --header-pad-y: clamp(18px, 3.2vw, 32px);
+            --header-pad-x: clamp(18px, 4vw, 40px);
+            --h1-size: clamp(18px, 2.6vw, 28px);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        html, body {
+            -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: var(--space-page);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Belt-and-braces: keep any flex/grid item from forcing horizontal overflow on narrow viewports */
+        .app, .header, .header-title, .actions, .search-wrapper, .group-header-inner,
+        .group-header-title, .group-header-meta, .modal-header, .modal-header-titles, .form-grid, .field {
+            min-width: 0;
+        }
+
+        img, svg {
+            max-width: 100%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: fadeIn 0.35s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .header {
+            background: var(--gold-gradient);
+            padding: var(--header-pad-y) var(--header-pad-x);
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            color: white;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle sheen so the gold gradient reads as a considered surface, not a flat fill */
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(120% 140% at 100% 0%, rgba(255, 255, 255, 0.22), transparent 55%);
+            pointer-events: none;
+        }
+
+        .header-title {
+            position: relative;
+            z-index: 1;
+            flex: 1 1 260px;
+        }
+
+        .header-title h1 {
+            font-size: var(--h1-size);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .header-title p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            margin-top: 4px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Visit context pill */
+        .pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .pill span {
+            font-weight: 800;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 320px;
+            flex: 0 1 320px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            z-index: 10;
+            font-size: 13px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-wrapper input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--gold-600);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .btn-danger {
+            background: white;
+            color: var(--alert-red);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .btn-danger:hover {
+            background: var(--alert-red);
+            color: white;
+            border-color: transparent;
+        }
+
+        .btn:not(.btn-primary):not(.btn-danger) {
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+        }
+
+        .btn:not(.btn-primary):not(.btn-danger):hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Buttons inside the (light) edit view header need dark styling, not the white-on-glass list style */
+        #editView .btn:not(.btn-primary):not(.btn-danger) {
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0 16px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text-muted);
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            flex: 0 0 auto;
+        }
+
+        .tab:hover {
+            border-color: var(--gold-300);
+            color: var(--gold-600);
+        }
+
+        .tab:active {
+            transform: scale(0.97);
+        }
+
+        .tab.active {
+            background: var(--gold-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 8px rgba(160, 133, 97, 0.2);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: var(--space-card);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-wrap::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .table-wrap::-webkit-scrollbar-track {
+            background: var(--gold-50);
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: var(--gold-300);
+            border-radius: 3px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #fdfaf6;
+            text-align: left;
+            padding: 18px 16px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #A08561;
+            border-bottom: 2px solid #f3e8d8;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        th.money {
+            text-align: right;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--gold-50);
+            font-size: 14px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .money {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        .money-total {
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            color: var(--gold-600);
+            font-size: 12px;
+            background: var(--gold-50);
+            border: 1px solid var(--gold-200);
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .muted {
+            color: var(--text-muted);
+        }
+
+        .badge {
+            padding: 6px 12px 6px 10px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge-added {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-cancelled {
+            background: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-added::before,
+        .badge-cancelled::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 6px;
+            display: inline-block;
+        }
+
+        .badge-added::before { background: #10b981; }
+        .badge-cancelled::before { background: #94a3b8; }
+
+        .row-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #0f172a;
+            font-size: 13px;
+        }
+
+        .icon-btn:hover {
+            background: #f1f5f9;
+            border-color: var(--gold-300);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.93);
+        }
+
+        .icon-btn.danger {
+            color: var(--alert-red);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
+        .icon-btn.danger:hover {
+            background: var(--alert-red);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Group header row (per-visit banner) */
+        .group-header-row {
+            background: var(--gold-50);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            user-select: none;
+            box-shadow: inset 3px 0 0 var(--gold-400);
+        }
+
+        .group-header-row:hover,
+        .group-header-row:focus-visible {
+            background: var(--gold-100);
+            box-shadow: inset 3px 0 0 var(--gold-500);
+        }
+
+        .group-header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .group-header-title {
+            font-weight: 800;
+            color: var(--text-main);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .group-header-titletext {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .group-patient-name {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .group-visit-sub {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .group-header-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .fold-icon {
+            color: var(--primary);
+            font-size: 11px;
+            width: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .group-count-chip {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold-600);
+            background: var(--gold-100);
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        /* Individual service row */
+        .service-row {
+            background: var(--card-bg);
+            cursor: pointer;
+        }
+
+        .service-row:hover,
+        .service-row:focus-visible {
+            background: var(--gold-50);
+        }
+
+        .service-row:active {
+            background: var(--gold-100);
+        }
+
+        .notice-row {
+            display: none;
+        }
+
+        .notice-row.is-visible {
+            display: table-row;
+        }
+
+        .lock-badge {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        /* Edit view */
+        #editView {
+            display: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            padding: 26px;
+        }
+
+        .section {
+            grid-column: span 3;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold-100);
+            color: var(--gold-500);
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--gold-gradient);
+            border-radius: 2px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Modal Header Styling */
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 30px;
+            border-bottom: 1px solid var(--gold-100);
+            background: var(--gold-50);
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .modal-header-titles {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            min-height: 40px;
+        }
+
+        .modal-close:hover {
+            background: var(--gold-100);
+            color: var(--primary-dark);
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .span-3 {
+            grid-column: span 3;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        label i {
+            color: var(--gold-400);
+            font-size: 11px;
+        }
+
+        input {
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            outline: none;
+            background: #fcfcfc;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        input[readonly],
+        input:disabled {
+            background: #f1f5f9;
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .footer {
+            padding: 18px 26px;
+            border-top: 1px solid var(--border);
+            background: #f8fafc;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        /* Accessibility: visible focus + reduced motion */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--gold-500);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ============ Laptops / Mid-size (1024px) ============ */
+        @media (max-width: 1024px) {
+            .search-wrapper {
+                width: 240px;
+                flex: 0 1 240px;
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section,
+            .span-3 {
+                grid-column: span 2;
+            }
+        }
+
+        /* ============ Small laptops / large tablets (900px) ============ */
+        /* Intermediate step so the header doesn't jump straight from a single row to a fully stacked column */
+        @media (max-width: 900px) and (min-width: 769px) {
+            .header {
+                gap: 16px;
+            }
+
+            .actions {
+                flex: 1 1 100%;
+                justify-content: flex-end;
+            }
+
+            .search-wrapper {
+                width: 200px;
+                flex: 1 1 200px;
+            }
+        }
+
+        /* ============ Tablets & Mobile (768px) ============ */
+        @media (max-width: 768px) {
+            body {
+                padding: 14px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 22px;
+                gap: 14px;
+            }
+
+            .header-title h1 {
+                font-size: 21px;
+            }
+
+            .header-title p {
+                font-size: 12.5px;
+            }
+
+            .header-title {
+                flex: none;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .actions > * {
+                width: 100%;
+            }
+
+            .pill {
+                justify-content: center;
+            }
+
+            .search-wrapper {
+                width: 100%;
+                flex: 1 1 auto;
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: var(--radius-md);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+
+            .section,
+            .span-2,
+            .span-3 {
+                grid-column: span 1;
+            }
+
+            /* Prevent iOS auto-zoom on focus */
+            input {
+                font-size: 16px !important;
+            }
+
+            .btn,
+            .icon-btn,
+            .tab,
+            .modal-close {
+                min-height: 44px;
+            }
+
+            .icon-btn {
+                min-width: 44px;
+                width: 44px;
+                height: 44px;
+            }
+
+            /* Transform the services table into stacked cards */
+            #servicesTable,
+            #servicesTable thead,
+            #servicesTable tbody,
+            #servicesTable th,
+            #servicesTable td,
+            #servicesTable tr {
+                display: block;
+            }
+
+            #servicesTable thead {
+                display: none;
+            }
+
+            #body tr.service-row {
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                margin: 12px 0;
+                padding: 6px 14px;
+                box-shadow: var(--shadow-sm);
+                background: var(--card-bg);
+            }
+
+            #body tr.service-row:active {
+                transform: scale(0.985);
+                box-shadow: none;
+            }
+
+            #body tr.service-row td {
+                border-bottom: 1px dashed var(--gold-100);
+                padding: 10px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                text-align: right;
+                white-space: normal !important;
+                min-width: 0 !important;
+            }
+
+            #body tr.service-row td:last-child {
+                border-bottom: none;
+            }
+
+            #body tr.service-row td::before {
+                content: attr(data-label);
+                font-weight: 800;
+                color: var(--text-muted);
+                font-size: 10.5px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            /* Service name/meta (first column) gets its own full-width block instead of a label/value row */
+            #body tr.service-row td:first-child {
+                display: block;
+                text-align: left;
+                padding-top: 12px;
+            }
+
+            #body tr.service-row td:first-child::before {
+                display: block;
+                margin-bottom: 6px;
+            }
+
+            /* Actions cell (last column): centered icon button, no redundant label */
+            #body tr.service-row td:last-child {
+                justify-content: center;
+                padding-bottom: 12px;
+            }
+
+            #body tr.service-row td:last-child::before {
+                display: none;
+            }
+
+            #body tr.group-header-row {
+                border-radius: var(--radius-md);
+                margin-top: 18px;
+            }
+
+            #body tr.group-header-row td {
+                padding: 14px 16px;
+            }
+
+            /* Force a consistent two-line layout (title, then meta) regardless of how long the
+               visit label or numbers are — avoids rows randomly wrapping differently from each other */
+            .group-header-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .group-header-title {
+                width: 100%;
+            }
+
+            .group-header-title span:last-child {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .group-header-meta {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            #body td[colspan] {
+                text-align: center;
+            }
+
+            .notice-row.is-visible {
+                display: block;
+            }
+
+            .modal-header {
+                padding: 18px 20px;
+            }
+
+            .footer {
+                padding: 16px 18px;
+            }
+        }
+
+        /* ============ Small Phones (480px) ============ */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 18px;
+                border-radius: var(--radius-md);
+            }
+
+            .header-title h1 {
+                font-size: 18px;
+                gap: 8px;
+            }
+
+            .card {
+                padding: 12px;
+            }
+
+            .form-grid {
+                padding: 14px;
+                gap: 14px;
+            }
+
+            #body tr.service-row {
+                padding: 4px 12px;
+            }
+
+            .modal-header-titles {
+                gap: 10px;
+            }
+
+            .modal-header h2 {
+                font-size: 17px;
+            }
+        }
+
+        /* ============ Extra-small phones (360px and below) ============ */
+        @media (max-width: 360px) {
+            body {
+                padding: 8px;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            .header-title h1 {
+                font-size: 16.5px;
+            }
+
+            .header-title p {
+                font-size: 11.5px;
+            }
+
+            .btn {
+                padding: 11px 14px;
+                font-size: 13px;
+            }
+
+            .tab {
+                padding: 9px 14px;
+                font-size: 11.5px;
+            }
+
+            .group-count-chip,
+            .money-total {
+                font-size: 10px;
+                padding: 4px 10px;
+            }
+        }
+
+        /* iOS safe-area support for notched devices */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(30px, env(safe-area-inset-left));
+                padding-right: max(30px, env(safe-area-inset-right));
+                padding-bottom: max(30px, env(safe-area-inset-bottom));
+            }
+
+            @media (max-width: 768px) {
+                body {
+                    padding-left: max(14px, env(safe-area-inset-left));
+                    padding-right: max(14px, env(safe-area-inset-right));
+                }
+            }
+        }
+
+        /* Page-level stats strip (Added / Cancelled / Revenue) */
+        .stats-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 16px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: white;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .stat-pill i {
+            color: var(--gold-400);
+            font-size: 12px;
+        }
+
+        .stat-pill b {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-pill.stat-revenue {
+            background: var(--gold-50);
+            border-color: var(--gold-200);
+        }
+
+        .stat-pill.stat-revenue i {
+            color: var(--gold-500);
+        }
+
+        .stat-pill.stat-revenue b {
+            color: var(--gold-600);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <!-- List View -->
+        <div id="listView">
+            <header class="header">
+                <div class="header-title">
+                    <h1><i class="fa-solid fa-file-invoice-dollar" style="color: #fff;"></i> Services</h1>
+                    <p id="subTitle">Clinical Service Documentation</p>
+                </div>
+                <div class="actions">
+                    <div class="pill" id="visitPill" style="display:none;"><i class="fa-solid fa-notes-medical"></i> Visit ID: <span id="visitLabel">---</span>
+                    </div>
+                    <div class="search-wrapper">
+                        <!-- Search logic linked to applyFilters() -->
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search" placeholder="Filter by patient, service, or visit id..."
+                            onkeyup="applyFilters()">
+                    </div>
+                    <button class="btn" id="btnToggleAll" onclick="toggleAllGroups()"><i class="fa-solid fa-compress"></i> Collapse All</button>
+                    <button class="btn" onclick="loadServices()"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+                    <button class="btn btn-primary" style="display:none;" onclick="openNew()">+ Service</button>
+                </div>
+            </header>
+
+            <div class="tabs">
+                <button id="tabAdded" class="tab active" onclick="setTab('added')">Added</button>
+                <button id="tabCancelled" class="tab" onclick="setTab('cancelled')">Cancelled</button>
+            </div>
+
+            <div class="stats-bar">
+                <span class="stat-pill"><i class="fa-solid fa-circle-check"></i> Added <b id="statAdded">0</b></span>
+                <span class="stat-pill"><i class="fa-solid fa-ban"></i> Cancelled <b id="statCancelled">0</b></span>
+                <span class="stat-pill stat-revenue"><i class="fa-solid fa-sack-dollar"></i> Revenue <b id="statRevenue">---</b></span>
+            </div>
+
+            <div class="card">
+                <div class="table-wrap">
+                    <table id="servicesTable">
+                        <thead>
+                            <tr>
+                                <th>SERVICE</th>
+                                <th class="money">PRICE</th>
+                                <th style="text-align:center;">QTY</th>
+                                <th class="money">P-SHARE</th>
+                                <th class="money">P-TAXES</th>
+                                <th class="money">I-SHARE</th>
+                                <th class="money">PKG-SHARE</th>
+                                <th style="text-align:center;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body">
+                            <tr>
+                                <td colspan="8" style="text-align:center; padding:40px; color: var(--text-muted);">
+                                    <i class="fa-solid fa-spinner fa-spin" style="font-size:18px; color: var(--gold-400); display:block; margin-bottom:10px;"></i>
+                                    Loading services...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit View -->
+        <div id="editView">
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="editHeader">Service Details</h1>
+                    <p class="muted" id="editSub">Create or update a service record</p>
+                </div>
+                <div class="actions">
+                    <button id="btnSaveService" class="btn btn-primary" onclick="save()">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Entry
+                    </button>
+                    <button id="btnCancelService" class="btn btn-danger" style="display:none;"
+                        onclick="cancelService()"><i class="fa-solid fa-ban"></i> Cancel Service</button>
+                    <button class="btn" onclick="toggle(false)"><i class="fa-solid fa-arrow-right-from-bracket"></i> Exit</button>
+                </div>
+            </header>
+
+            <input type="hidden" id="id" />
+
+            <div class="card">
+                <div class="modal-header">
+                    <div class="modal-header-titles">
+                        <h2><i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> <span
+                                id="modalTitle">New Service Entry</span></h2>
+                        <span id="lockBadge" class="lock-badge" style="display:none;"><i class="fa-solid fa-lock"></i> Read-only</span>
+                    </div>
+                    <button class="modal-close" onclick="toggle(false)"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="form-grid">
+                    <div class="section">Service Info</div>
+
+                    <div class="field">
+                        <label><i class="fa-solid fa-hashtag"></i>Visit ID</label>
+                        <input id="hc_visitid" type="text" placeholder="Alphanumeric Visit GUID">
+                    </div>
+
+                    <div class="field span-2">
+                        <label><i class="fa-solid fa-kit-medical"></i>Service Name</label>
+                        <input id="hc_servicename" type="text" placeholder="e.g. DRIVER IN HOME">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-barcode"></i>Service ID</label>
+                        <input id="hc_serviceid" type="number" placeholder="e.g. 2424">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-clock"></i>Date / Time</label>
+                        <input id="hc_servicedatetime" type="datetime-local">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-layer-group"></i>Quantity</label>
+                        <input id="hc_quantity" type="number" min="0" step="1">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-tag"></i>Price</label>
+                        <input id="hc_price" type="number" min="0" step="0.01">
+                    </div>
+
+                </div>
+
+                <div class="footer">
+                    <span class="muted" style="font-size:12px;">Ensure all clinical details are accurate before
+                        saving.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TABLE = "ipd_service"; // Fallback logic is inside loadServices
+        const TABLE_GUESSES = ["ipd_services", "ipd_service", "ipd_serviceses"];
+        let SERVICE_LOCKED = true;
+
+        let ALL = [];
+        let TAB = "added"; // added | cancelled
+        let VISIT_ID = null;
+        let SERVICE_VISIT_LABEL_MAP = {};
+        let ALL_EXPANDED = true;
+
+        function parseQueryParams() {
+            try {
+                const params = parent?.Xrm?.Utility?.getGlobalContext()?.getQueryStringParameters?.() || {};
+
+                // Parse Visit ID
+                const rawVisit = params["visitId"] || params["visitid"] || params["VisitID"] || "";
+                const nVisit = parseInt(String(rawVisit).trim(), 10);
+                VISIT_ID = Number.isFinite(nVisit) ? nVisit : (!isNaN(nVisit) ? nVisit : null);
+
+                // Ensure strings pass through if it's a GUID
+                if (!VISIT_ID && rawVisit.includes("-")) {
+                    VISIT_ID = rawVisit.toLowerCase().replace(/[{}]/g, "");
+                }
+            } catch (e) { console.warn("Query Parse Error", e); }
+        }
+
+
+
+        // Case-insensitive property getter for Dataverse response robustness
+        function v(r, key, forDisplay = false) {
+            if (!r) return "";
+            // Expanded object check (e.g., hc_cr18c_Patient1.cr18c_patientname)
+            if (key.includes(".")) {
+                const parts = key.split(".");
+                if (r[parts[0]] && typeof r[parts[0]] === "object") return v(r[parts[0]], parts[1], forDisplay);
+            }
+
+            // Formatted Value check (Highest priority for display)
+            if (forDisplay) {
+                const fmt = `${key}@OData.Community.Display.V1.FormattedValue`;
+                if (r[fmt] !== undefined) return r[fmt];
+            }
+
+            // Case-insensitive check
+            const k = Object.keys(r).find(x => x.toLowerCase() === key.toLowerCase());
+            let val = k ? r[k] : (r[key] !== undefined ? r[key] : "");
+
+            // Truncate long GUIDs only for display
+            if (forDisplay && typeof val === "string" && val.length > 30 && val.includes("-")) {
+                return val.split("-")[0] + "...";
+            }
+            return val;
+        }
+
+        function money(val) {
+            if (val === null || val === undefined || val === "") return "---";
+            const n = parseFloat(val);
+            if (isNaN(n)) return "---";
+            return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function safeLocalDateTime(v) {
+            if (!v) return "";
+            const d = new Date(v);
+            if (Number.isNaN(d.getTime())) return "";
+            return new Date(d.getTime() - (d.getTimezoneOffset() * 60000)).toISOString().substring(0, 16);
+        }
+
+        function localDateTimeToIso(v) {
+            if (!v) return null;
+            const d = new Date(v);
+            if (Number.isNaN(d.getTime())) return null;
+            return d.toISOString();
+        }
+
+        function setTab(tab) {
+            TAB = tab;
+            document.getElementById("tabAdded").classList.toggle("active", tab === "added");
+            document.getElementById("tabCancelled").classList.toggle("active", tab === "cancelled");
+            applyFilters();
+        }
+
+        // Page-level stats over ALL loaded services (not filtered by tab/search) —
+        // mirrors the code app's Added / Cancelled / Revenue summary strip.
+        function updateStats() {
+            let added = 0, cancelled = 0, revenue = 0;
+            (Array.isArray(ALL) ? ALL : []).forEach(r => {
+                if (Number(v(r, "statecode")) === 1) {
+                    cancelled++;
+                } else {
+                    added++;
+                    revenue += parseFloat(v(r, "ipd_price")) || 0;
+                }
+            });
+            const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            set("statAdded", added);
+            set("statCancelled", cancelled);
+            set("statRevenue", money(revenue));
+        }
+
+        function applyFilters() {
+            updateStats();
+            const q = (document.getElementById("search").value || "").trim().toLowerCase();
+            let list = Array.isArray(ALL) ? [...ALL] : [];
+
+            // Tab Filter (Added vs Cancelled)
+            list = list.filter(r => {
+                const cancelled = Number(v(r, "statecode")) === 1;
+                return TAB === "cancelled" ? cancelled : !cancelled;
+            });
+
+            // Visit ID Context (from URL)
+            if (VISIT_ID !== null) {
+                list = list.filter(r => {
+                    const rowVisit = v(r, "ipd_visitid") || v(r, "ipd_VisitID") || v(r, "_ipd_visitid_value");
+                    return String(rowVisit) === String(VISIT_ID);
+                });
+            }
+
+            // Keyword Search
+            if (q) {
+                const terms = q.split(/\s+/);
+                list = list.filter(r => {
+                    const fields = [
+                        v(r, "ipd_visitid"),
+                        v(r, "ipd_name"),
+                        v(r, "ipd_servicename"),
+                        v(r, "ipd_externalserviceid"),
+                        v(r, "ipd_price"),
+                        v(r, "ipd_VisitID.patientName")
+                    ];
+                    const hay = fields.map(x => String(x ?? "").toLowerCase());
+                    return terms.every(t => hay.some(h => h.includes(t)));
+                });
+            }
+
+            render(list);
+        }
+
+        function resolveId(r) {
+            return v(r, "ipd_serviceid") || v(r, "ipd_ServiceId") || v(r, "ipd_ServiceID") || v(r, `${TABLE}id`) || v(r, "id");
+        }
+
+        // Applies the current expand/collapse-all state to whatever rows are on screen right now.
+        function applyGroupExpansionState() {
+            document.querySelectorAll('#body tr[class*="group-row-"]').forEach(r => r.classList.toggle("row-hidden", !ALL_EXPANDED));
+            document.querySelectorAll('#body .fold-icon').forEach(icon => icon.textContent = ALL_EXPANDED ? '▼' : '▶');
+            document.querySelectorAll('#body .group-header-row').forEach(h => h.setAttribute('aria-expanded', ALL_EXPANDED ? 'true' : 'false'));
+        }
+
+        function toggleAllGroups() {
+            ALL_EXPANDED = !ALL_EXPANDED;
+            applyGroupExpansionState();
+            const btn = document.getElementById('btnToggleAll');
+            if (btn) btn.innerHTML = ALL_EXPANDED
+                ? '<i class="fa-solid fa-compress"></i> Collapse All'
+                : '<i class="fa-solid fa-expand"></i> Expand All';
+        }
+
+        function render(rows) {
+            const tbody = document.getElementById("body");
+            if (!rows || rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:56px 20px; color: var(--text-muted);">
+                            <i class="fa-solid fa-inbox" style="font-size:26px; color: var(--gold-300); display:block; margin-bottom:10px;"></i>
+                            No services found.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+                // Group by Visit ID
+                const groups = {};
+                rows.forEach(r => {
+                    const vid = v(r, "ipd_VisitID.ipd_visitid") || "Unknown";
+                    if (!groups[vid]) {
+                    groups[vid] = {
+                        visitLabel: v(r, "ipd_VisitID.ipd_name") || vid || "---",
+                        patientName: v(r, "ipd_VisitID.patientName") || v(r, "_ipd_patient_value@OData.Community.Display.V1.FormattedValue") || "---",
+                        services: [],
+                        totalPatientShare: 0
+                    };
+                }
+                groups[vid].services.push(r);
+                groups[vid].totalPatientShare += parseFloat(v(r, "ipd_patientshare")) || 0;
+            });
+
+                // Render groups
+                let html = "";
+                for (const [vid, group] of Object.entries(groups)) {
+                    const safeVid = vid.replace(/[^a-zA-Z0-9]/g, "");
+                    const visitLabel = group.visitLabel || vid || "---";
+
+                    // Group Header Row
+                    html += `
+                    <tr class="group-header-row" tabindex="0" role="button" aria-expanded="true" aria-label="Toggle services for visit ${visitLabel}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); this.click();}" onclick="
+                        const hidden = document.querySelector('.group-row-${safeVid}').classList.contains('row-hidden');
+                        document.querySelectorAll('.group-row-${safeVid}').forEach(r => r.classList.toggle('row-hidden', !hidden));
+                        const icon = this.querySelector('.fold-icon');
+                        icon.textContent = hidden ? '▼' : '▶';
+                        this.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+                    ">
+                        <td colspan="8" style="padding: 14px 16px;">
+                            <div class="group-header-inner">
+                                <div class="group-header-title">
+                                    <span class="fold-icon">▼</span>
+                                    <div class="group-header-titletext">
+                                        <span class="group-patient-name">${group.patientName || "Unknown Patient"}</span>
+                                        <span class="group-visit-sub">Visit #${group.visitLabel}</span>
+                                    </div>
+                                </div>
+                                <div class="group-header-meta">
+                                    <span class="money-total" title="Total patient share for this visit">${money(group.totalPatientShare)}</span>
+                                    <span class="group-count-chip">${group.services.length} Service${group.services.length !== 1 ? 's' : ''}</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+
+                // Service Rows
+                group.services.forEach(r => {
+                    const id = resolveId(r);
+                    SERVICE_VISIT_LABEL_MAP[id] = visitLabel;
+                    const name = v(r, "ipd_name") || v(r, "ipd_servicename") || "---";
+
+                    const metaItems = [
+                        v(r, "ipd_servicecreateddate") ? new Date(v(r, "ipd_servicecreateddate")).toLocaleDateString() : null,
+                        v(r, "ipd_externalserviceid") ? `ID: ${v(r, "ipd_externalserviceid")}` : null
+                    ].filter(Boolean);
+                    const meta = metaItems.length > 3 ? metaItems.join(" • ") : metaItems.join(" | ");
+
+                    html += `
+                        <tr class="group-row-${safeVid} service-row" tabindex="0" role="button" aria-label="Open service ${name}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); openEdit('${id}');}" onclick="openEdit('${id}')">
+                            <td data-label="Service" style="white-space:normal; min-width:200px;">
+                                <div style="font-weight:800; font-size:14px; color:var(--text-main); line-height:1.2;">${name}</div>
+                                ${meta ? `<div class="muted" style="font-size:10px; margin-top:2px; font-weight:500; opacity:0.8;">${meta}</div>` : ""}
+                            </td>
+                            <td class="money" data-label="Price">${money(v(r, "ipd_price"))}</td>
+                            <td data-label="Qty" style="text-align:center;">${v(r, "ipd_quantity") ?? "---"}</td>
+                            <td class="money" data-label="Patient Share">${money(v(r, "ipd_patientshare"))}</td>
+                            <td class="money" data-label="Patient Taxes">${money(v(r, "ipd_servicetaxdue"))}</td>
+                            <td class="money" data-label="Insurer Share">${money(v(r, "ipd_companyshare"))}</td>
+                            <td class="money" data-label="Package Share">${money(v(r, "ipd_packageshare"))}</td>
+                            <td data-label="Actions" onclick="event.stopPropagation()">
+                                <div class="row-actions" style="justify-content:center;">
+                                    <button class="icon-btn" title="View" aria-label="View service ${name}" onclick="openEdit('${id}')"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            tbody.innerHTML = html;
+
+            // Re-apply the user's current expand/collapse-all preference to freshly rendered rows.
+            if (!ALL_EXPANDED) applyGroupExpansionState();
+        }
+
+        async function loadServices() {
+            const tbody = document.getElementById("body");
+            tbody.innerHTML = `
+                <tr class="notice-row" id="serviceNoticeRow">
+                        <td colspan="8" id="serviceNotice" style="background:var(--gold-50); color:var(--gold-600); font-size:12px; font-weight:700; text-align:center; padding:12px; border-bottom:1px solid var(--gold-100);">
+                            <i class="fa-solid fa-circle-info"></i> Showing the most recent 5,000 non-AHJ records. Use search to find older entries.
+                        </td>
+                    </tr>
+                <tr>
+                        <td colspan="8" style="text-align:center; padding:40px; color: var(--text-muted);">
+                            <i class="fa-solid fa-spinner fa-spin" style="font-size:18px; color: var(--gold-400); display:block; margin-bottom:10px;"></i>
+                            Syncing services...
+                        </td>
+                    </tr>`;
+
+            try {
+                const select = [
+                    "ipd_serviceid",
+                    "ipd_name",
+                    "ipd_servicename",
+                    "ipd_externalserviceid",
+                    "ipd_servicecreateddate",
+                    "ipd_price",
+                    "ipd_quantity",
+                    "ipd_patientshare",
+                    "ipd_servicetaxdue",
+                    "ipd_companyshare",
+                    "ipd_packageshare",
+                    "_ipd_visitid_value",
+                    "statecode",
+                    "statuscode",
+                    "createdon"
+                ].join(",");
+
+                // 1. Fetch Visits and Filter by Virtual Floor
+                let virtualVisitIds = [];
+                let visitMap = {};
+
+                if (VISIT_ID !== null) {
+                    virtualVisitIds.push(VISIT_ID);
+                } else {
+                    const filter = `(ipd_bu ne 'AHJ' or ipd_bu eq null) and (ipd_visitbu ne 'AHJ' or ipd_visitbu eq null)`;
+                    let visitQuery = `?$select=ipd_visitid,ipd_name,ipd_floor,ipd_bu,ipd_visitbu,sickleav_patientname,_ipd_patient_value&$filter=${encodeURIComponent(filter)}&$orderby=createdon desc&$top=5000`;
+                    let vRes = null;
+                    try {
+                        vRes = await parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visit", visitQuery);
+                    } catch (e) {
+                        try {
+                            vRes = await parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visits", visitQuery);
+                        } catch (e2) {
+                            console.warn("Could not retrieve visits schema.", e2);
+                        }
+                    }
+
+                    if (vRes && vRes.entities) {
+                        console.log(`[DEBUG] Services: Fetched ${vRes.entities.length} visits from server (non-AHJ).`);
+                        if (vRes.entities.length >= 5000) {
+                            const noticeRow = document.getElementById("serviceNoticeRow");
+                            if (noticeRow) noticeRow.classList.add("is-visible");
+                        }
+                        vRes.entities.forEach(v => {
+                            const fVal = (v.ipd_floor || v[`ipd_floor@OData.Community.Display.V1.FormattedValue`] || "").toString().toLowerCase();
+                            const buVal = (v.ipd_bu || v.ipd_visitbu || "").toString().toUpperCase();
+
+                            if (fVal.includes("virtual") && !buVal.includes("AHJ")) {
+                                virtualVisitIds.push(v.ipd_visitid);
+                                visitMap[v.ipd_visitid] = {
+                                    name: v.ipd_name || v.ipd_visitid,
+                                    patientName: v.sickleav_patientname || v[`_ipd_patient_value@OData.Community.Display.V1.FormattedValue`] || "Unknown Patient"
+                                };
+                            }
+                        });
+                        console.log(`[DEBUG] Services: ${virtualVisitIds.length} visits matched 'virtual' floor filter.`);
+                    }
+                }
+
+                if (virtualVisitIds.length === 0 && VISIT_ID === null) {
+                    ALL = [];
+                    applyFilters();
+                    parent.Xrm.Utility.closeProgressIndicator();
+                    return;
+                }
+
+                // 2. Fetch Services for these Virtual Visits in chunks
+                let allServices = [];
+                let usedTable = window.VALID_TABLE || "";
+
+                // Chunk the visit IDs into arrays of 30 to prevent URL length limits in OData GET
+                const CHUNK_SIZE = 30;
+                let chunks = [];
+                for (let i = 0; i < virtualVisitIds.length; i += CHUNK_SIZE) {
+                    chunks.push(virtualVisitIds.slice(i, i + CHUNK_SIZE));
+                }
+
+                for (let i = 0; i < chunks.length; i++) {
+                    const chunk = chunks[i];
+                    // Example: _ipd_visitid_value eq 'uuid1' or _ipd_visitid_value eq 'uuid2'
+                    const filters = chunk.map(id => `_ipd_visitid_value eq ${String(id).includes('-') ? "'" + id + "'" : id}`).join(" or ");
+                    let dynamicQuery = `?$select=${select}&$filter=${filters}&$orderby=createdon desc&$top=5000`;
+
+                    if (usedTable) {
+                        // We already know the schema
+                        try {
+                            let res = await parent.Xrm.WebApi.retrieveMultipleRecords(usedTable, dynamicQuery);
+                            allServices = allServices.concat(res.entities);
+                            if (VISIT_ID === null) {
+                                res.entities.forEach(s => {
+                                    const vid = s._ipd_visitid_value;
+                                    if (vid && visitMap[vid]) {
+                                        s.ipd_VisitID = {
+                                            ipd_visitid: vid,
+                                            ipd_name: visitMap[vid].name,
+                                            patientName: visitMap[vid].patientName
+                                        };
+                                    }
+                                });
+                            } else {
+                                res.entities.forEach(s => {
+                                    s.ipd_VisitID = {
+                                        ipd_visitid: VISIT_ID,
+                                        ipd_name: "Visit #" + VISIT_ID,
+                                        patientName: "Patient Context Unknown"
+                                    };
+                                });
+                            }
+                            ALL = [...allServices];
+                            applyFilters();
+                        } catch (e) {
+                            console.warn("Chunk fetch failed for " + usedTable, e);
+                        }
+                    } else {
+                        // Learn the schema using the first chunk
+                        let chunkSuccess = false;
+                        for (let guess of TABLE_GUESSES) {
+                            try {
+                                let res = await parent.Xrm.WebApi.retrieveMultipleRecords(guess, dynamicQuery);
+                                usedTable = guess;
+                                window.VALID_TABLE = usedTable; // save for later chunks
+                                allServices = allServices.concat(res.entities);
+                                if (VISIT_ID === null) {
+                                    res.entities.forEach(s => {
+                                        const vid = s._ipd_visitid_value;
+                                        if (vid && visitMap[vid]) {
+                                            s.ipd_VisitID = {
+                                                ipd_visitid: vid,
+                                                ipd_name: visitMap[vid].name,
+                                                patientName: visitMap[vid].patientName
+                                            };
+                                        }
+                                    });
+                                } else {
+                                    res.entities.forEach(s => {
+                                        s.ipd_VisitID = {
+                                            ipd_visitid: VISIT_ID,
+                                            ipd_name: "Visit #" + VISIT_ID,
+                                            patientName: "Patient Context Unknown"
+                                        };
+                                    });
+                                }
+                                ALL = [...allServices];
+                                applyFilters();
+                                chunkSuccess = true;
+                                break;
+                            } catch (fallbackError) {
+                                // Try next guess
+                            }
+                        }
+                        if (!chunkSuccess) {
+                            throw new Error("Could not find table schema (" + TABLE_GUESSES.join(",") + ") for service lookup.");
+                        }
+                    }
+                }
+
+                ALL = allServices;
+                applyFilters();
+            } catch (e) {
+                console.error("Load services error:", e);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align:center; padding:48px 20px; color: var(--alert-red);">
+                            <i class="fa-solid fa-triangle-exclamation" style="font-size:22px; display:block; margin-bottom:8px;"></i>
+                            Error loading services: ${e.message}
+                        </td>
+                    </tr>`;
+            }
+        }
+
+        function toggle(isEdit) {
+            document.getElementById("listView").style.display = isEdit ? "none" : "block";
+            document.getElementById("editView").style.display = isEdit ? "block" : "none";
+        }
+
+        function setServiceLocked(locked) {
+            SERVICE_LOCKED = locked;
+            ["hc_visitid", "hc_servicename", "hc_serviceid", "hc_servicedatetime", "hc_price", "hc_quantity"].forEach(fid => {
+                const el = document.getElementById(fid);
+                if (el) {
+                    el.readOnly = locked;
+                    el.disabled = locked;
+                }
+            });
+
+            const saveBtn = document.getElementById("btnSaveService");
+            const cancelBtn = document.getElementById("btnCancelService");
+            if (saveBtn) {
+                saveBtn.disabled = locked;
+                saveBtn.style.display = locked ? "none" : "inline-flex";
+            }
+            if (cancelBtn) cancelBtn.style.display = "none";
+
+            const lockBadge = document.getElementById("lockBadge");
+            if (lockBadge) lockBadge.style.display = locked ? "inline-flex" : "none";
+
+            const modalTitle = document.getElementById("modalTitle");
+            const editHeader = document.getElementById("editHeader");
+            const editSub = document.getElementById("editSub");
+            if (modalTitle) modalTitle.innerText = locked ? "Read-Only Service" : "New Service Entry";
+            if (editHeader) editHeader.innerText = locked ? "Service Details" : "New Service";
+            if (editSub) editSub.innerText = locked
+                ? "This service record is locked and cannot be modified."
+                : "Create or update a service record";
+        }
+
+        function clearForm() {
+            document.getElementById("id").value = "";
+            ["hc_servicename", "hc_serviceid", "hc_servicedatetime", "hc_price", "hc_quantity", "hc_visitid"].forEach(fid => {
+                const el = document.getElementById(fid);
+                if (el) el.value = "";
+            });
+        }
+
+        function openNew() {
+            alert("Adding new services is disabled.");
+        }
+
+        async function openEdit(id) {
+            clearForm();
+            toggle(true);
+            document.getElementById("id").value = id || "";
+            setServiceLocked(true);
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Opening service...");
+                const tableToUse = window.VALID_TABLE || TABLE_GUESSES[0];
+                let r;
+                try {
+                    r = await parent.Xrm.WebApi.retrieveRecord(tableToUse, id, "?$select=*");
+                } catch (er) {
+                    // Fallback iterate
+                    for (let g of TABLE_GUESSES) {
+                        try {
+                            r = await parent.Xrm.WebApi.retrieveRecord(g, id, "?$select=*");
+                            break;
+                        } catch (e) { }
+                    }
+                }
+
+                parent.Xrm.Utility.closeProgressIndicator();
+
+                const setV = (fid, val) => {
+                    const el = document.getElementById(fid);
+                    if (el) el.value = val ?? "";
+                };
+
+                setV("hc_servicename", v(r, "ipd_name") || v(r, "ipd_servicename") || "");
+                setV("hc_serviceid", v(r, "ipd_externalserviceid"));
+                setV("hc_servicedatetime", safeLocalDateTime(v(r, "ipd_servicecreateddate")));
+                setV("hc_price", v(r, "ipd_price"));
+                setV("hc_quantity", v(r, "ipd_quantity"));
+
+                const visitVal = SERVICE_VISIT_LABEL_MAP[id] || v(r, "_ipd_visitid_value@OData.Community.Display.V1.FormattedValue") || v(r, "ipd_VisitID.ipd_name") || VISIT_ID || "";
+                setV("hc_visitid", visitVal);
+
+                const status = v(r, "statecode");
+                const isCancelled = Number(status) === 1;
+                const btn = document.getElementById("btnCancelService");
+                if (btn) btn.style.display = "none";
+
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Open service error:", e);
+                alert("Open failed: " + e.message);
+                toggle(false);
+            }
+        }
+
+        function n(fid) {
+            const v = document.getElementById(fid)?.value;
+            const num = parseFloat(v);
+            return Number.isFinite(num) ? num : 0;
+        }
+
+
+
+        async function save() {
+            const id = document.getElementById("id").value;
+            if (SERVICE_LOCKED) {
+                alert("This service record is locked and cannot be modified.");
+                return;
+            }
+
+            if (!id) {
+                alert("Adding new services is disabled.");
+                return;
+            }
+
+            const serviceName = (document.getElementById("hc_servicename").value || "").trim();
+            if (!serviceName) {
+                alert("Service Name is required.");
+                return;
+            }
+
+            const payload = {
+                ipd_name: serviceName,
+                ipd_servicename: serviceName
+            };
+
+            const setNum = (fid, key) => {
+                const raw = document.getElementById(fid).value;
+                if (raw === "" || raw === null || raw === undefined) return;
+                const val = parseFloat(raw);
+                if (Number.isFinite(val)) payload[key] = val;
+            };
+
+            const setInt = (fid, key) => {
+                const raw = document.getElementById(fid).value;
+                if (raw === "" || raw === null || raw === undefined) return;
+                const val = parseInt(raw, 10);
+                if (Number.isFinite(val)) payload[key] = val;
+            };
+
+            setInt("hc_serviceid", "ipd_externalserviceid");
+            setInt("hc_quantity", "ipd_quantity");
+            setNum("hc_price", "ipd_price");
+
+            const dtIso = localDateTimeToIso(document.getElementById("hc_servicedatetime").value);
+            if (dtIso) payload.ipd_servicecreateddate = dtIso;
+
+            const vId = document.getElementById("hc_visitid").value;
+            if (vId && vId.length > 30) { // If it's a GUID from a lookup
+                payload["ipd_VisitID@odata.bind"] = `/ipd_visits(${vId.replace(/[{}]/g, "")})`;
+            } else if (vId) {
+                // If the user manually inputs a string visit ID (might fail if dataverse strictly wants GUID)
+                payload["ipd_VisitID@odata.bind"] = `/ipd_visits(${vId.replace(/[{}]/g, "")})`;
+            }
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Saving service...");
+                const tableToUse = window.VALID_TABLE || TABLE_GUESSES[0];
+                await parent.Xrm.WebApi.updateRecord(tableToUse, id, payload);
+                parent.Xrm.Utility.closeProgressIndicator();
+                toggle(false);
+                await loadServices();
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Save error:", e);
+                alert("Save failed: " + e.message);
+            }
+        }
+
+        async function quickCancel(id) {
+            if (SERVICE_LOCKED) {
+                alert("This service record is locked and cannot be modified.");
+                return;
+            }
+            if (!confirm("Cancel this service?")) return;
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Cancelling service...");
+                const tableToUse = window.VALID_TABLE || TABLE_GUESSES[0];
+                await parent.Xrm.WebApi.updateRecord(tableToUse, id, { statecode: 1 });
+                parent.Xrm.Utility.closeProgressIndicator();
+                await loadServices();
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Cancel error:", e);
+                alert("Cancel failed: " + e.message);
+            }
+        }
+
+        async function cancelService() {
+            if (SERVICE_LOCKED) {
+                alert("This service record is locked and cannot be modified.");
+                return;
+            }
+            const id = document.getElementById("id").value;
+            if (!id) return;
+            await quickCancel(id);
+            if (TAB !== "cancelled") setTab("cancelled");
+            toggle(false);
+        }
+
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            parseQueryParams();
+            if (VISIT_ID !== null) {
+                document.getElementById("visitPill").style.display = "inline-flex";
+                document.getElementById("visitLabel").innerText = String(VISIT_ID);
+                const subTitleEl = document.getElementById("subTitle");
+                if (subTitleEl) subTitleEl.innerText = "Clinical services linked to current visit";
+            }
+            await loadServices();
+        });
+    </script>
+
+    <style>
+        /* Toggled at runtime via classList on group rows; kept last so it wins the cascade for visibility state */
+        .row-hidden {
+            display: none !important;
+        }
+    </style>
+</body>
+
+</html>

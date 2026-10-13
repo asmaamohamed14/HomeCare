@@ -1,0 +1,300 @@
+/*
+ * Page-scoped styles for NursingHandoverPortal — extends theme.css with visual
+ * patterns from the source web resource that don't exist in the shared theme
+ * yet (alert drawer, doctor-orders alert card, vitals table, clinical access
+ * groups, 3-column form grid). Scoped under .nhp so nothing leaks onto
+ * sibling pages that share theme.css.
+ */
+
+.nhp .form-section-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nhp .field.span-3 {
+  grid-column: span 3;
+}
+
+.nhp .badge-id {
+  background: var(--gold-100);
+  color: var(--gold-600);
+}
+.nhp .badge-care {
+  background: var(--green-100);
+  color: var(--green-600);
+  border: 1px solid rgba(46, 55, 45, 0.1);
+}
+.nhp .badge-alert {
+  background: var(--alert-red-light);
+  color: var(--alert-red);
+}
+
+/* Doctor Orders alert card */
+.nhp .doctor-orders {
+  background: #fff7ed;
+  border: 1px solid #ffedd5;
+  border-left: 4px solid #f97316;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+.nhp .doctor-orders h4 {
+  color: #9a3412;
+  font-size: 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Alert trigger button (header) */
+.nhp .btn-alert-trigger {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.nhp .btn-alert-trigger:hover {
+  background: #fecaca;
+  transform: translateY(-1px);
+}
+.nhp .btn-alert-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Clinical access groups (IV / SUC / TT / Extra device) */
+.nhp .clinical-access-group {
+  grid-column: span 1;
+  background: var(--gold-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nhp .clinical-access-group h5 {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--secondary);
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.nhp .clinical-access-group.span-3 {
+  grid-column: span 3;
+}
+.nhp .extra-device-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Vitals table */
+.nhp .vitals-table {
+  font-size: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+.nhp .vitals-table th {
+  padding: 12px 8px;
+  text-align: center;
+}
+.nhp .vitals-table td {
+  padding: 8px;
+  text-align: center;
+}
+.nhp .vitals-table input {
+  width: 100%;
+  min-width: 45px;
+  padding: 6px 4px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 11px;
+  min-height: unset;
+  border: 1px solid transparent;
+}
+.nhp .vitals-table input:focus {
+  border-color: var(--primary);
+  background: white;
+}
+.nhp .alert-input {
+  background: var(--alert-red-light) !important;
+  color: var(--alert-red) !important;
+  border: 1px solid var(--alert-red) !important;
+  font-weight: 700;
+}
+.nhp .vitals-table th:first-child,
+.nhp .vitals-table td:first-child:not([colspan]) {
+  position: sticky;
+  left: 0;
+  background: var(--gold-50);
+  z-index: 10;
+  border-right: 1.5px solid var(--border);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+.nhp .vitals-table td:first-child:not([colspan]) {
+  background: #ffffff;
+  font-weight: 600;
+}
+
+/* Alert drawer — always mounted, visibility driven by the .open modifier so
+   the slide/fade CSS transitions play in both directions (no setTimeout
+   choreography needed like the source web resource used). */
+.nhp .drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(4px);    backdrop-filter: blur(4px);
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.nhp .drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.nhp .drawer {
+  position: fixed;
+  top: 0;
+  right: -500px;
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  background: white;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  z-index: 10001;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+.nhp .drawer.open {
+  right: 0;
+}
+.nhp .drawer-header {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff5f5;
+}
+.nhp .drawer-header h2 {
+  font-size: 17px;
+}
+.nhp .drawer-body {
+  padding: 20px 24px;
+  flex: 1;
+  overflow-y: auto;
+}
+.nhp .drawer-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+}
+.nhp .drawer-footer .btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+/* On the mobile shell (<=900px, where the bottom nav takes over) the drawer goes
+   full-bleed. Both edges are pinned and it's hidden/shown with a transform so its
+   off-screen position never depends on a pixel width. Height is the DYNAMIC
+   viewport (`100dvh`) so it tracks the visible area as the mobile browser's URL
+   bar slides in/out — with plain `100%`/`100vh` the drawer runs taller than the
+   screen and the "Send Critical Alert" footer button sits below the fold. */
+@media (max-width: 900px) {
+  .nhp .drawer {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nhp .drawer.open {
+    right: 0;
+    transform: translateX(0);
+  }
+  .nhp .drawer-body {
+    overflow-x: hidden;
+  }
+  .nhp .drawer-footer {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 1024px) {
+  .nhp .form-section-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nhp .field.span-3,
+  .nhp .clinical-access-group.span-3 {
+    grid-column: span 2 !important;
+  }
+  .nhp .extra-device-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nhp .form-section-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nhp .field.span-3,
+  .nhp .clinical-access-group,
+  .nhp .clinical-access-group.span-3 {
+    grid-column: span 1 !important;
+  }
+  .nhp .extra-device-grid {
+    grid-template-columns: 1fr;
+  }
+  .nhp .drawer-header {
+    padding: 18px 20px;
+  }
+  .nhp .drawer-body {
+    padding: 20px;
+  }
+  .nhp .drawer-footer {
+    padding: 16px 20px;
+    flex-direction: column;
+  }
+  .nhp .drawer-footer button {
+    width: 100%;
+  }
+  .nhp .doctor-orders {
+    padding: 16px;
+  }
+  .nhp .doctor-orders h4 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nhp .drawer-header,
+  .nhp .drawer-body,
+  .nhp .drawer-footer {
+    padding: 16px !important;
+  }
+  .nhp .drawer-footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Alerts Central | HomeCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ── Design tokens ported verbatim from the code app's theme.css ── */
+        :root {
+            --gold-600: #2B160A;
+            --gold-500: #A5845B;
+            --gold-400: #F0C893;
+            --gold-300: #DFC6A9;
+            --gold-200: #E6DBCD;
+            --gold-100: #F8E5CA;
+            --gold-50: #FBF8F5;
+            --green-600: #2E372D;
+            --green-500: #49604C;
+            --green-400: #A3B189;
+            --green-300: #A4A996;
+            --green-200: #D0DECE;
+            --green-100: #F6F7F0;
+            --primary: var(--gold-500);
+            --primary-dark: var(--gold-600);
+            --primary-light: var(--gold-50);
+            --secondary: var(--green-500);
+            --accent: var(--gold-400);
+            --bg: #F7F4EE;
+            --card-bg: #ffffff;
+            --text-main: #211C1E;
+            --text-muted: #7A6F66;
+            --border: #E8E0D3;
+            --border-hover: #D8CBB4;
+            --surface-hover: #FBF8F2;
+            --radius-xl: 20px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(33, 28, 30, 0.06);
+            --shadow-md: 0 4px 12px rgba(33, 28, 30, 0.07);
+            --shadow-lg: 0 12px 32px rgba(33, 28, 30, 0.12);
+            --shadow-gold: 0 6px 20px rgba(165, 132, 91, 0.22);
+            --gold-gradient: linear-gradient(135deg, #A5845B, #F0C893);
+            --green-gradient: linear-gradient(135deg, #2E372D, #49604C);
+            --grad-card: linear-gradient(180deg, #FFFFFF 0%, #F9F3ED 100%);
+            --alert-red: #B23A3A;
+            --alert-red-light: rgba(178, 58, 58, 0.10);
+            --warning: #92400E;
+            --warning-bg: rgba(201, 138, 30, 0.12);
+            --success: #49604C;
+            --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --sans: 'Outfit', -apple-system, sans-serif;
+            --body: 'Inter', -apple-system, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * { box-sizing: border-box; font-family: var(--body); }
+        html, body { overflow-x: hidden; }
+        body {
+            margin: 0;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 6% -8%, rgba(160, 133, 97, 0.10), transparent 42%),
+                radial-gradient(circle at 100% 0%, rgba(73, 96, 76, 0.07), transparent 38%),
+                var(--bg);
+            background-attachment: fixed;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 { margin: 0; font-weight: 700; font-family: var(--sans); }
+        .header-title h1, .stat-badge span, label { font-family: var(--sans); }
+        img, svg { max-width: 100%; }
+        @keyframes contentFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes cardFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @keyframes selectFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ap { max-width: 1400px; margin: 0 auto; }
+
+        /* Header */
+        .header {
+            background: var(--gold-gradient); padding: 30px 40px; border-radius: var(--radius-lg);
+            margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; box-shadow: var(--shadow-lg); color: white; gap: 24px;
+        }
+        .header-title { flex-shrink: 0; }
+        .header-title h1 { font-size: 26px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+        .header-title p { color: rgba(255, 255, 255, 0.85); font-size: 14px; margin-top: 4px; }
+
+        /* Header stats — clickable quick filters (glass) */
+        .stats-grid { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+        .stat-badge { background: rgba(255,255,255,0.1); padding: 10px 16px; border-radius: var(--radius-md); text-align: center; border: 1px solid rgba(255,255,255,0.14); min-width: 72px; flex: 0 1 auto; cursor: pointer; font: inherit; color: white; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+        .stat-badge:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+        .stat-badge.active { background: rgba(255,255,255,0.92); border-color: rgba(255,255,255,0.92); }
+        .stat-badge.active span, .stat-badge.active strong { color: var(--primary-dark); }
+        .stat-badge span { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; font-weight: 600; }
+        .stat-badge span i { font-size: 9px; opacity: .9; }
+        .stat-badge strong { display: block; font-family: var(--mono); font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+        .ap-notice { background: var(--gold-50); color: var(--gold-600); font-size: 13px; font-weight: 700; text-align: center; padding: 12px; border-radius: 12px; margin-bottom: 16px; border: 1px solid var(--gold-100); }
+
+        /* Controls */
+        .controls { display: flex; gap: 16px; margin-bottom: 24px; }
+        .search-box { flex: 2 1 240px; position: relative; }
+        .search-box > i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; z-index: 5; }
+        .search-box input { width: 100%; height: 44px; padding: 0 40px 0 42px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--card-bg); box-shadow: var(--shadow-sm); color: var(--text-main); font-size: 14px; outline: none; }
+        .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+        .search-clear-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); font-size: 15px; cursor: pointer; width: 30px; height: 30px; border-radius: 50%; display: none; align-items: center; justify-content: center; z-index: 5; }
+        .search-clear-btn.show { display: flex; }
+        .search-clear-btn:hover { background: var(--gold-50); color: var(--text-main); }
+        .filter-row { display: contents; }
+        .filter-row .custom-select-container { flex: 1 1 160px; }
+        .filter-row .custom-select-trigger { height: 44px; min-width: 160px; box-shadow: var(--shadow-sm); }
+        .btn-refresh { background: var(--gold-gradient); color: white; border: none; padding: 0 24px; height: 44px; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; box-shadow: 0 3px 10px rgba(160, 133, 97, .28); font-family: var(--sans); }
+        .btn-refresh:hover { filter: brightness(1.05); transform: translateY(-1px); }
+        .btn-refresh[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-clear-filters { background: white; color: var(--text-muted); border: 1.5px solid var(--border); padding: 0 18px; height: 44px; border-radius: var(--radius-md); font-weight: 600; font-size: 13px; cursor: pointer; display: none; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font-family: var(--sans); }
+        .btn-clear-filters.show { display: flex; }
+        .btn-clear-filters:hover { background: var(--gold-50); color: var(--text-main); border-color: var(--gold-300); }
+
+        /* Alert feed */
+        .alert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; grid-auto-rows: min-content; align-items: start; align-content: start; animation: contentFadeIn 0.4s ease-out; }
+        @media (max-width: 1200px) { .alert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 768px) { .alert-grid { grid-template-columns: minmax(0, 1fr); } }
+
+        .alert-card { background: var(--card-bg); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); position: relative; transition: box-shadow .18s var(--ds-ease), border-color .18s var(--ds-ease); animation: cardFadeUp .32s var(--ds-ease) both; overflow: hidden; align-self: start; }
+        .alert-card:hover { box-shadow: var(--shadow-md); }
+        .alert-card.resolved { opacity: 0.9; background: #f8faf8; }
+        .alert-card.shimmer { background: linear-gradient(90deg, var(--card-bg) 25%, var(--gold-50) 50%, var(--card-bg) 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite; pointer-events: none; height: 72px; cursor: default; }
+
+        .alert-card-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px; }
+        .alert-head-main { min-width: 0; flex: 1; cursor: pointer; }
+        .alert-head-main:focus-visible { outline: 2.5px solid var(--primary); outline-offset: -2px; border-radius: var(--radius-sm); }
+        .alert-name-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        /* Left spine — fixed height so every card's marker is identical; cash (gold) vs credit (green). */
+        .alert-name-bar { flex-shrink: 0; width: 3px; height: 16px; align-self: center; border-radius: 999px; background: var(--primary); }
+        .alert-card.credit .alert-name-bar { background: var(--secondary); }
+        /* Primary line: patient name — always one line, ellipsised; full value in the title tooltip. */
+        .alert-head-main h3 { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--text-main); margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .alert-head-main:hover h3 { color: var(--primary); }
+        /* Secondary line: kind · code · age — one line; the kind (with icon) is the
+           emphasised identifier, code + age are quiet metadata joined by middots. */
+        .alert-head-sub { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; margin-top: 6px; margin-left: 13px; font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .alert-head-sub > *:not(:last-child)::after { content: "·"; margin: 0 4px 0 6px; color: var(--border-hover); font-weight: 400; }
+        .alert-head-type { flex-shrink: 0; white-space: nowrap; color: var(--text-main); font-weight: 700; }
+        .alert-head-type i { margin-right: 4px; font-size: 10px; color: var(--primary); }
+        .alert-head-code { flex-shrink: 0; white-space: nowrap; font-family: var(--mono); font-size: 10.5px; }
+        .alert-head-ago { flex-shrink: 0; white-space: nowrap; }
+        .alert-head-tags { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+        .alert-flag-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--alert-red); background: var(--alert-red-light); border: 1px solid #f2c9c9; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+        .alert-flag-pill i { font-size: 8px; }
+        .alert-expand-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer; flex-shrink: 0; }
+        .alert-expand-btn:hover { background: var(--gold-50); color: var(--primary-dark); border-color: var(--gold-300); }
+
+        /* Status indicator — one hue per state, each with a filled dot + hairline border. */
+        .status-pill { padding: 4px 10px 4px 8px; border-radius: 99px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
+        .status-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+        .status-pill-new { background: #DBEAFE; color: #1D4ED8; border-color: #BFDBFE; }
+        .status-pill-action { background: var(--warning-bg); color: var(--warning); border-color: #EAD9B0; }
+        .status-pill-resolved { background: var(--green-100); color: var(--green-600); border-color: var(--green-200); }
+
+        .alert-card-body { padding: 2px 16px 16px; display: flex; flex-direction: column; gap: 12px; animation: contentFadeIn .2s var(--ds-ease); }
+        .alert-full-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 10.5px; color: var(--text-muted); font-weight: 500; padding-top: 12px; border-top: 1px solid var(--border); }
+        .alert-full-meta i { margin-right: 3px; opacity: 0.7; font-size: 9px; }
+        .alert-meta-dot { opacity: 0.6; }
+
+        .alert-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .alert-chips.dimmed { opacity: 0.7; }
+        .alert-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border); font-size: 11px; line-height: 1; }
+        .alert-chip-label { font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); font-size: 9.5px; }
+        .alert-chip-value { font-family: var(--mono); font-weight: 800; color: var(--text-main); }
+        .alert-chip-dir { font-size: 8px; color: var(--text-muted); }
+        .alert-chip.breach { background: var(--alert-red-light); border-color: #fecdd3; }
+        .alert-chip.breach .alert-chip-label, .alert-chip.breach .alert-chip-value, .alert-chip.breach .alert-chip-dir { color: var(--alert-red); }
+
+        .alert-body { font-size: 12px; line-height: 1.4; color: var(--secondary); background: var(--bg); padding: 8px 10px; border-radius: var(--radius-sm); border-left: 3px solid var(--primary); }
+        .alert-card.credit .alert-body { border-left-color: var(--secondary); }
+        .alert-body.dimmed { color: var(--text-muted); font-style: italic; }
+        .alert-message-text { white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+        .alert-note-box { font-size: 11.5px; line-height: 1.4; color: var(--secondary); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; }
+        .alert-note-box.dimmed { color: var(--text-muted); font-style: italic; }
+        .alert-note-label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 9px; color: var(--text-muted); margin-right: 6px; }
+
+        /* Actions: one clear filled primary; comment is a low-emphasis text button. */
+        .action-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding-top: 4px; }
+        .btn-action { padding: 8px 14px; min-height: 36px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex: 1 1 96px; min-width: 0; display: flex; align-items: center; gap: 6px; justify-content: center; border: 1.5px solid var(--border); background: white; color: var(--text-main); transition: background .16s ease, border-color .16s ease, transform .12s ease, box-shadow .16s ease; white-space: nowrap; font-family: var(--sans); }
+        .btn-action i { font-size: 10px; }
+        .btn-action:hover { background: var(--gold-50); color: var(--primary-dark); border-color: var(--primary); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+        .btn-action[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-action-ghost { flex: 0 0 auto; border-color: transparent; background: transparent; color: var(--text-muted); font-weight: 600; padding: 8px 10px; }
+        .btn-action-ghost:hover { background: var(--gold-50); color: var(--primary-dark); border-color: transparent; box-shadow: none; }
+        .btn-action-primary { background: var(--gold-gradient); color: #fff; border-color: transparent; box-shadow: var(--shadow-gold); }
+        .btn-action-primary:hover { filter: brightness(1.04); color: #fff; border-color: transparent; }
+        .btn-settle { background: var(--success); color: white; border-color: var(--success); box-shadow: 0 2px 8px rgba(73, 96, 76, .22); }
+        .btn-settle:hover { background: var(--green-600); border-color: var(--green-600); color: white; }
+
+        .empty-state { grid-column: 1 / -1; padding: 90px 0; text-align: center; color: var(--text-muted); background: white; border-radius: var(--radius-xl); border: 2px dashed var(--border); }
+        .empty-state i { font-size: 34px; opacity: .25; margin-bottom: 16px; display: block; }
+        .empty-state .empty-title { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .empty-state .empty-msg { font-size: 13px; }
+
+        /* Pagination */
+        .content-card { background: var(--grad-card); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; }
+        .content-card.pagination-card { margin-top: 14px; }
+        .content-card.pagination-card > .pagination { border-top: none; }
+        .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--border); }
+        .pagination-summary { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+        .pagination-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+        .pagination-nav::-webkit-scrollbar { display: none; }
+        .pagination-btn { flex: 0 0 auto; min-width: 34px; height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--card-bg); color: var(--text-main); font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
+        .pagination-btn:hover:not(:disabled):not(.active) { background: var(--gold-50); border-color: var(--gold-300); }
+        .pagination-btn.active { background: var(--gold-gradient); border-color: transparent; color: #fff; box-shadow: var(--shadow-sm); cursor: default; }
+        .pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .pagination-gap { padding: 0 2px; color: var(--text-muted); font-weight: 700; user-select: none; }
+
+        /* Drawer */
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); z-index: 1000; display: none; opacity: 0; transition: opacity 0.3s ease; }
+        .drawer-overlay.is-open { display: block; opacity: 1; }
+        .drawer { position: fixed; top: 0; right: -500px; width: 100%; max-width: 500px; height: 100%; background: white; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1); z-index: 1001; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+        .drawer.open { right: 0; }
+        @media (max-width: 900px) {
+            .drawer { top: 0; left: 0; right: 0; bottom: auto; width: auto; max-width: none; height: 100vh; height: 100dvh; transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+            .drawer.open { right: 0; transform: translateX(0); }
+        }
+        .drawer-header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg); }
+        .drawer-header h2 { font-size: 17px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; }
+        .btn-close { background: none; border: none; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--text-muted); min-width: 40px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+        .btn-close:hover { color: var(--primary); background: rgba(160, 133, 97, 0.12); }
+        .drawer-body { padding: 20px 24px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .drawer-footer { padding: 12px 24px; border-top: 1px solid var(--border); display: flex; gap: 12px; }
+        .drawer-footer .btn { flex: 1; min-height: 40px; padding: 8px 16px; font-size: 13px; border-radius: 999px; border: none; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--sans); }
+        .drawer-footer .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(160, 133, 97, 0.3); }
+        .drawer-footer .btn-secondary { background: white; color: var(--text-main); border: 1px solid var(--border); }
+        .drawer-footer .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+        textarea { width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 16px; background: #fcfcfc; outline: none; font-family: inherit; min-height: 88px; }
+        textarea:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--primary-light); }
+
+        .review-patient-block { position: relative; z-index: 5; }
+        .patient-card-mini { background: var(--bg); padding: 16px; border-radius: 12px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; cursor: pointer; border: 1.5px solid transparent; width: 100%; font: inherit; color: inherit; text-align: left; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+        .patient-card-mini:hover { transform: scale(1.02); background: var(--primary-light); border-color: var(--gold-300); }
+        .patient-avatar { width: 40px; height: 40px; background: var(--gold-gradient); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; box-shadow: 0 3px 8px rgba(160, 133, 97, 0.35); }
+        .review-patient-detail { position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card-bg); box-shadow: var(--shadow-lg); z-index: 30; max-height: 60vh; overflow-y: auto; animation: contentFadeIn .18s var(--ds-ease); }
+        .review-patient-detail.muted { font-size: 12px; font-style: italic; color: var(--text-muted); }
+        .review-patient-detail .info-section-card { padding: 10px 12px; margin-bottom: 8px; }
+        .review-patient-detail .info-section-card:last-child { margin-bottom: 0; }
+        .review-patient-detail .info-section-title { font-size: 10px; margin-bottom: 8px; }
+        .review-patient-detail .patient-info-grid { gap: 8px 12px; margin-top: 8px; }
+        .review-patient-detail .patient-info-item .value { font-size: 12px; }
+
+        .info-section-card { border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .info-section-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .info-section-title i:first-child { width: 20px; height: 20px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: var(--gold-100); color: var(--primary-dark); border-radius: var(--radius-sm); font-size: 10px; }
+        .patient-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 10px; margin-top: 8px; }
+        .patient-info-item { background: var(--bg); padding: 8px 10px; border-radius: 8px; min-width: 0; }
+        .patient-info-item.span-2 { grid-column: span 2; }
+        .patient-info-item label { font-size: 9.5px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 2px; }
+        .patient-info-item .value { font-size: 12.5px; color: var(--text-main); font-weight: 500; word-break: break-word; }
+
+        /* Custom searchable dropdown */
+        .custom-select-container { position: relative; width: 100%; }
+        .custom-select-trigger { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 14px; background: var(--card-bg); color: var(--text-main); cursor: pointer; transition: all .18s; user-select: none; box-sizing: border-box; min-height: 44px; font-weight: 500; }
+        .custom-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; min-width: 0; text-align: left; margin-right: 8px; }
+        .custom-select-trigger:hover { border-color: var(--primary); }
+        .custom-select-container.active .custom-select-trigger { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+        .custom-select-trigger i { font-size: 10px; color: var(--text-muted); transition: transform .2s ease; }
+        .custom-select-container.active .custom-select-trigger i { transform: rotate(180deg); }
+        .custom-dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-md); z-index: 1000; margin-top: 5px; display: none; flex-direction: column; overflow: hidden; animation: selectFadeIn .15s ease; }
+        .custom-select-container.active .custom-dropdown-menu { display: flex; }
+        .custom-options-list { max-height: 220px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .custom-option { padding: 9px 14px; font-size: 13px; cursor: pointer; transition: background .12s; color: var(--text-main); }
+        .custom-option:hover { background: var(--gold-50); color: var(--primary); }
+        .custom-option.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .custom-option.no-results { color: var(--text-muted); text-align: center; padding: 14px; cursor: default; }
+        .form-group .custom-select-trigger { padding: 12px 16px; }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: var(--text-main); color: white; padding: 10px 20px; border-radius: 99px; font-size: 12px; font-weight: 600; z-index: 9999; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; gap: 8px; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+        .toast.toast-show { transform: translateX(-50%) translateY(0); }
+        .toast.toast-success { background: var(--green-600); }
+        .toast.toast-error { background: var(--alert-red); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .controls { flex-wrap: wrap; }
+            .search-box { flex: 1 1 100%; }
+            /* Give the card head room: the name takes the full width and always
+               shows in full; the flag / status pills drop to their own row. */
+            .alert-card-head { flex-wrap: wrap; }
+            .alert-head-main { flex: 1 1 100%; }
+            .alert-head-tags { width: 100%; margin-top: 10px; justify-content: flex-start; }
+            .alert-head-tags .alert-expand-btn { margin-left: auto; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .header { flex-direction: column; align-items: stretch; padding: 20px; gap: 16px; }
+            .header-title h1 { font-size: 20px; }
+            .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; gap: 8px; }
+            .stat-badge { min-width: 0; padding: 8px; }
+            .controls { flex-direction: column; gap: 12px; }
+            .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+            .filter-row .custom-select-container:last-child { grid-column: 1 / -1; }
+            .filter-row .custom-select-trigger { width: 100%; min-width: 0; height: 48px; }
+            .btn-refresh, .btn-clear-filters { width: 100%; height: 46px; }
+            .patient-info-grid { grid-template-columns: 1fr; }
+            .patient-info-item.span-2 { grid-column: span 1; }
+            .drawer-footer { flex-direction: column; }
+            .drawer-footer .btn { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .pagination { padding: 12px 14px; justify-content: center; }
+            .pagination-summary { width: 100%; text-align: center; }
+            .pagination-nav { justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+    </style>
+    <script src="hc_PortalNav"></script>
+</head>
+
+<body data-portal="alerts">
+    <div class="ap">
+        <header class="header">
+            <div class="header-title">
+                <h1><i class="fa-solid fa-triangle-exclamation" style="color:#fff;"></i> Alerts Central</h1>
+                <p>Clinical priority monitoring and alert management — Cash &amp; Credit patients</p>
+            </div>
+            <div class="stats-grid">
+                <button type="button" class="stat-badge" data-quick="critical" onclick="setQuickFilter('critical')">
+                    <span><i class="fa-solid fa-truck-medical"></i> Critical</span><strong id="countCritical">0</strong>
+                </button>
+                <button type="button" class="stat-badge" data-quick="warning" onclick="setQuickFilter('warning')">
+                    <span><i class="fa-solid fa-circle-exclamation"></i> Warning</span><strong id="countWarning">0</strong>
+                </button>
+                <button type="button" class="stat-badge" data-quick="new" onclick="setQuickFilter('new')">
+                    <span><i class="fa-solid fa-bell"></i> New</span><strong id="countNew">0</strong>
+                </button>
+                <button type="button" class="stat-badge" data-quick="credit" onclick="setQuickFilter('credit')">
+                    <span><i class="fa-solid fa-hand-holding-dollar"></i> Credit</span><strong id="countCredit">0</strong>
+                </button>
+            </div>
+        </header>
+
+        <div id="apNotice" class="ap-notice" style="display:none;">
+            <i class="fa-solid fa-circle-info"></i> Showing the most recent 100 alerts. Use search to find older entries.
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="alertSearch" placeholder="Search by ID, Patient, or Message..." oninput="applyFilters()">
+                <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" aria-label="Clear search"><i class="fa-solid fa-circle-xmark"></i></button>
+            </div>
+            <div class="filter-row">
+                <div class="custom-select-container" id="cs_typeFilter">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('typeFilter')"><span id="cs_val_typeFilter">Every Service Type</span><i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="custom-dropdown-menu" id="cs_menu_typeFilter"><div class="custom-options-list" id="cs_opts_typeFilter"></div></div>
+                    <input type="hidden" id="typeFilter" value="all">
+                </div>
+                <div class="custom-select-container" id="cs_patientTypeFilter">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('patientTypeFilter')"><span id="cs_val_patientTypeFilter">Cash &amp; Credit</span><i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="custom-dropdown-menu" id="cs_menu_patientTypeFilter"><div class="custom-options-list" id="cs_opts_patientTypeFilter"></div></div>
+                    <input type="hidden" id="patientTypeFilter" value="all">
+                </div>
+                <div class="custom-select-container" id="cs_statusFilter">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('statusFilter')"><span id="cs_val_statusFilter">Every Alert Status</span><i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="custom-dropdown-menu" id="cs_menu_statusFilter"><div class="custom-options-list" id="cs_opts_statusFilter"></div></div>
+                    <input type="hidden" id="statusFilter" value="all">
+                </div>
+            </div>
+            <button type="button" class="btn-clear-filters" id="clearFiltersBtn" onclick="clearFilters()"><i class="fa-solid fa-filter-circle-xmark"></i> Clear Filters</button>
+            <button class="btn-refresh" id="refreshBtn" onclick="refreshAlerts()"><i class="fa-solid fa-rotate"></i> Refresh Feed</button>
+        </div>
+
+        <div class="alert-grid" id="alertContainer"></div>
+
+        <div class="content-card pagination-card" id="apPaginationCard" style="display:none;">
+            <div class="pagination">
+                <span class="pagination-summary" id="apPaginationSummary"></span>
+                <div class="pagination-nav" id="apPaginationNav"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clinical Review drawer -->
+    <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+    <div id="alertDrawer" class="drawer">
+        <div class="drawer-header">
+            <h2><i class="fa-solid fa-clipboard-check" style="margin-right:10px; color:var(--primary);"></i> Clinical Review</h2>
+            <button class="btn-close" onclick="closeDrawer()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <div class="review-patient-block">
+                <button type="button" class="patient-card-mini" id="reviewPatientToggle" aria-expanded="false" onclick="toggleReviewPatient()">
+                    <div class="patient-avatar" id="patientInitials">NA</div>
+                    <div style="min-width:0; flex:1;">
+                        <div style="font-weight:700;" id="drawerPatientName">Unknown Patient</div>
+                        <div style="font-size:12px; color:var(--text-muted);" id="drawerAlertId">#N/A</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down" id="reviewPatientChevron" style="color:var(--text-muted); font-size:12px;"></i>
+                </button>
+                <div id="reviewPatientDetail" class="review-patient-detail" style="display:none;"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Triggering Message</label>
+                <div id="drawerTriggerMsg" style="padding:16px; background:var(--bg); border-radius:12px; font-size:14px; color:var(--secondary);">—</div>
+            </div>
+
+            <div class="form-group">
+                <label>Doctor's Comment / Clinical Decision</label>
+                <textarea id="doctorComment" rows="6" placeholder="Enter clinical assessment, treatment changes, or follow-up instructions..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Update Priority Status</label>
+                <div class="custom-select-container" id="cs_editStatus">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('editStatus')"><span id="cs_val_editStatus">New / Unacknowledged</span><i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="custom-dropdown-menu" id="cs_menu_editStatus"><div class="custom-options-list" id="cs_opts_editStatus"></div></div>
+                    <input type="hidden" id="editStatus" value="122990000">
+                </div>
+            </div>
+
+            <div id="drawerError" role="alert" style="display:none; color:var(--alert-red); margin-top:12px;"></div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" id="saveAlertBtn" onclick="saveAlertDetails()"><i class="fa-solid fa-check"></i> Save Changes</button>
+            <button class="btn btn-secondary" onclick="closeDrawer()">Cancel</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const ALERT_TABLE = "hc_alerts";
+        const ALERT_FIELDS = {
+            id: "hc_AlertID", message: "hc_Message", type: "hc_AlertType", status: "hc_AlertStatus",
+            doctorComment: "hc_DoctorsComment", patient: "hc_ipd_Patient", visit: "hc_ipd_Visit", shift: "hc_NursingShiftHandover"
+        };
+        const TYPE_MAP = {
+            122990000: { label: 'Doctor Visit', icon: 'fa-user-doctor' },
+            122990001: { label: 'Ambulance', icon: 'fa-truck-medical' },
+            122990002: { label: 'Note', icon: 'fa-sticky-note' }
+        };
+        const TYPE_MAP_BY_LABEL = {
+            'ambulance': { icon: 'fa-truck-medical' },
+            'doctor visit': { icon: 'fa-user-doctor' },
+            'note': { icon: 'fa-sticky-note' }
+        };
+        const STATUS = { NEW: 122990000, ACTION_REQUIRED: 122990001, RESOLVED: 122990002 };
+        const STATUS_META = {
+            122990000: { shortLabel: 'New', className: 'status-pill-new' },
+            122990001: { shortLabel: 'Action Req.', className: 'status-pill-action' },
+            122990002: { shortLabel: 'Resolved', className: 'status-pill-resolved' }
+        };
+        const TYPE_AMBULANCE = 122990001, TYPE_DOCTOR_VISIT = 122990000, TYPE_NOTE = 122990002;
+
+        // Default clinical ranges (same as VitalsPortal) — used only to flag which
+        // specific reading in a parsed "Vital out of Range" message actually breaches.
+        const ALERT_VITAL_LIMITS = { SBP: { min: 90, max: 160 }, DBP: { min: 60, max: 100 }, HR: { min: 50, max: 100 }, RR: { min: 10, max: 25 }, SpO2: { min: 92, max: 100 } };
+
+        const AMB_ENTITIES = {
+            cairo: { logical: "vrt_visitmgtvisit",     entitySet: "vrt_visitmgtvisits",     idField: "vrt_visitmgtvisitid" },
+            alex:  { logical: "vrt_visitmgtvisit_anc", entitySet: "vrt_visitmgtvisit_ancs", idField: "vrt_visitmgtvisit_ancid" }
+        };
+        const ENTITY_SET_MAP = { hc_alerts: "hc_alertses", hc_nursingshifthandover: "hc_nursingshifthandovers" };
+        const CONFIRMED_AMB_FIELDS = {
+            hc_nursingshifthandover: { cairo: "hc_ambulancevisit", alex: "hc_ambulancevisit_alex" },
+            hc_alerts: { cairo: "hc_ambulancevisit", alex: "hc_ambulancevisit_alex" }
+        };
+
+        async function resolveNavPropViaAnnotation(tableLogical, field) {
+            const entitySet = ENTITY_SET_MAP[tableLogical];
+            if (!entitySet) return null;
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/${entitySet}?$select=_${field}_value&$top=1`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } });
+                if (!response.ok) return null;
+                const json = await response.json();
+                const rec = (json.value || [])[0];
+                if (!rec) return null;
+                const navKey = Object.keys(rec).find(k => k.toLowerCase() === `_${field}_value@microsoft.dynamics.crm.associatednavigationproperty`);
+                return navKey ? rec[navKey] : null;
+            } catch (e) { console.warn(`Nav annotation resolution failed for ${tableLogical}.${field}:`, e); return null; }
+        }
+
+        async function resolveAmbulanceLookupForTable(tableLogical, cacheObj, key) {
+            if (cacheObj[key]) return cacheObj[key];
+            const entityLogical = AMB_ENTITIES[key].logical;
+            const result = { field: null, nav: null };
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='${tableLogical}')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === entityLogical.toLowerCase());
+                if (rel) { result.field = rel.ReferencingAttribute; result.nav = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute; }
+            } catch (e) { console.warn(`Could not resolve ${tableLogical} -> ${entityLogical} lookup metadata:`, e); }
+            if (!result.field) {
+                const confirmed = CONFIRMED_AMB_FIELDS[tableLogical] && CONFIRMED_AMB_FIELDS[tableLogical][key];
+                if (confirmed) result.field = confirmed;
+                else if (key === 'cairo') result.field = "hc_ambulancevisit";
+            }
+            if (result.field && !result.nav) {
+                result.nav = await resolveNavPropViaAnnotation(tableLogical, result.field);
+                if (!result.nav) {
+                    if (key === 'cairo') result.nav = "hc_AmbulanceVisit";
+                    else if (CONFIRMED_AMB_FIELDS[tableLogical] && CONFIRMED_AMB_FIELDS[tableLogical][key]) result.nav = "hc_AmbulanceVisit_Alex";
+                }
+            }
+            cacheObj[key] = result;
+            return result;
+        }
+
+        const ALERT_AMB_LOOKUP_BY_KEY = { cairo: null, alex: null };
+        const SHIFT_AMB_LOOKUP_BY_KEY = { cairo: null, alex: null };
+        async function resolveAmbulanceLookups() {
+            await Promise.all([
+                resolveAmbulanceLookupForTable(ALERT_TABLE, ALERT_AMB_LOOKUP_BY_KEY, 'cairo'),
+                resolveAmbulanceLookupForTable(ALERT_TABLE, ALERT_AMB_LOOKUP_BY_KEY, 'alex'),
+                resolveAmbulanceLookupForTable("hc_nursingshifthandover", SHIFT_AMB_LOOKUP_BY_KEY, 'cairo'),
+                resolveAmbulanceLookupForTable("hc_nursingshifthandover", SHIFT_AMB_LOOKUP_BY_KEY, 'alex')
+            ]);
+        }
+
+        let ALL_ALERTS = [];
+        const VISIT_PATIENT_CACHE = new Map();
+        const PATIENT_DETAIL_HTML_CACHE = new Map();   // patient/visit id -> Promise<html>
+
+        function getAlertValue(record, field) {
+            if (!record) return undefined;
+            if (record[field] !== undefined && record[field] !== null) return record[field];
+            const lower = field.toLowerCase();
+            if (record[lower] !== undefined && record[lower] !== null) return record[lower];
+            const camel = field.charAt(0).toLowerCase() + field.slice(1);
+            if (record[camel] !== undefined && record[camel] !== null) return record[camel];
+            return undefined;
+        }
+        function getAlertRecordId(record) {
+            return (record && (record[`${ALERT_TABLE}id`] || record.hc_alertsid || record.hc_alertsId || record.hc_AlertsId || record.id)) || "";
+        }
+        function getAlertDisplayId(record) { return getAlertValue(record, ALERT_FIELDS.id) || getAlertValue(record, "hc_alertid") || "N/A"; }
+        function getAlertPatientRecord(record) { return (record && (record[ALERT_FIELDS.patient] || record.hc_ipd_patient || record.hc_ipd_Patient)) || null; }
+        function getAlertVisitRecord(record) { return (record && (record[ALERT_FIELDS.visit] || record.hc_ipd_visit || record.hc_ipd_Visit)) || null; }
+        function getAlertVisitFieldShift(record) { return (record && (record[ALERT_FIELDS.shift] || record.hc_nursingshifthandover)) || null; }
+        function getAlertAmbulanceInfo(record) {
+            for (const key of ['cairo', 'alex']) {
+                const lk = ALERT_AMB_LOOKUP_BY_KEY[key];
+                if (lk && lk.nav && record && record[lk.nav]) return { rec: record[lk.nav], key };
+            }
+            if (record && record.__resolvedAmbulance) return record.__resolvedAmbulance;
+            return null;
+        }
+        function getAlertAmbulanceRecord(record) { const i = getAlertAmbulanceInfo(record); return i ? i.rec : null; }
+        function getAlertPatientRegion(record) {
+            const info = getAlertAmbulanceInfo(record);
+            if (info) return info.key;
+            if (record && record.__resolvedPatient && record.__resolvedPatient.isCredit) return record.__resolvedPatient.region || 'cairo';
+            return null;
+        }
+        function isAlertCreditPatient(record) {
+            if (getAlertAmbulanceInfo(record)) return true;
+            if (record && record.__resolvedPatient && record.__resolvedPatient.isCredit) return true;
+            for (const key of ['cairo', 'alex']) {
+                const lk = ALERT_AMB_LOOKUP_BY_KEY[key];
+                if (lk && lk.field && getAlertValue(record, `_${lk.field}_value`)) return true;
+            }
+            const shift = getAlertVisitFieldShift(record);
+            for (const key of ['cairo', 'alex']) {
+                const lk = SHIFT_AMB_LOOKUP_BY_KEY[key];
+                if (lk && lk.field && shift && shift[`_${lk.field}_value`]) return true;
+            }
+            return false;
+        }
+        function getAlertPatientId(record) {
+            const patient = getAlertPatientRecord(record);
+            const visit = getAlertVisitRecord(record);
+            const info = getAlertAmbulanceInfo(record);
+            if (info) {
+                const idField = AMB_ENTITIES[info.key].idField;
+                return info.rec[idField] || info.rec.vrt_visitmgtvisitid || info.rec.vrt_visitmgtvisit_ancid || "";
+            }
+            return (record && record.__resolvedPatient && record.__resolvedPatient.id) ||
+                (record && record._hc_ipd_patient_value) || (visit && visit._ipd_patient_value) || (patient && patient.ipd_patientid) || "";
+        }
+        function getAlertPatientName(record) {
+            const patient = getAlertPatientRecord(record);
+            const visit = getAlertVisitRecord(record);
+            const info = getAlertAmbulanceInfo(record);
+            if (info) return info.rec.vrt_patientenname || info.rec.vrt_patientarname || "Credit Patient";
+            return (record && record.__resolvedPatient && record.__resolvedPatient.name) ||
+                (patient && patient.ipd_patientname) ||
+                (visit && (visit.sickleav_patientname || visit["sickleav_patientname@OData.Community.Display.V1.FormattedValue"] || visit["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"])) ||
+                (record && record["_hc_ipd_patient_value@OData.Community.Display.V1.FormattedValue"]) || "Patient N/A";
+        }
+        function getAlertPatientLabel(record) {
+            const patient = getAlertPatientRecord(record);
+            const visit = getAlertVisitRecord(record);
+            const info = getAlertAmbulanceInfo(record);
+            if (info) {
+                const idField = AMB_ENTITIES[info.key].idField;
+                return info.rec.vrt_patientcode || info.rec.vrt_externalprimarykey || info.rec[idField] || "—";
+            }
+            return (record && record.__resolvedPatient && record.__resolvedPatient.label) ||
+                (patient && patient.ipd_patientcode) || (visit && (visit.ipd_patientcode || visit["ipd_patientcode@OData.Community.Display.V1.FormattedValue"] || visit["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"])) ||
+                (record && record["_hc_ipd_patient_value@OData.Community.Display.V1.FormattedValue"]) || "—";
+        }
+
+        // Batch fallback resolver — grouped per ambulance region.
+        async function hydrateAlertsWithVisitPatients(alerts) {
+            const list = Array.isArray(alerts) ? alerts : [];
+            if (!list.length) return;
+            await resolveAmbulanceLookups();
+            const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; };
+            const CH = 40;
+            const alertByPk = new Map(list.map(a => [getAlertRecordId(a), a]));
+            const directAmbIdsByKey = { cairo: new Set(), alex: new Set() };
+            const visitIds = new Set();
+            const shiftIds = new Set();
+            const pending = new Map();
+
+            list.forEach(alert => {
+                const pk = getAlertRecordId(alert);
+                let matchedAmb = null;
+                for (const key of ['cairo', 'alex']) {
+                    const lk = ALERT_AMB_LOOKUP_BY_KEY[key];
+                    if (!lk || !lk.field) continue;
+                    const id = (getAlertValue(alert, `_${lk.field}_value`) || "").toString().toLowerCase().replace(/[{}]/g, "");
+                    if (id) { matchedAmb = { key, id }; break; }
+                }
+                if (matchedAmb) {
+                    const cacheKey = `${matchedAmb.key}:${matchedAmb.id}`;
+                    if (VISIT_PATIENT_CACHE.has(cacheKey)) { alert.__resolvedPatient = VISIT_PATIENT_CACHE.get(cacheKey); return; }
+                    directAmbIdsByKey[matchedAmb.key].add(matchedAmb.id);
+                    pending.set(pk, { type: 'amb', key: matchedAmb.key, id: matchedAmb.id });
+                    return;
+                }
+                const visitId = (alert._hc_ipd_visit_value || (getAlertVisitRecord(alert) && getAlertVisitRecord(alert).ipd_visitid) || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (visitId) {
+                    if (VISIT_PATIENT_CACHE.has(visitId)) { alert.__resolvedPatient = VISIT_PATIENT_CACHE.get(visitId); return; }
+                    visitIds.add(visitId);
+                    pending.set(pk, { type: 'visit', key: visitId });
+                    return;
+                }
+                const shiftId = (alert._hc_nursingshifthandover_value || (alert.hc_NursingShiftHandover && alert.hc_NursingShiftHandover.hc_nursingshifthandoverid) || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (shiftId) {
+                    if (VISIT_PATIENT_CACHE.has(shiftId)) { alert.__resolvedPatient = VISIT_PATIENT_CACHE.get(shiftId); return; }
+                    shiftIds.add(shiftId);
+                    pending.set(pk, { type: 'shift', key: shiftId });
+                }
+            });
+
+            const ambResultMap = new Map();
+            for (const key of ['cairo', 'alex']) {
+                const ids = [...directAmbIdsByKey[key]];
+                if (!ids.length) continue;
+                const ent = AMB_ENTITIES[key];
+                const results = await Promise.all(chunk(ids, CH).map(c => {
+                    const filter = c.map(id => `${ent.idField} eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords(ent.logical, `?$select=${ent.idField},vrt_patientenname,vrt_patientarname,vrt_patientcode&$filter=${filter}`)
+                        .catch(e => { console.warn(`Ambulance batch fetch failed for ${key}:`, e); return { entities: [] }; });
+                }));
+                results.forEach(res => (res.entities || []).forEach(v => {
+                    const id = (v[ent.idField] || "").toLowerCase();
+                    const resolved = { id, name: v.vrt_patientenname || v.vrt_patientarname || "Credit Patient", label: v.vrt_patientcode || id || "—", isCredit: true, region: key };
+                    ambResultMap.set(`${key}:${id}`, resolved);
+                    VISIT_PATIENT_CACHE.set(`${key}:${id}`, resolved);
+                }));
+            }
+
+            const visitPatientMap = new Map();
+            if (visitIds.size) {
+                const results = await Promise.all(chunk([...visitIds], CH).map(ids => {
+                    const filter = ids.map(id => `ipd_visitid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visit", `?$select=ipd_visitid,sickleav_patientname,ipd_patientcode,_ipd_patient_value&$filter=${filter}`)
+                        .catch(e => { console.warn("Visit batch fetch failed:", e); return { entities: [] }; });
+                }));
+                const patientIdsFromVisits = new Set();
+                results.forEach(res => (res.entities || []).forEach(v => {
+                    const pid = (v._ipd_patient_value || "").toLowerCase().replace(/[{}]/g, "");
+                    visitPatientMap.set(v.ipd_visitid.toLowerCase(), { patientId: pid, fallbackName: v.sickleav_patientname || "", fallbackCode: v.ipd_patientcode || "" });
+                    if (pid) patientIdsFromVisits.add(pid);
+                }));
+                if (patientIdsFromVisits.size) {
+                    const presults = await Promise.all(chunk([...patientIdsFromVisits], CH).map(ids => {
+                        const filter = ids.map(id => `ipd_patientid eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", `?$select=ipd_patientid,ipd_patientname,ipd_patientcode&$filter=${filter}`)
+                            .catch(e => { console.warn("Patient batch fetch failed (visit path):", e); return { entities: [] }; });
+                    }));
+                    const patientNameLookup = new Map();
+                    presults.forEach(res => (res.entities || []).forEach(p => patientNameLookup.set(p.ipd_patientid.toLowerCase(), p)));
+                    visitPatientMap.forEach(info => {
+                        const p = info.patientId ? patientNameLookup.get(info.patientId) : null;
+                        info.name = (p && p.ipd_patientname) || info.fallbackName || "Patient N/A";
+                        info.code = (p && p.ipd_patientcode) || info.fallbackCode || "—";
+                    });
+                }
+            }
+
+            const shiftResolvedMap = new Map();
+            if (shiftIds.size) {
+                const shiftSelectExtra = ['cairo', 'alex'].map(key => SHIFT_AMB_LOOKUP_BY_KEY[key] && SHIFT_AMB_LOOKUP_BY_KEY[key].field ? `_${SHIFT_AMB_LOOKUP_BY_KEY[key].field}_value` : null).filter(Boolean);
+                const shiftSelect = [...new Set(['_hc_ipd_patient_value', ...shiftSelectExtra])].join(",");
+                const results = await Promise.all(chunk([...shiftIds], CH).map(ids => {
+                    const filter = ids.map(id => `hc_nursingshifthandoverid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("hc_nursingshifthandover", `?$select=hc_nursingshifthandoverid,${shiftSelect}&$filter=${filter}`)
+                        .catch(e => { console.warn("Shift batch fetch failed:", e); return { entities: [] }; });
+                }));
+                const shiftAmbIdsByKey = { cairo: new Set(), alex: new Set() };
+                const shiftPatientIds = new Set();
+                const shiftInfo = new Map();
+                results.forEach(res => (res.entities || []).forEach(s => {
+                    let ambKey = null, ambId = "";
+                    for (const key of ['cairo', 'alex']) {
+                        const lk = SHIFT_AMB_LOOKUP_BY_KEY[key];
+                        if (!lk || !lk.field) continue;
+                        const val = (s[`_${lk.field}_value`] || "").toString().toLowerCase().replace(/[{}]/g, "");
+                        if (val) { ambKey = key; ambId = val; break; }
+                    }
+                    const patId = (s._hc_ipd_patient_value || "").toString().toLowerCase().replace(/[{}]/g, "");
+                    shiftInfo.set(s.hc_nursingshifthandoverid.toLowerCase(), { ambKey, ambId, patId });
+                    if (ambKey) shiftAmbIdsByKey[ambKey].add(ambId);
+                    else if (patId) shiftPatientIds.add(patId);
+                }));
+                const shiftAmbNameMap = new Map();
+                for (const key of ['cairo', 'alex']) {
+                    const ids = [...shiftAmbIdsByKey[key]];
+                    if (!ids.length) continue;
+                    const ent = AMB_ENTITIES[key];
+                    const ares = await Promise.all(chunk(ids, CH).map(idsChunk => {
+                        const filter = idsChunk.map(id => `${ent.idField} eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords(ent.logical, `?$select=${ent.idField},vrt_patientenname,vrt_patientarname,vrt_patientcode&$filter=${filter}`)
+                            .catch(e => { console.warn(`Shift->ambulance batch fetch failed for ${key}:`, e); return { entities: [] }; });
+                    }));
+                    ares.forEach(res => (res.entities || []).forEach(v => {
+                        const id = (v[ent.idField] || "").toLowerCase();
+                        shiftAmbNameMap.set(`${key}:${id}`, { id, name: v.vrt_patientenname || v.vrt_patientarname || "Credit Patient", label: v.vrt_patientcode || id || "—", isCredit: true, region: key });
+                    }));
+                }
+                const shiftPatientNameMap = new Map();
+                if (shiftPatientIds.size) {
+                    const pres = await Promise.all(chunk([...shiftPatientIds], CH).map(ids => {
+                        const filter = ids.map(id => `ipd_patientid eq ${id}`).join(' or ');
+                        return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", `?$select=ipd_patientid,ipd_patientname,ipd_patientcode&$filter=${filter}`)
+                            .catch(e => { console.warn("Shift->patient batch fetch failed:", e); return { entities: [] }; });
+                    }));
+                    pres.forEach(res => (res.entities || []).forEach(p => {
+                        const id = p.ipd_patientid.toLowerCase();
+                        shiftPatientNameMap.set(id, { id, name: p.ipd_patientname || "Patient N/A", label: p.ipd_patientcode || "—", isCredit: false });
+                    }));
+                }
+                shiftInfo.forEach((info, shiftId) => {
+                    const resolved = (info.ambKey && shiftAmbNameMap.get(`${info.ambKey}:${info.ambId}`)) || (info.patId && shiftPatientNameMap.get(info.patId)) || null;
+                    if (resolved) {
+                        shiftResolvedMap.set(shiftId, resolved);
+                        VISIT_PATIENT_CACHE.set(shiftId, resolved);
+                        if (info.ambKey) VISIT_PATIENT_CACHE.set(`${info.ambKey}:${info.ambId}`, resolved);
+                    }
+                });
+            }
+
+            pending.forEach((entry, pk) => {
+                const alert = alertByPk.get(pk);
+                if (!alert) return;
+                if (entry.type === 'amb') {
+                    const resolved = ambResultMap.get(`${entry.key}:${entry.id}`);
+                    if (resolved) alert.__resolvedPatient = resolved;
+                } else if (entry.type === 'visit') {
+                    const info = visitPatientMap.get(entry.key);
+                    if (info && info.patientId) {
+                        const resolved = { id: info.patientId, name: info.name || "Patient N/A", label: info.code || "—", isCredit: false };
+                        alert.__resolvedPatient = resolved;
+                        VISIT_PATIENT_CACHE.set(entry.key, resolved);
+                    }
+                } else if (entry.type === 'shift') {
+                    const resolved = shiftResolvedMap.get(entry.key);
+                    if (resolved) alert.__resolvedPatient = resolved;
+                }
+            });
+        }
+
+        // ── UI state (mirrors AlertsPortal.tsx) ─────────────────────────
+        const EXPANDED = new Set();               // expandedAlerts
+        let QUICK_FILTER = 'all';                 // all | critical | warning | new | credit
+        let FILTERED = [];
+        const AP_PAGE_SIZE = 15;
+        let AP_PAGE = 1;
+        let AP_RESET_KEY = "";
+        const BUSY_IDS = new Set();               // updateQuickStatus re-entrancy guard
+        let CURRENT_ALERT_ID = null;
+        let REVIEW_PATIENT_OPEN = false;
+        let REVIEW_PATIENT_HTML = null;           // null | 'loading' | 'error' | html string
+
+        // ── helpers ────────────────────────────────────────────────────
+        function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+        let TOAST_TIMER = null;
+        function showToast(message, type) {
+            const el = document.getElementById("toast");
+            el.textContent = message;
+            el.className = "toast toast-show" + (type ? " toast-" + type : "");
+            if (TOAST_TIMER) clearTimeout(TOAST_TIMER);
+            TOAST_TIMER = setTimeout(() => { el.className = "toast" + (type ? " toast-" + type : ""); }, 3200);
+        }
+        function alertTypeLabel(id) {
+            if (id === undefined || id === null) return 'Alert';
+            return (TYPE_MAP[id] && TYPE_MAP[id].label) || 'Alert';
+        }
+        function typeMetaFor(v) {
+            const id = Number(getAlertValue(v, ALERT_FIELDS.type));
+            const formatted = (v[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || v["hc_alerttype@OData.Community.Display.V1.FormattedValue"] || "").trim();
+            let m = TYPE_MAP[id];
+            if (!m && formatted) {
+                const norm = formatted.toLowerCase();
+                const byLabel = TYPE_MAP_BY_LABEL[norm] || (Object.entries(TYPE_MAP_BY_LABEL).find(([k]) => norm.includes(k)) || [])[1];
+                if (byLabel) m = { label: formatted, icon: byLabel.icon };
+            }
+            return { label: formatted || (m ? m.label : 'Alert'), icon: m ? m.icon : 'fa-hand-holding-medical' };
+        }
+        function formatRelative(value) {
+            if (!value) return null;
+            const then = new Date(value).getTime();
+            if (Number.isNaN(then)) return null;
+            const s = Math.round((Date.now() - then) / 1000);
+            if (s < 5) return 'Just now';
+            if (s < 60) return `${s}s ago`;
+            const mi = Math.round(s / 60);
+            if (mi < 60) return `${mi}m ago`;
+            const h = Math.round(mi / 60);
+            if (h < 24) return `${h}h ago`;
+            return null;
+        }
+        function fmtDatePart(v) { return v ? new Date(v).toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' }) : '---'; }
+        function fmtTimePart(v) { return v ? new Date(v).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '---'; }
+        function fmtDateTime(v) { return v ? new Date(v).toLocaleString([], { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/A'; }
+        // Parses "SBP:142 DBP:95 HR:118 RR:24 SpO2:89%" out of the auto alert message.
+        function parseVitalsFromMessage(message) {
+            if (!message) return null;
+            const fields = [['SBP', 'SBP'], ['DBP', 'DBP'], ['HR', 'HR'], ['RR', 'RR'], ['SpO2', 'SpO2']];
+            const found = [];
+            for (const [rx, label] of fields) {
+                const m = message.match(new RegExp(`${rx}\\s*:\\s*([\\d.]+)`, 'i'));
+                if (m) {
+                    const n = parseFloat(m[1]);
+                    const lim = ALERT_VITAL_LIMITS[label];
+                    const isLow = !Number.isNaN(n) && lim && n < lim.min;
+                    const isHigh = !Number.isNaN(n) && lim && n > lim.max;
+                    found.push({ label, value: m[1], breach: isLow || isHigh, direction: isLow ? 'low' : isHigh ? 'high' : null });
+                }
+            }
+            return found.length >= 2 ? found : null;
+        }
+
+        function toggleAlertExpanded(id) {
+            if (EXPANDED.has(id)) EXPANDED.delete(id); else EXPANDED.add(id);
+            applyFilters();
+        }
+        window.toggleAlertExpanded = toggleAlertExpanded;
+
+        function setQuickFilter(f) {
+            QUICK_FILTER = (QUICK_FILTER === f) ? 'all' : f;
+            document.querySelectorAll('.stat-badge').forEach(el => el.classList.toggle('active', el.getAttribute('data-quick') === QUICK_FILTER));
+            applyFilters();
+        }
+        window.setQuickFilter = setQuickFilter;
+
+        function clearSearch() { document.getElementById("alertSearch").value = ""; applyFilters(); }
+        window.clearSearch = clearSearch;
+        function clearFilters() {
+            setSelectVal("typeFilter", "all"); setSelectVal("patientTypeFilter", "all"); setSelectVal("statusFilter", "all");
+            QUICK_FILTER = 'all';
+            document.querySelectorAll('.stat-badge').forEach(el => el.classList.remove('active'));
+            document.getElementById("alertSearch").value = "";
+            applyFilters();
+        }
+        window.clearFilters = clearFilters;
+
+        async function refreshAlerts() {
+            const btn = document.getElementById("refreshBtn");
+            if (btn) { btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Refreshing…`; }
+            try { await loadAlerts(); }
+            finally { if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-rotate"></i> Refresh Feed`; } }
+        }
+        window.refreshAlerts = refreshAlerts;
+
+        async function loadAlerts() {
+            const container = document.getElementById("alertContainer");
+            // Stale-while-revalidate (mirrors the code app's pageSnapshot): paint the
+            // previous result instantly, then always refetch below and replace it.
+            const snap = window.hcReadSnapshot && window.hcReadSnapshot("alerts");
+            const hadSnap = !!(snap && Array.isArray(snap.alerts));
+            if (hadSnap) {
+                ALL_ALERTS = snap.alerts;
+                (snap.names || []).forEach(([k, v]) => { if (!VISIT_PATIENT_CACHE.has(k)) VISIT_PATIENT_CACHE.set(k, v); });
+                try { populateTypeFilter(); applyFilters(); } catch (e) { /* ignore snapshot paint errors */ }
+            } else {
+                container.innerHTML = Array(6).fill('<div class="alert-card shimmer"></div>').join('');
+            }
+            try {
+                await resolveAmbulanceLookups();
+                const shiftAmbExpandParts = ['cairo', 'alex'].map(key => SHIFT_AMB_LOOKUP_BY_KEY[key]).filter(lk => lk && lk.nav).map(lk => `${lk.nav}($select=vrt_visitmgtvisitid,vrt_patientenname,vrt_patientarname,vrt_patientcode)`);
+                const alertAmbExpandParts = ['cairo', 'alex'].map(key => ALERT_AMB_LOOKUP_BY_KEY[key]).filter(lk => lk && lk.nav).map(lk => `${lk.nav}($select=vrt_visitmgtvisitid,vrt_patientenname,vrt_patientarname,vrt_patientcode,vrt_genderenname,vrt_patientphone,vrt_arrivaldatetime)`);
+                const baseFilter = "?$orderby=createdon desc&$top=100";
+                const buildExpand = (includeAmb) => {
+                    const shiftAmb = includeAmb && shiftAmbExpandParts.length ? `;$expand=${shiftAmbExpandParts.join(',')}` : "";
+                    const alertAmb = includeAmb && alertAmbExpandParts.length ? `,${alertAmbExpandParts.join(',')}` : "";
+                    return `&$expand=${ALERT_FIELDS.patient}($select=ipd_patientname,ipd_patientid,ipd_patientcode,ipd_age,ipd_gender,ipd_phonenumber,ipd_address),${ALERT_FIELDS.visit}($select=ipd_visitid,ipd_visitbu,ipd_bedname,ipd_doctorname,ipd_visitclassification,ipd_effectiveclass,ipd_actualclass,ipd_examinationdate,ipd_accommodationstartdate,ipd_accommodationenddate,sickleav_patientname,_ipd_patient_value),${ALERT_FIELDS.shift}($select=hc_shiftid${shiftAmb})${alertAmb}`;
+                };
+                const baseUrl = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/hc_alertses`;
+                let data;
+                try {
+                    const response = await fetch(`${baseUrl}${baseFilter}${buildExpand(true)}`, { headers: { "Prefer": 'odata.include-annotations="*"' } });
+                    if (!response.ok) throw new Error(`API Error ${response.status}: ${response.statusText}`);
+                    data = await response.json();
+                } catch (fullErr) {
+                    console.warn("Full alerts query failed, retrying without ambulance expansions:", fullErr.message);
+                    const response = await fetch(`${baseUrl}${baseFilter}${buildExpand(false)}`, { headers: { "Prefer": 'odata.include-annotations="*"' } });
+                    if (!response.ok) throw new Error(`API Error ${response.status}: ${response.statusText}`);
+                    data = await response.json();
+                }
+                ALL_ALERTS = data.value || [];
+                await hydrateAlertsWithVisitPatients(ALL_ALERTS);
+                if (window.hcWriteSnapshot) window.hcWriteSnapshot("alerts", { alerts: ALL_ALERTS, names: [...VISIT_PATIENT_CACHE] });
+                document.getElementById("apNotice").style.display = ALL_ALERTS.length >= 100 ? "block" : "none";
+                populateTypeFilter();
+                applyFilters();
+            } catch (e) {
+                console.error("Load Error:", e);
+                // A failed revalidation keeps the stale snapshot on screen; only a
+                // cold load (nothing shown yet) surfaces the error state.
+                if (!hadSnap) {
+                    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation" style="color:var(--alert-red); opacity:.5;"></i><div class="empty-title">Data Sync Error</div><div class="empty-msg">${esc(e.message)}</div></div>`;
+                    renderPagination(0);
+                }
+            }
+        }
+
+        function populateTypeFilter() {
+            if (!CUSTOM_SELECT_DATA["typeFilter"]) return;
+            const baseOptions = [
+                { value: "all", text: "Every Service Type" },
+                { value: "122990001", text: "Ambulance" }, { value: "122990000", text: "Doctor Visit" }, { value: "122990002", text: "Note" }
+            ];
+            const seen = new Map();
+            const hardcodedIds = ["122990001", "122990000", "122990002"];
+            for (const a of ALL_ALERTS || []) {
+                const typeValue = getAlertValue(a, ALERT_FIELDS.type);
+                const idNum = typeValue !== undefined && typeValue !== null ? Number(typeValue) : null;
+                if (idNum === null || Number.isNaN(idNum) || hardcodedIds.includes(String(idNum))) continue;
+                const formatted = a[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || a["hc_alerttype@OData.Community.Display.V1.FormattedValue"];
+                const label = (formatted || (TYPE_MAP[idNum] && TYPE_MAP[idNum].label) || String(idNum)).trim();
+                if (!seen.has(idNum)) seen.set(idNum, label);
+            }
+            const dynamicOptions = Array.from(seen.entries()).sort((a, b) => a[1].localeCompare(b[1])).map(([id, label]) => ({ value: String(id), text: label }));
+            const currentVal = CUSTOM_SELECT_DATA["typeFilter"].selectedValue;
+            initCustomDropdown("typeFilter", [...baseOptions, ...dynamicOptions], "Every Service Type");
+            setSelectVal("typeFilter", currentVal || "all");
+        }
+
+        function applyFilters() {
+            const typeValue = (document.getElementById("typeFilter") || {}).value || "all";
+            const typeLabel = ((CUSTOM_SELECT_DATA["typeFilter"] && CUSTOM_SELECT_DATA["typeFilter"].options.find(o => o.value === typeValue)) || {}).text || "";
+            const statusFilterValue = (document.getElementById("statusFilter") || {}).value || "all";
+            const patientTypeValue = (document.getElementById("patientTypeFilter") || {}).value || "all";
+            const searchValue = ((document.getElementById("alertSearch") || {}).value || "").trim().toLowerCase();
+
+            document.getElementById("searchClearBtn").classList.toggle("show", !!searchValue);
+            const anyActive = typeValue !== "all" || patientTypeValue !== "all" || statusFilterValue !== "all" || QUICK_FILTER !== "all" || !!searchValue;
+            document.getElementById("clearFiltersBtn").classList.toggle("show", anyActive);
+
+            let list = Array.isArray(ALL_ALERTS) ? ALL_ALERTS : [];
+            if (statusFilterValue !== "all") list = list.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) === Number(statusFilterValue));
+            else list = list.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) !== STATUS.RESOLVED);
+
+            if (typeValue !== "all") list = list.filter(a => {
+                const id = Number(getAlertValue(a, ALERT_FIELDS.type));
+                if (id === Number(typeValue)) return true;
+                const label = ((TYPE_MAP[id] && TYPE_MAP[id].label) || a[`${ALERT_FIELDS.type}@OData.Community.Display.V1.FormattedValue`] || a["hc_alerttype@OData.Community.Display.V1.FormattedValue"] || "").toLowerCase();
+                return label === typeLabel.toLowerCase();
+            });
+
+            if (patientTypeValue !== "all") list = list.filter(a => isAlertCreditPatient(a) === (patientTypeValue === "credit"));
+
+            if (QUICK_FILTER === 'critical') list = list.filter(a => Number(getAlertValue(a, ALERT_FIELDS.type)) === TYPE_AMBULANCE);
+            else if (QUICK_FILTER === 'warning') list = list.filter(a => { const t = Number(getAlertValue(a, ALERT_FIELDS.type)); return t === TYPE_DOCTOR_VISIT || t === TYPE_NOTE; });
+            else if (QUICK_FILTER === 'new') list = list.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) === STATUS.NEW);
+            else if (QUICK_FILTER === 'credit') list = list.filter(a => isAlertCreditPatient(a));
+
+            if (searchValue) {
+                const terms = searchValue.split(/\s+/);
+                list = list.filter(a => {
+                    const amb = getAlertAmbulanceRecord(a);
+                    const hay = [
+                        getAlertValue(a, ALERT_FIELDS.message),
+                        (getAlertPatientRecord(a) || {}).ipd_patientname,
+                        getAlertPatientName(a), getAlertPatientLabel(a),
+                        amb && amb.vrt_patientenname, amb && amb.vrt_patientarname,
+                        getAlertDisplayId(a),
+                        (getAlertVisitFieldShift(a) || {}).hc_shiftid
+                    ].map(v => (v || "").toString().toLowerCase());
+                    return terms.every(t => hay.some(f => f.includes(t)));
+                });
+            }
+
+            FILTERED = list;
+            const resetKey = `${statusFilterValue}|${typeValue}|${patientTypeValue}|${QUICK_FILTER}|${searchValue}`;
+            if (resetKey !== AP_RESET_KEY) { AP_RESET_KEY = resetKey; AP_PAGE = 1; }
+            renderAlerts();
+            updateStats();
+        }
+        window.applyFilters = applyFilters;
+
+        function renderAlerts() {
+            const container = document.getElementById("alertContainer");
+            if (FILTERED.length === 0) {
+                const has = ALL_ALERTS && ALL_ALERTS.length > 0;
+                container.innerHTML = `<div class="empty-state">
+                    <i class="fa-solid ${has ? 'fa-filter-circle-xmark' : 'fa-shield-heart'}"></i>
+                    <div class="empty-title">${has ? 'No Matches' : 'All Clear'}</div>
+                    <div class="empty-msg">${has ? 'No alerts match the current filters. Try adjusting your search or filters.' : 'No active clinical alerts. Units nominal!'}</div>
+                </div>`;
+                renderPagination(0);
+                return;
+            }
+            const pageCount = Math.max(1, Math.ceil(FILTERED.length / AP_PAGE_SIZE));
+            const page = Math.min(Math.max(AP_PAGE, 1), pageCount);
+            const pageItems = FILTERED.slice((page - 1) * AP_PAGE_SIZE, page * AP_PAGE_SIZE);
+
+            container.innerHTML = pageItems.map(a => {
+                const pk = getAlertRecordId(a);
+                const tm = typeMetaFor(a);
+                const statusVal = Number(getAlertValue(a, ALERT_FIELDS.status));
+                const sm = STATUS_META[statusVal] || STATUS_META[STATUS.NEW];
+                const isResolved = statusVal === STATUS.RESOLVED;
+                const isActionTaken = statusVal === STATUS.ACTION_REQUIRED;
+                const isCredit = isAlertCreditPatient(a);
+                const name = getAlertPatientName(a);
+                const label = getAlertPatientLabel(a);
+                const shiftText = (getAlertVisitFieldShift(a) || {}).hc_shiftid || 'General Alert';
+                const parsed = parseVitalsFromMessage(getAlertValue(a, ALERT_FIELDS.message));
+                const rel = formatRelative(a.createdon);
+                const flagged = parsed ? parsed.filter(v => v.breach).length : 0;
+                const expanded = EXPANDED.has(pk);
+                const busy = BUSY_IDS.has(pk);
+                const comment = getAlertValue(a, ALERT_FIELDS.doctorComment);
+
+                let bodyInner = "";
+                if (parsed) {
+                    bodyInner = `<div class="alert-chips${isResolved ? ' dimmed' : ''}">` + parsed.map(v =>
+                        `<span class="alert-chip${v.breach ? ' breach' : ''}"><span class="alert-chip-label">${esc(v.label)}</span><span class="alert-chip-value">${esc(v.value)}</span>${v.direction ? `<i class="fa-solid fa-arrow-${v.direction === 'high' ? 'up' : 'down'} alert-chip-dir"></i>` : ''}</span>`
+                    ).join('') + `</div>`;
+                } else {
+                    bodyInner = `<div class="alert-body${isResolved ? ' dimmed' : ''}"><div class="alert-message-text">${esc(getAlertValue(a, ALERT_FIELDS.message) || 'Clinical summary pending...')}</div></div>`;
+                }
+
+                const actions = `<div class="action-btns" onclick="event.stopPropagation()">
+                    <button class="btn-action btn-action-ghost" onclick="openDrawer('${pk}')">Comment</button>
+                    ${!isResolved ? `
+                        ${!isActionTaken ? `<button class="btn-action btn-action-primary" ${busy ? 'disabled' : ''} onclick="updateQuickStatus('${pk}', ${STATUS.ACTION_REQUIRED}, 'flag')">${busy ? '<i class="fa-solid fa-spinner fa-spin"></i>' : 'Take Action'}</button>` : ''}
+                        <button class="btn-action btn-settle" ${busy ? 'disabled' : ''} onclick="updateQuickStatus('${pk}', ${STATUS.RESOLVED}, 'resolve')">${busy ? '<i class="fa-solid fa-spinner fa-spin"></i>' : 'Resolve'}</button>
+                    ` : ''}
+                </div>`;
+
+                const bodyHtml = expanded ? `<div class="alert-card-body">
+                    <div class="alert-full-meta">
+                        <span><i class="fa-solid fa-calendar"></i> ${esc(fmtDatePart(a.createdon))}</span>
+                        <span class="alert-meta-dot">•</span><span>${esc(fmtTimePart(a.createdon))}</span>
+                        <span class="alert-meta-dot">•</span><span>${esc(shiftText)} · Alert #${esc(getAlertDisplayId(a))}</span>
+                    </div>
+                    ${bodyInner}
+                    ${comment ? `<div class="alert-note-box${isResolved ? ' dimmed' : ''}"><span class="alert-note-label">Note</span>${esc(comment)}</div>` : ''}
+                    ${actions}
+                </div>` : '';
+
+                return `<div class="alert-card${isResolved ? ' resolved' : ''}${isCredit ? ' credit' : ''}${expanded ? ' expanded' : ''}">
+                    <div class="alert-card-head">
+                        <div class="alert-head-main" role="button" tabindex="0" onclick="openDrawer('${pk}')">
+                            <div class="alert-name-row"><span class="alert-name-bar" aria-hidden="true"></span><h3 title="${esc(name)}">${esc(name)}</h3></div>
+                            <div class="alert-head-sub">
+                                <span class="alert-head-type"><i class="fa-solid ${tm.icon}"></i>${esc(tm.label)}</span>
+                                <code class="alert-head-code">${esc(label)}</code>
+                                ${rel ? `<span class="alert-head-ago">${esc(rel)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="alert-head-tags">
+                            ${flagged > 0 ? `<span class="alert-flag-pill"><i class="fa-solid fa-flag"></i> ${flagged} Flagged</span>` : ''}
+                            <span class="status-pill ${sm.className}"><span class="status-pill-dot"></span> ${sm.shortLabel}</span>
+                            <button type="button" class="alert-expand-btn" aria-expanded="${expanded}" onclick="toggleAlertExpanded('${pk}')"><i class="fa-solid fa-chevron-${expanded ? 'up' : 'down'}"></i></button>
+                        </div>
+                    </div>
+                    ${bodyHtml}
+                </div>`;
+            }).join('');
+
+            renderPagination(FILTERED.length);
+        }
+
+        function apSetPage(p) { AP_PAGE = p; renderAlerts(); window.scrollTo(0, 0); }
+        window.apSetPage = apSetPage;
+        function renderPagination(total) {
+            const card = document.getElementById("apPaginationCard");
+            const nav = document.getElementById("apPaginationNav");
+            const summary = document.getElementById("apPaginationSummary");
+            if (total === 0) { card.style.display = "none"; return; }
+            card.style.display = "block";
+            const pageCount = Math.max(1, Math.ceil(total / AP_PAGE_SIZE));
+            const page = Math.min(Math.max(AP_PAGE, 1), pageCount);
+            const start = (page - 1) * AP_PAGE_SIZE + 1;
+            const end = Math.min(page * AP_PAGE_SIZE, total);
+            summary.textContent = `${start.toLocaleString()}–${end.toLocaleString()} of ${total.toLocaleString()} alert${total === 1 ? "" : "s"}`;
+            if (pageCount <= 1) { nav.innerHTML = ""; return; }
+            const win = [];
+            if (pageCount <= 5) { for (let i = 1; i <= pageCount; i++) win.push(i); }
+            else {
+                win.push(1);
+                const s = Math.max(2, page - 1), e = Math.min(pageCount - 1, page + 1);
+                if (s > 2) win.push("gap");
+                for (let i = s; i <= e; i++) win.push(i);
+                if (e < pageCount - 1) win.push("gap");
+                win.push(pageCount);
+            }
+            let h = `<button class="pagination-btn" ${page <= 1 ? "disabled" : ""} onclick="apSetPage(${page - 1})"><i class="fa-solid fa-chevron-left"></i></button>`;
+            win.forEach(p => { h += p === "gap" ? `<span class="pagination-gap">…</span>` : `<button class="pagination-btn${p === page ? " active" : ""}" onclick="apSetPage(${p})">${p}</button>`; });
+            h += `<button class="pagination-btn" ${page >= pageCount ? "disabled" : ""} onclick="apSetPage(${page + 1})"><i class="fa-solid fa-chevron-right"></i></button>`;
+            nav.innerHTML = h;
+        }
+
+        function updateStats() {
+            const list = ALL_ALERTS || [];
+            const active = list.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) !== STATUS.RESOLVED);
+            const critical = active.filter(a => Number(getAlertValue(a, ALERT_FIELDS.type)) === TYPE_AMBULANCE).length;
+            const warning = active.filter(a => { const t = Number(getAlertValue(a, ALERT_FIELDS.type)); return t === TYPE_DOCTOR_VISIT || t === TYPE_NOTE; }).length;
+            const newAlerts = active.filter(a => Number(getAlertValue(a, ALERT_FIELDS.status)) === STATUS.NEW).length;
+            const creditAlerts = active.filter(a => isAlertCreditPatient(a)).length;
+            document.getElementById("countCritical").innerText = critical;
+            document.getElementById("countWarning").innerText = warning;
+            document.getElementById("countNew").innerText = newAlerts;
+            document.getElementById("countCredit").innerText = creditAlerts;
+        }
+
+        // ── Clinical Review drawer ─────────────────────────────────────
+        function openDrawer(id) {
+            const alert = ALL_ALERTS.find(a => getAlertRecordId(a) === id);
+            if (!alert) return;
+            CURRENT_ALERT_ID = id;
+            REVIEW_PATIENT_OPEN = false;
+            REVIEW_PATIENT_HTML = null;
+            document.getElementById("reviewPatientDetail").style.display = "none";
+            document.getElementById("reviewPatientChevron").className = "fa-solid fa-chevron-down";
+            document.getElementById("reviewPatientToggle").setAttribute("aria-expanded", "false");
+            document.getElementById("drawerError").style.display = "none";
+
+            const name = getAlertPatientName(alert) || "Unknown Patient";
+            document.getElementById("drawerPatientName").innerText = name;
+            document.getElementById("patientInitials").innerText = (name.split(' ').map(n => n[0]).join('').substring(0, 2) || 'NA').toUpperCase();
+            document.getElementById("drawerAlertId").innerText = `#${getAlertDisplayId(alert)}`;
+            document.getElementById("drawerTriggerMsg").innerText = getAlertValue(alert, ALERT_FIELDS.message) || "No message provided.";
+            document.getElementById("doctorComment").value = getAlertValue(alert, ALERT_FIELDS.doctorComment) || "";
+            setSelectVal("editStatus", String(getAlertValue(alert, ALERT_FIELDS.status) || STATUS.NEW));
+
+            document.getElementById("drawerOverlay").classList.add("is-open");
+            document.getElementById("alertDrawer").classList.add("open");
+        }
+        window.openDrawer = openDrawer;
+
+        function closeDrawer() {
+            document.getElementById("alertDrawer").classList.remove("open");
+            document.getElementById("drawerOverlay").classList.remove("is-open");
+            CURRENT_ALERT_ID = null;
+        }
+        window.closeDrawer = closeDrawer;
+
+        async function toggleReviewPatient() {
+            REVIEW_PATIENT_OPEN = !REVIEW_PATIENT_OPEN;
+            const panel = document.getElementById("reviewPatientDetail");
+            const chev = document.getElementById("reviewPatientChevron");
+            const toggle = document.getElementById("reviewPatientToggle");
+            chev.className = `fa-solid fa-chevron-${REVIEW_PATIENT_OPEN ? 'up' : 'down'}`;
+            toggle.setAttribute("aria-expanded", REVIEW_PATIENT_OPEN ? "true" : "false");
+            panel.style.display = REVIEW_PATIENT_OPEN ? "block" : "none";
+            if (!REVIEW_PATIENT_OPEN) return;
+
+            if (typeof REVIEW_PATIENT_HTML === "string") { panel.innerHTML = REVIEW_PATIENT_HTML; panel.classList.remove("muted"); return; }
+            const alert = ALL_ALERTS.find(a => getAlertRecordId(a) === CURRENT_ALERT_ID);
+            if (!alert) return;
+            const pid = getAlertPatientId(alert);
+            if (!pid) { panel.classList.add("muted"); panel.textContent = "No patient reference for this alert."; return; }
+            panel.classList.add("muted");
+            panel.textContent = "Loading patient details…";
+            REVIEW_PATIENT_HTML = 'loading';
+            try {
+                const html = await buildPatientDetailHtml(pid, isAlertCreditPatient(alert), getAlertPatientRegion(alert) || 'cairo');
+                REVIEW_PATIENT_HTML = html;
+                if (REVIEW_PATIENT_OPEN) { panel.classList.remove("muted"); panel.innerHTML = html; }
+            } catch (e) {
+                console.error("Review patient fetch error:", e);
+                REVIEW_PATIENT_HTML = 'error';
+                if (REVIEW_PATIENT_OPEN) { panel.classList.add("muted"); panel.textContent = "Couldn't load patient details."; }
+            }
+        }
+        window.toggleReviewPatient = toggleReviewPatient;
+
+        // Builds the credit/cash patient-detail section HTML (session-cached per id).
+        function buildPatientDetailHtml(id, isCredit, region) {
+            const cleanId = (id || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (PATIENT_DETAIL_HTML_CACHE.has(cleanId)) return PATIENT_DETAIL_HTML_CACHE.get(cleanId);
+            const run = (async () => {
+                const regionKey = region === 'alex' ? 'alex' : 'cairo';
+                const ambEntity = AMB_ENTITIES[regionKey];
+                let patient = null;
+                let isAmbulance = !!isCredit;
+                if (!isAmbulance) {
+                    try {
+                        patient = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", cleanId, "?$select=ipd_patientname,ipd_patientid,ipd_patientcode,ipd_age,ipd_gender,ipd_phonenumber,ipd_address,ipd_patientbu");
+                    } catch (e) { isAmbulance = true; }
+                }
+                if (isAmbulance) {
+                    const sel = "?$select=vrt_patientenname,vrt_patientarname,vrt_patientcode,vrt_genderenname,vrt_patientphone,vrt_arrivaldatetime,vrt_dateofbirth,vrt_amountdue,vrt_amountpaid,vrt_balanceamount,vrt_wallet,vrt_invoicecode,vrt_dischargedate,vrt_nationalityenname,vrt_mainspecialityenname,vrt_externalprimarykey";
+                    try { patient = await parent.Xrm.WebApi.retrieveRecord(ambEntity.logical, cleanId, sel); }
+                    catch (e) {
+                        const otherKey = regionKey === 'cairo' ? 'alex' : 'cairo';
+                        try { patient = await parent.Xrm.WebApi.retrieveRecord(AMB_ENTITIES[otherKey].logical, cleanId, sel); }
+                        catch (e2) { throw new Error("Patient not found in IPD or Credit (Ambulance) records."); }
+                    }
+                }
+                let visit = null;
+                if (!isAmbulance) {
+                    try {
+                        const visits = await parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visit", `?$filter=_ipd_patient_value eq ${cleanId}&$orderby=createdon desc&$top=1&$select=ipd_patientcode,ipd_visitbu,ipd_visitid,ipd_bedname,ipd_doctorname,ipd_visitclassification,ipd_effectiveclass,ipd_actualclass,ipd_examinationdate,ipd_accommodationstartdate,ipd_accommodationenddate`);
+                        visit = (visits.entities || [])[0] || null;
+                    } catch (e) { console.warn("Latest visit lookup failed:", e); }
+                }
+
+                if (isAmbulance) {
+                    let ageDisplay = 'N/A';
+                    if (patient.vrt_dateofbirth) ageDisplay = Math.floor((Date.now() - new Date(patient.vrt_dateofbirth)) / 31557600000) + " yrs";
+                    return `
+                        <div class="info-section-card" style="background:var(--green-100); border-color:var(--green-200);">
+                            <div class="info-section-title" style="color:var(--green-600);"><i class="fa-solid fa-id-card"></i>Patient Identity</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Patient Code</label><div class="value">${esc(patient.vrt_patientcode || 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Age / Gender</label><div class="value">${esc(ageDisplay)} / ${esc(patient.vrt_genderenname || 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Phone</label><div class="value">${esc(patient.vrt_patientphone || 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Nationality</label><div class="value">${esc(patient.vrt_nationalityenname || 'N/A')}</div></div>
+                            </div>
+                        </div>
+                        <div class="info-section-card" style="background:#f0fdf4; border-color:#bbf7d0;">
+                            <div class="info-section-title" style="color:#166534;"><i class="fa-solid fa-wallet"></i>Financial Summary</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Amount Due</label><div class="value">${esc(patient.vrt_amountdue ?? 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Amount Paid</label><div class="value" style="color:green;">${esc(patient.vrt_amountpaid ?? 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Balance</label><div class="value" style="color:red;">${esc(patient.vrt_balanceamount ?? 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Wallet</label><div class="value">${esc(patient.vrt_wallet ?? 'N/A')}</div></div>
+                            </div>
+                        </div>
+                        <div class="info-section-card" style="background:#f8fafc; border-color:#e2e8f0;">
+                            <div class="info-section-title" style="color:#475569;"><i class="fa-solid fa-truck-medical"></i>Visit Details</div>
+                            <div class="patient-info-grid">
+                                <div class="patient-info-item"><label>Invoice Code</label><div class="value">${esc(patient.vrt_invoicecode || 'N/A')}</div></div>
+                                <div class="patient-info-item"><label>Arrival</label><div class="value">${esc(fmtDateTime(patient.vrt_arrivaldatetime))}</div></div>
+                                <div class="patient-info-item"><label>Discharge</label><div class="value">${esc(fmtDateTime(patient.vrt_dischargedate))}</div></div>
+                                <div class="patient-info-item"><label>Main Specialty</label><div class="value">${esc(patient.vrt_mainspecialityenname || 'N/A')}</div></div>
+                            </div>
+                        </div>`;
+                }
+                const pCode = patient.ipd_patientcode || (visit && visit.ipd_patientcode) || "";
+                return `
+                    <div class="info-section-card" style="background:var(--gold-100); border-color:var(--gold-200);">
+                        <div class="info-section-title" style="color:var(--gold-600);"><i class="fa-solid fa-id-card"></i>Patient Identity</div>
+                        <div class="patient-info-grid">
+                            <div class="patient-info-item"><label>Patient Code</label><div class="value">${esc(pCode || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Age / Gender</label><div class="value">${esc(patient.ipd_age || 'N/A')} years / ${esc(patient.ipd_gender || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Phone</label><div class="value">${esc(patient.ipd_phonenumber || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Patient BU</label><div class="value">${esc(patient.ipd_patientbu || 'N/A')}</div></div>
+                            <div class="patient-info-item span-2"><label>Address</label><div class="value">${esc(patient.ipd_address || 'N/A')}</div></div>
+                        </div>
+                    </div>
+                    <div class="info-section-card" style="background:#f8fafc; border-color:#e2e8f0;">
+                        <div class="info-section-title" style="color:#475569;"><i class="fa-solid fa-hospital"></i>Visit Details</div>
+                        <div class="patient-info-grid">
+                            <div class="patient-info-item span-2"><label>Latest Visit</label><div class="value">${esc(visit ? (visit.ipd_visitbu || visit.ipd_visitid || 'N/A') : 'No visit linked')}</div></div>
+                            <div class="patient-info-item"><label>Visit Class</label><div class="value">${esc((visit && visit.ipd_visitclassification) || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Effective Class</label><div class="value">${esc((visit && visit.ipd_effectiveclass) || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Actual Class</label><div class="value">${esc((visit && visit.ipd_actualclass) || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Bed</label><div class="value">${esc((visit && visit.ipd_bedname) || 'N/A')}</div></div>
+                        </div>
+                    </div>
+                    <div class="info-section-card" style="background:#fffbeb; border-color:#fde68a;">
+                        <div class="info-section-title" style="color:#b45309;"><i class="fa-solid fa-calendar-check"></i>Care Team &amp; Timeline</div>
+                        <div class="patient-info-grid">
+                            <div class="patient-info-item span-2"><label>Doctor</label><div class="value">${esc((visit && visit.ipd_doctorname) || 'N/A')}</div></div>
+                            <div class="patient-info-item"><label>Examination</label><div class="value">${esc(fmtDateTime(visit && visit.ipd_examinationdate))}</div></div>
+                            <div class="patient-info-item"><label>Admission</label><div class="value">${esc(fmtDateTime(visit && visit.ipd_accommodationstartdate))}</div></div>
+                            <div class="patient-info-item span-2"><label>Discharge</label><div class="value">${esc(fmtDateTime(visit && visit.ipd_accommodationenddate))}</div></div>
+                        </div>
+                    </div>`;
+            })();
+            PATIENT_DETAIL_HTML_CACHE.set(cleanId, run);
+            run.catch(() => PATIENT_DETAIL_HTML_CACHE.delete(cleanId));
+            return run;
+        }
+
+        async function saveAlertDetails() {
+            if (!CURRENT_ALERT_ID) return;
+            const comment = document.getElementById("doctorComment").value;
+            const status = parseInt(document.getElementById("editStatus").value, 10);
+            const errEl = document.getElementById("drawerError");
+            errEl.style.display = "none";
+            const btn = document.getElementById("saveAlertBtn");
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Saving…`;
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Updating Clinical Form...");
+                await parent.Xrm.WebApi.updateRecord(ALERT_TABLE, CURRENT_ALERT_ID, { hc_doctorscomment: comment, hc_alertstatus: status });
+                parent.Xrm.Utility.closeProgressIndicator();
+                showToast("Changes saved.", "success");
+                closeDrawer();
+                loadAlerts();
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Save Error:", e);
+                errEl.textContent = e.message || String(e);
+                errEl.style.display = "block";
+                showToast("Save failed: " + (e.message || e), "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-check"></i> Save Changes`;
+            }
+        }
+        window.saveAlertDetails = saveAlertDetails;
+
+        async function updateQuickStatus(id, status, action) {
+            if (BUSY_IDS.has(id)) return;   // re-entrancy guard (fast double-click / two buttons)
+            BUSY_IDS.add(id);
+            renderAlerts();
+            try {
+                await parent.Xrm.WebApi.updateRecord(ALERT_TABLE, id, { hc_alertstatus: status });
+                await loadAlerts();
+            } catch (e) {
+                console.error("Status Update Failed:", e);
+                showToast("Status Update Failed: " + (e.message || e), "error");
+            } finally {
+                BUSY_IDS.delete(id);
+                renderAlerts();
+            }
+        }
+        window.updateQuickStatus = updateQuickStatus;
+
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            initCustomDropdown("typeFilter", [
+                { value: "all", text: "Every Service Type" },
+                { value: "122990001", text: "Ambulance" }, { value: "122990000", text: "Doctor Visit" }, { value: "122990002", text: "Note" }
+            ], "Every Service Type");
+            setSelectVal("typeFilter", "all");
+            initCustomDropdown("patientTypeFilter", [
+                { value: "all", text: "Cash & Credit" }, { value: "cash", text: "Cash Patients" }, { value: "credit", text: "Credit Patients" }
+            ], "Cash & Credit");
+            setSelectVal("patientTypeFilter", "all");
+            initCustomDropdown("statusFilter", [
+                { value: "all", text: "Every Alert Status" },
+                { value: "122990000", text: "New / Unacknowledged" }, { value: "122990001", text: "Action Required" }, { value: "122990002", text: "Resolved / Closed" }
+            ], "Every Alert Status");
+            setSelectVal("statusFilter", "all");
+            initCustomDropdown("editStatus", [
+                { value: "122990000", text: "New / Unacknowledged" }, { value: "122990001", text: "Action Required / In-Progress" }, { value: "122990002", text: "Resolved / Closed" }
+            ], "New / Unacknowledged");
+            setSelectVal("editStatus", "122990000");
+
+            ["typeFilter", "patientTypeFilter", "statusFilter"].forEach(id => {
+                document.getElementById(id).addEventListener("change", applyFilters);
+            });
+            loadAlerts();
+        });
+
+        // ── custom dropdown engine ─────────────────────────────────────
+        const CUSTOM_SELECT_DATA = {};
+        function initCustomDropdown(id, options, placeholder) {
+            CUSTOM_SELECT_DATA[id] = { options: options, placeholder: placeholder, selectedValue: "" };
+            rebuildCustomOptions(id, options);
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = placeholder;
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) hiddenInput.value = "";
+        }
+        function rebuildCustomOptions(id, options) {
+            const list = document.getElementById(`cs_opts_${id}`);
+            if (!list) return;
+            const selectedVal = CUSTOM_SELECT_DATA[id] && CUSTOM_SELECT_DATA[id].selectedValue;
+            list.innerHTML = options.length === 0
+                ? `<div class="custom-option no-results">No results found</div>`
+                : options.map(opt => `<div class="custom-option${opt.value === selectedVal ? ' selected' : ''}" data-val="${opt.value}" data-text="${opt.text.replace(/"/g, '&quot;')}">${opt.text.replace(/"/g, '&quot;')}</div>`).join('');
+            if (!list.dataset.delegated) {
+                list.dataset.delegated = "true";
+                list.addEventListener("click", (e) => {
+                    const optDiv = e.target.closest(".custom-option");
+                    if (!optDiv || optDiv.classList.contains("no-results")) return;
+                    selectCustomOption(id, optDiv.getAttribute("data-val") || "", optDiv.getAttribute("data-text") || "");
+                });
+            }
+        }
+        function selectCustomOption(id, value, text) {
+            if (CUSTOM_SELECT_DATA[id]) CUSTOM_SELECT_DATA[id].selectedValue = value;
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) { hiddenInput.value = value; hiddenInput.dispatchEvent(new Event("change")); }
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = text;
+            closeCustomDropdown(id);
+        }
+        function toggleCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (!container || container.classList.contains("is-disabled")) return;
+            const isActive = container.classList.contains("active");
+            closeAllCustomDropdowns();
+            if (!isActive) container.classList.add("active");
+        }
+        window.toggleCustomDropdown = toggleCustomDropdown;
+        function closeCustomDropdown(id) { const c = document.getElementById(`cs_${id}`); if (c) c.classList.remove("active"); }
+        function closeAllCustomDropdowns() { document.querySelectorAll(".custom-select-container").forEach(el => el.classList.remove("active")); }
+        document.addEventListener("click", (e) => { if (!e.target.closest(".custom-select-container")) closeAllCustomDropdowns(); });
+        function setSelectVal(id, val) {
+            const hiddenInput = document.getElementById(id);
+            if (!hiddenInput) return;
+            const cleanedVal = (val || "").toString();
+            hiddenInput.value = cleanedVal;
+            if (CUSTOM_SELECT_DATA[id]) {
+                CUSTOM_SELECT_DATA[id].selectedValue = cleanedVal;
+                const matchedOpt = CUSTOM_SELECT_DATA[id].options.find(o => o.value.toString() === cleanedVal);
+                const text = matchedOpt ? matchedOpt.text : (CUSTOM_SELECT_DATA[id].placeholder || "—");
+                const valSpan = document.getElementById(`cs_val_${id}`);
+                if (valSpan) valSpan.textContent = text;
+                rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id].options);
+            }
+        }
+    </script>
+</body>
+
+</html>

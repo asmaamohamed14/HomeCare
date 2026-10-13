@@ -1,0 +1,1816 @@
+/*
+ * Shared theme for the HomeCare code app — ported (almost verbatim) from the
+ * Dynamics 365 web resources' inline <style> blocks. Gold/green palette, cards,
+ * tables, forms, buttons, badges, the custom searchable dropdown, skeleton
+ * shimmer rows, and the mobile/tablet responsive rules are shared by every page.
+ */
+
+/* Self-hosted fonts (files in public/fonts). Previously loaded from Google
+   Fonts, which Edge's tracking prevention can block while Chrome allows it —
+   the app then fell back to different system fonts in each browser, so the same
+   layout rendered at visibly different sizes. Bundling them removes that
+   external dependency and keeps rendering identical everywhere. Outfit and
+   Inter are variable fonts (one file covers the whole 400–800 weight range). */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/outfit-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/jbmono-latin.woff2') format('woff2');
+}
+
+:root {
+  /* Gold Palette (retuned to the Andalusia Pulse design-system spec's gold
+     values — same token names HomeCare already uses everywhere, updated
+     hex values only) */
+  --gold-600: #2B160A;
+  --gold-500: #A5845B;
+  /* Main */
+  --gold-400: #F0C893;
+  --gold-300: #DFC6A9;
+  --gold-200: #E6DBCD;
+  --gold-100: #F8E5CA;
+  --gold-50: #FBF8F5;
+
+  /* Green Palette */
+  --green-600: #2E372D;
+  --green-500: #49604C;
+  /* Main */
+  --green-400: #A3B189;
+  --green-300: #A4A996;
+  --green-200: #D0DECE;
+  --green-100: #F6F7F0;
+
+  --primary: var(--gold-500);
+  --primary-dark: var(--gold-600);
+  --primary-light: var(--gold-50);
+  --secondary: var(--green-500);
+  --accent: var(--gold-400);
+  --bg: #F7F4EE;
+  --card-bg: #ffffff;
+  --text-main: #211C1E;
+  --text-muted: #7A6F66;
+  --border: #E8E0D3;
+  --border-hover: #D8CBB4;
+  --surface-hover: #FBF8F2;
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(33, 28, 30, 0.06);
+  --shadow-md: 0 4px 12px rgba(33, 28, 30, 0.07);
+  --shadow-lg: 0 12px 32px rgba(33, 28, 30, 0.12);
+  --shadow-gold: 0 6px 20px rgba(165, 132, 91, 0.22);
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --gold-gradient: linear-gradient(135deg, #A5845B, #F0C893);
+  --green-gradient: linear-gradient(135deg, #2E372D, #49604C);
+  --grad-card: linear-gradient(180deg, #FFFFFF 0%, #F9F3ED 100%);
+  --alert-red: #B23A3A;
+  --alert-red-light: rgba(178, 58, 58, 0.10);
+  --warning: #92400E;
+  --warning-bg: rgba(201, 138, 30, 0.12);
+  --success: #49604C;
+  /* DS motion: confident ease-out, no bounce/spring/elastic per spec */
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Typography: Outfit for UI/headings, Inter for body, JetBrains Mono for
+     numeric/ID/data display */
+  --sans: 'Outfit', -apple-system, sans-serif;
+  --body: 'Inter', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  /* Mobile app-shell layout tokens (used by the <=900px flex-column shell:
+     fixed header row + scrolling content + fixed bottom-nav row). The bars are
+     real flow items sized to these, so nothing else has to reserve space for
+     them. Safe-area tokens fall back to 0 on devices/browsers without a notch
+     or home indicator. */
+  --header-height: 52px;
+  --bottom-nav-height: 58px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* z-index scale — one place, so layering is intentional rather than a pile of
+     ad-hoc big numbers. */
+  --z-header: 30;
+  --z-bottom-nav: 30;
+  --z-dropdown: 900;
+  --z-drawer-overlay: 1000;
+  --z-drawer: 1001;
+  --z-modal: 2000;
+  --z-toast: 9999;
+}
+
+* {
+  box-sizing: border-box;
+  /* Scoped to the properties that actually get toggled on hover/focus/active
+     across the app (color, background, borders, shadow, transform, opacity)
+     rather than `all` — `all` was also transitioning layout properties
+     (width/height/padding/flex-basis etc.) on every element, which is both
+     a performance cost and the cause of occasional unintended animation
+     when layout shifts (e.g. content reflowing). Elements that need a
+     specific timing/property (sidebar width, drawers, dropdowns) already
+     declare their own `transition` and are unaffected. */
+  transition: background-color .2s var(--ds-ease), border-color .2s var(--ds-ease), box-shadow .2s var(--ds-ease),
+    color .2s var(--ds-ease), transform .2s var(--ds-ease), opacity .2s var(--ds-ease);
+  font-family: var(--body);
+}
+
+html, body {
+  /* `overflow-x: clip`, NOT `hidden`. Setting one axis to `hidden` forces the
+     other to `auto`, which makes <body> a scroll container — and a scrolling
+     <body> breaks `position: sticky` on the mobile top/bottom bars (they end up
+     stuck to the body's scrollport and only appear once you scroll to the very
+     bottom). `clip` blocks the same horizontal overflow without establishing a
+     scroll container, so the bars stay pinned to the real viewport. */
+  overflow-x: clip;
+}
+
+/* Soft, fixed radial-gradient glows in the corners instead of a single flat
+   fill — adds depth to the page without introducing any new colors (both
+   glows are the existing gold/green primaries at low opacity, fading into
+   the same --bg everywhere else). */
+body {
+  background:
+    radial-gradient(circle at 6% -8%, rgba(160, 133, 97, 0.10), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(73, 96, 76, 0.07), transparent 38%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text-main);
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--gold-200);
+  color: var(--text-main);
+}
+
+/* Thin, theme-tinted scrollbar for the app shell's main content area, to
+   match the bespoke scrollbars already used inside drawers/dropdowns
+   instead of the browser's default chunky one. Firefox via `scrollbar-*`,
+   WebKit/Chromium via the pseudo-elements below. */
+.app-main {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-300) transparent;
+}
+.app-main::-webkit-scrollbar {
+  width: 8px;
+}
+.app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+.app-main::-webkit-scrollbar-thumb {
+  background: var(--gold-300);
+  border-radius: 4px;
+}
+.app-main::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-400);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* App shell: fixed sidebar + scrolling main content area */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  margin-left: 240px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  font-family: var(--sans);
+}
+
+/* Outfit for structural UI/labels (per spec: "Outfit for UI, Inter for
+   body") — buttons, labels, badges, table headers, tabs, status pills. */
+.btn, label, .badge, th, .sidebar-link, .sidebar-brand, .pp-nav-tab,
+.status-pill, .status-badge, .form-section-header, .header-title h1 {
+  font-family: var(--sans);
+}
+
+/* Left sidebar navigation, shared by every page. Fixed to the viewport edge
+   on desktop/tablet; becomes an off-canvas drawer below 900px (see media
+   query at the bottom of this block), opened via the mobile top bar's
+   hamburger button. */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 14px;
+  background: var(--card-bg);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  z-index: 41;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width 0.2s var(--ds-ease);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 4px 18px;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--text-main);
+  min-width: 0;
+}
+.sidebar-brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  justify-content: flex-start;
+  min-height: unset;
+}
+.sidebar-link i {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sidebar-link:hover {
+  background: var(--gold-50);
+  color: var(--text-main);
+}
+.sidebar-link:active {
+  transform: scale(0.97);
+}
+.sidebar-link.active {
+  background: var(--gold-gradient);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Distinct from the gold "active page" styling above — this one launches the
+   Andalusia Pulse app-switcher drawer, not an in-app page. */
+.sidebar-link-pulse {
+  background: linear-gradient(165deg, #064642, #023635);
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.sidebar-link-pulse:hover {
+  background: linear-gradient(165deg, #0a5a54, #023635);
+  color: #ffffff;
+}
+
+.sidebar-no-access {
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.sidebar.collapsed .sidebar-no-access {
+  display: none;
+}
+
+/* Collapse-to-icons toggle, in the sidebar header next to the brand
+   (desktop/tablet only — the mobile drawer is already compact and closes
+   after every navigation, so collapsing it too would just be one more thing
+   to manage on a small screen). */
+.sidebar-collapse-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  min-width: 30px;
+  min-height: 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.sidebar-collapse-btn:hover {
+  background: var(--gold-50);
+  color: var(--text-main);
+}
+
+/* Signed-in user footer, pinned to the bottom of the sidebar */
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.sidebar-user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sidebar-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Collapsed state: icon-only rail. Labels, the brand name, and the user's
+   name are hidden; the collapse button and avatar remain as the only
+   affordances, matching the icon-only language already used for the mobile
+   nav before this session's sidebar redesign. */
+.sidebar.collapsed {
+  width: 72px;
+}
+.sidebar.collapsed .sidebar-brand,
+.sidebar.collapsed .sidebar-link span,
+.sidebar.collapsed .sidebar-user-name {
+  display: none;
+}
+.sidebar.collapsed .sidebar-header {
+  justify-content: center;
+}
+.sidebar.collapsed .sidebar-nav {
+  gap: 10px;
+}
+.sidebar.collapsed .sidebar-link {
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  align-self: center;
+}
+.sidebar.collapsed .sidebar-user {
+  justify-content: center;
+}
+.app-shell:has(.sidebar.collapsed) .app-main {
+  margin-left: 72px;
+}
+
+/* The Pulse shared-nav floating menu button defaults to the bottom-left
+   corner, the same spot as our own sidebar's footer user avatar. Move it
+   to the opposite corner so the two never overlap/intercept clicks. */
+.psn-floating-menu {
+  left: auto;
+  right: 16px;
+}
+
+/* Pulse's default z-index (40) sits just below our own sidebar's (41), so
+   the open drawer painted behind it instead of over it. A nav overlay must
+   sit above all app content when open, so raise it well clear of ours. */
+.psn-root {
+  --psn-z: 1000;
+}
+
+/* Mobile top bar (brand only) — hidden on desktop/tablet, where the
+   sidebar itself is always visible. */
+.mobile-topbar {
+  display: none;
+}
+
+/* Mobile bottom tab bar — replaces the sidebar entirely below 900px (see
+   media query) rather than turning it into an off-canvas drawer, matching
+   the standard mobile-app navigation pattern (tab bar, not a hamburger
+   menu) requested for small screens. */
+.bottom-navbar {
+  display: none;
+}
+.bottom-nav-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  padding: 6px 2px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  min-height: unset;
+  white-space: nowrap;
+}
+.bottom-nav-link span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.bottom-nav-icon {
+  width: 34px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 16px;
+  transition: background-color .2s var(--ds-ease), color .2s var(--ds-ease);
+}
+.bottom-nav-link.active {
+  color: var(--primary-dark);
+}
+.bottom-nav-link.active .bottom-nav-icon {
+  background: var(--gold-100);
+  color: var(--primary-dark);
+}
+.bottom-nav-link:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 900px) {
+  /* ─────────────────────────────────────────────────────────────────────────
+     MOBILE APP SHELL — `.app-shell` is one `position: fixed` box whose height
+     is `var(--vh)`, published from `window.outerHeight` by App.tsx. Inside the
+     player the app is IFRAMED and the iframe is sized TALLER than the visible
+     area; `innerHeight` / `clientHeight` / `visualViewport.height` all report
+     that oversized height and `svh`/`dvh`/`lvh` resolve to 0 — `outerHeight`
+     was the only value reporting the real visible height. Fallback `100vh`.
+
+     Flex column: `.app-main` (flex: 1 — the scroller; its first child is the
+     brand bar, so the header shows on launch and scrolls away after) + the tab
+     bar (flex: 0 0 auto). Both on screen from first paint; only the header
+     scrolls. */
+  html, body {
+    height: 100vh;
+    height: var(--vh, 100vh);
+    min-height: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  #root {
+    height: 100vh;
+    height: var(--vh, 100vh);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .app-shell {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: var(--vh, 100vh);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Sidebar is desktop/tablet-only — the bottom tab bar takes over on mobile. */
+  .sidebar {
+    display: none;
+  }
+
+  /* The scroll container — first child is the brand bar (scrolls away). */
+  .app-shell .app-main {
+    flex: 1 1 0%;
+    order: 1;
+    margin-left: 0;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    /* Bottom padding (24px, not 16px) — the last thing on a scrolled-to-the-
+       end page is often a save/discard action row like
+       NursingHandoverPortal's .bottom-actions-card, and 16px left its
+       border/shadow reading as touching the bottom nav bar right below it
+       with no breathing room. */
+    padding: 0 max(12px, var(--safe-right)) 24px max(12px, var(--safe-left));
+  }
+  .app-shell:has(.sidebar.collapsed) .app-main {
+    margin-left: 0;
+  }
+
+  /* Brand bar — plain in-flow block, first child of `.app-main`; scrolls away.
+     Negative side/top margins pull it flush past `.app-main`'s side padding. */
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--header-height);
+    margin: 0 calc(-1 * max(12px, var(--safe-right))) 12px calc(-1 * max(12px, var(--safe-left)));
+    padding: 8px 16px;
+    padding-top: max(10px, var(--safe-top));
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-topbar-pulse-btn {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(165deg, #064642, #023635);
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  /* Fixed bottom tab bar — last flex row, never shrinks. */
+  .bottom-navbar {
+    flex: 0 0 auto;
+    order: 2;
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: var(--bottom-nav-height);
+    padding: 4px 4px;
+    padding-bottom: max(4px, var(--safe-bottom));
+    padding-left: max(4px, var(--safe-left));
+    padding-right: max(4px, var(--safe-right));
+    background: #fff;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(33, 28, 30, 0.07);
+    z-index: var(--z-bottom-nav);
+  }
+
+  /* Tab item: icon over label, evenly distributed, no wrap, no overflow. */
+  .bottom-nav-link {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: clamp(9px, 2.6vw, 11px);
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bottom-nav-link span:last-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bottom-nav-icon {
+    width: 40px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-size: 17px;
+    transition: background-color .18s var(--ds-ease), color .18s var(--ds-ease);
+  }
+  .bottom-nav-link.active {
+    color: var(--primary-dark);
+  }
+  .bottom-nav-link.active .bottom-nav-icon {
+    background: var(--gold-100);
+    color: var(--primary-dark);
+  }
+  .bottom-nav-link:active {
+    transform: none;
+  }
+  .bottom-nav-link:active .bottom-nav-icon {
+    transform: scale(0.92);
+  }
+}
+
+/* Header */
+.header {
+  background: var(--gold-gradient);
+  padding: 30px 40px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Wrap by default: on a wide screen everything still fits on one row and
+     nothing wraps, but when the content column is narrow (e.g. the sidebar is
+     still shown, or inside the Power Apps player) the right-hand group drops
+     below the title instead of overflowing off the edge. */
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-lg);
+  color: white;
+  gap: 24px;
+}
+
+.header-title {
+  flex-shrink: 0;
+}
+
+.header-title h1 {
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-wrapper {
+  position: relative;
+  flex-grow: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: color .16s var(--ds-ease);
+}
+
+/* The `--on-dark` name is a holdover from an earlier design where this icon sat
+   directly on the header's gold background — it actually sits inside the white
+   search input itself (the input's left padding makes room for it there), so a
+   near-white color made it nearly invisible against that white field. Uses the
+   brand gold instead, both for real contrast and a bit more polish than plain
+   muted gray. */
+.search-icon--on-dark {
+  color: var(--primary);
+}
+
+/* Content Sections */
+.content-card {
+  background: var(--grad-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: box-shadow 0.2s var(--ds-ease), border-color 0.2s var(--ds-ease);
+  animation: contentFadeIn 0.4s var(--ds-ease);
+}
+
+.content-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-400);
+}
+
+.content-card-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content-card-toolbar .result-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Shared empty/error-row icon for table-based pages (Doctor Follow-ups,
+   Patient Portal, Nursing Handover) — keeps every "no records" row using
+   the same icon treatment instead of each page repeating its own inline
+   style object. */
+.table-empty-icon {
+  font-size: 24px;
+  opacity: 0.3;
+  margin-bottom: 12px;
+}
+
+/* Shared client-side pagination bar (see components/Pagination.tsx) — one
+   identical treatment everywhere: it's always the last child of a card
+   (.content-card, or the .pp-sg-card panels in the patient detail view;
+   Vitals/Alerts/Credit wrap their standalone bar in a .content-card too), so
+   it reads as a flush footer with a single hairline above it — summary text
+   on the left, page controls on the right. */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 24px;
+  background: transparent;
+  border-top: 1px solid var(--border);
+}
+/* A .content-card that exists only to hold a standalone pagination bar (Alerts,
+   Vitals, Services) — same left-count / right-pager layout as the in-card table
+   pagination on the other pages; just drop the stray top hairline and the
+   card's hover-highlight since it's really only a toolbar. */
+.content-card.pagination-card {
+  margin-top: 14px;
+}
+.content-card.pagination-card > .pagination {
+  border-top: none;
+}
+.content-card.pagination-card:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.pagination-summary {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.pagination-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pagination-nav::-webkit-scrollbar {
+  display: none;
+}
+.pagination-btn {
+  flex: 0 0 auto;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s var(--ds-ease), border-color .15s var(--ds-ease), color .15s var(--ds-ease);
+}
+.pagination-btn:hover:not(:disabled):not(.active) {
+  background: var(--gold-50);
+  border-color: var(--gold-300);
+}
+.pagination-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.pagination-btn.active {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+}
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pagination-gap {
+  padding: 0 2px;
+  color: var(--text-muted);
+  font-weight: 700;
+  user-select: none;
+}
+@media (max-width: 480px) {
+  .pagination {
+    padding: 12px 14px;
+    justify-content: center;
+  }
+  .pagination-summary {
+    width: 100%;
+    text-align: center;
+  }
+  .pagination-nav {
+    justify-content: center;
+  }
+  .pagination-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+}
+
+.table-container {
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+/* A wide table's last column sitting flush against the container's right
+   edge reads as cut off/broken, even though the container scrolls
+   (overflow-x: auto above) and the rest is one swipe/scroll away — nothing
+   on screen hints that. A soft fade here doesn't depend on knowing whether
+   there's actually more to scroll (that needs JS); it just turns a hard
+   clip into a deliberate-looking edge either way, and disappears on its own
+   once a row-mode table (mobile cards, ≤900px — see that breakpoint) takes
+   over and there's no horizontal scrolling left to hint at. */
+.table-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 6px;
+  width: 28px;
+  background: linear-gradient(to left, var(--card-bg), transparent);
+  pointer-events: none;
+}
+.table-container::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.table-container::-webkit-scrollbar-track {
+  background: var(--gold-50);
+}
+.table-container::-webkit-scrollbar-thumb {
+  background: var(--gold-300);
+  border-radius: 3px;
+}
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-400);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th {
+  background: var(--gold-50);
+  text-align: left;
+  /* 24px horizontal (was) compounds fast across a wide table — 6 columns
+     of th+td alone add up to 288px just in padding. On a table already
+     sitting within a few px of the available width (desktop sidebar +
+     several badge/name columns), that was enough margin for ordinary
+     cross-browser text-rendering differences (Chrome vs. Edge, same
+     content) to tip one into needing horizontal scroll where the other
+     didn't. 16px keeps the table readable while buying back real slack. */
+  padding: 13px 16px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--gold-200);
+}
+
+td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--gold-50);
+  font-size: 13px;
+  color: var(--text-main);
+  vertical-align: middle;
+}
+
+tr {
+  cursor: pointer;
+  transition: background .15s;
+}
+
+/* Faint zebra striping for scannability on longer lists — declared before
+   :hover so hover's stronger highlight always wins regardless of row parity. */
+tbody tr:nth-child(even) {
+  background: rgba(160, 133, 97, 0.045);
+}
+
+tr:hover {
+  background: var(--gold-50);
+  box-shadow: inset 4px 0 0 var(--primary);
+}
+tr:last-child td {
+  border-bottom: none;
+}
+
+.skel {
+  height: 13px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f0ebe4 25%, #e6dfd6 50%, #f0ebe4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes contentFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Form Styling */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 32px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.span-2 {
+  grid-column: span 2;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.required-mark {
+  color: var(--alert-red);
+  margin-left: 2px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  font-size: 16px !important;
+  background: #fcfcfc;
+  outline: none;
+  font-family: inherit;
+  -webkit-appearance: none;
+  min-height: 44px;
+}
+textarea {
+  min-height: 88px;
+}
+/* A readonly input's value never has a live typing cursor to protect, so unlike a normal
+   editable input it's always safe to truncate — cleaner than the raw browser-default clipping
+   a long value (e.g. a doctor/patient name) otherwise gets, which just stops mid-character with
+   no "…" to show there's more. */
+input[readonly] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+input[type="date"] {
+  -webkit-appearance: auto !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+/* Dimmed (not just tinted) so a read-only/disabled field is unmistakable at a
+   glance next to an editable one — the gold-50 background alone read too
+   close to a normal/highlighted field. */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--gold-50);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+input:read-only,
+textarea:read-only {
+  background: var(--gold-50);
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+/* Field-level validation errors: a red border on the offending input/select/
+   textarea (or SearchableSelect trigger) plus a small message underneath. */
+input.field-invalid,
+select.field-invalid,
+textarea.field-invalid,
+.custom-select-trigger.field-invalid {
+  border-color: var(--alert-red) !important;
+}
+input.field-invalid:focus,
+select.field-invalid:focus,
+textarea.field-invalid:focus,
+.custom-select-container.active .custom-select-trigger.field-invalid {
+  box-shadow: 0 0 0 4px var(--alert-red-light) !important;
+}
+.field-error-text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--alert-red);
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+/* Buttons & Badges */
+.btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(160, 133, 97, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--gold-50);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color .16s ease, background .16s ease, transform .12s ease;
+  min-width: 40px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-close:hover {
+  color: var(--primary);
+  background: rgba(160, 133, 97, 0.12);
+}
+.btn-close:active {
+  transform: scale(.9);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(70px);
+  background: var(--text-main);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 9999;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.toast.toast-show { transform: translateX(-50%) translateY(0); }
+.toast.toast-success { background: var(--green-600); }
+.toast.toast-error { background: var(--alert-red); }
+
+.badge {
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  letter-spacing: 0.02em;
+}
+
+.badge i {
+  font-size: 9px;
+  opacity: .85;
+}
+
+.badge-doctor {
+  background: #F8E5CA;
+  color: #2D241E;
+}
+
+.badge-patient {
+  background: var(--green-100);
+  color: var(--green-600);
+  border: 1px solid rgba(46, 55, 45, 0.1);
+}
+
+/* Debug Panel (unused by most pages, kept for parity with source web resources) */
+.debug-panel {
+  display: none;
+  background: #0f172a;
+  color: #38bdf8;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  margin-top: 24px;
+  border: 1px solid #1e293b;
+}
+
+/* Version Indicator */
+.version-tag {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #334155;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 600;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE STYLING & CARD LAYOUTS
+═══════════════════════════════════════════════ */
+
+/* Card Layout for details view */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.form-section-card {
+  background: var(--grad-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s var(--ds-ease), border-color 0.2s var(--ds-ease);
+}
+
+.form-section-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-400);
+}
+
+.form-section-header {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.form-section-header i:first-child {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-100);
+  color: var(--primary-dark);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+}
+
+.form-section-fields {
+  display: grid;
+  /* minmax(0, 1fr) — see the ≤768px override below for why plain 1fr isn't enough. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Bottom Actions Save/Exit Bar */
+.bottom-actions-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.bottom-actions-card button {
+  padding-left: 48px;
+  padding-right: 48px;
+  /* Equal padding alone still let the two buttons render at different
+     widths on wide screens, since "Save Handover Records" (plus its icon)
+     is simply longer text than "Discard Changes" — a shared min-width
+     makes both the same size regardless of label length. */
+  min-width: 240px;
+}
+
+/* Laptops / mid-size tablets (1024px) — trim spacing before the full stack. */
+@media (max-width: 1024px) {
+  .app-main {
+    padding: 16px;
+  }
+  .header {
+    padding: 24px 28px;
+  }
+  .form-section-card {
+    padding: 24px;
+  }
+  .form-section-fields {
+    gap: 18px;
+  }
+}
+
+/* Tablet-landscape gap (901px–1024px): the sidebar stays visible down to
+   900px (see the 900px media query below), so this is where the content
+   column is at its narrowest relative to what's asked to fit in the
+   header's single row (title + search bar + action buttons/filter pills).
+   Wrapping the header here — rather than waiting for the 768px full mobile
+   stack, which also collapses tables/forms we don't want to touch yet —
+   keeps the search input and buttons from being squeezed down to an
+   illegibly narrow sliver. Scoped to a min-width floor so none of this
+   leaks into the (already-correct) ≤768px stacked mobile header, where
+   the fixed 240px flex-basis below would read as a *height* once the
+   header switches to flex-direction: column. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    flex-wrap: wrap;
+  }
+  .header-title {
+    flex: 1 1 auto;
+  }
+  .search-wrapper {
+    flex: 1 1 240px;
+    min-width: 240px;
+  }
+  .header-actions {
+    flex-wrap: wrap;
+    flex: 0 1 auto;
+  }
+}
+
+/* Tables switch to stacked mobile cards at 1400px — wider than the 900px
+   the mobile shell (sidebar/bottom-nav) switches at, on purpose. A
+   6-column .records-table plus the still-visible desktop sidebar needs
+   real column-by-column data-driven width (a floor label like "Virtual
+   Floor Home Care", two full staff names, a long Egyptian patient name) —
+   pushing this breakpoint from 900 to 1100px, then capping/wrapping each
+   badge's content, each closed one specific overflow at one specific
+   width, but every real row combines several of these at once and the
+   table needing horizontal scroll (last column cut off, no visible hint)
+   kept resurfacing at yet another common width (1032px iPad Pro, then
+   1280px). Rather than keep chasing individual columns, this now covers
+   every width up to a genuinely spacious desktop monitor; cards need far
+   less width than the sidebar+table combination ever will, so this
+   breakpoint sits well above the shell's. Between 901–1400px this
+   deliberately produces a hybrid: full desktop sidebar nav alongside a
+   stacked mobile-style list — a normal, common tablet/small-laptop
+   pattern, not a bug. */
+@media (max-width: 1400px) {
+  /* Transform data tables carrying .records-table into beautiful Mobile Cards */
+  .records-table,
+  .records-table thead,
+  .records-table tbody,
+  .records-table th,
+  .records-table td,
+  .records-table tr {
+    display: block;
+  }
+  .records-table thead {
+    display: none; /* Hide header row */
+  }
+  .records-table tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin: 10px 12px !important;
+    padding: 4px 16px !important;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .15s var(--ds-ease), border-color .15s var(--ds-ease);
+    /* Some pages (PatientPortal's .pp-cell-patient) bleed a colored header strip to
+       this row's edges via negative margins — without clipping here, any mismatch
+       between that bleed and this row's own padding (which changes again at the
+       480px breakpoint below) leaves a sliver of this white background showing
+       around it instead of the strip reaching the rounded corner cleanly. */
+    overflow: hidden;
+  }
+  .records-table tr:active {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+  }
+  /* Zebra striping (added for the desktop table view) doesn't apply to the
+     mobile card view — each row is already its own bordered card, and some
+     rows (e.g. the credit-patient group header) set their own background via
+     inline style, which this must not fight. */
+  .records-table tbody tr:nth-child(even) {
+    background: var(--card-bg);
+  }
+  /* Every field stacks its label above its value, both left-aligned — the
+     same placement for every row regardless of how long or short the value
+     is. Previously only cells explicitly marked .wrap-cell stacked this way;
+     everything else sat label-left/value-right on one line, which put a
+     short value (an ID, a date) on the opposite side of the card from a long
+     one (a name, a badge) that had wrapped onto its own line below the
+     label — inconsistent from field to field and easy to forget on a new
+     column. A thin divider between fields keeps a card with many rows
+     scannable now that nothing lines up against the right edge to do that
+     job visually. */
+  .records-table td {
+    border-bottom: none;
+    padding: 11px 0;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 6px;
+  }
+  .records-table td + td {
+    border-top: 1px solid var(--border);
+  }
+  .records-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .records-table td.truncate-cell {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden !important;
+  }
+  /* The line-clamp box model above doesn't honor the flex `gap` other cells
+     get their label/value spacing from, so it needs its own. */
+  .records-table td.truncate-cell::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+  /* Reset status message rows */
+  .records-table td[colspan] {
+    display: block;
+    text-align: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .records-table td[colspan]::before {
+    display: none;
+  }
+}
+
+/* Tablets & Mobile (768px) */
+@media (max-width: 768px) {
+  .app-main {
+    padding: 12px;
+  }
+
+  /* Content stays scrollable via touch — only the visible track/thumb is
+     hidden, everywhere (page body, drawers, modals, tables, dropdowns...).
+     Matches the sidebar's existing scrollbar-hiding pattern above; touch
+     scrolling doesn't rely on a visible bar for affordance the way a
+     mouse-driven desktop view does, so keeping one on every panel just
+     adds visual clutter. */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Exception: wide tables that don't collapse into stacked mobile cards
+     (the vitals grid, clinical-history table) rely on horizontal scrolling
+     to reach columns that run off the right edge — with no visible bar
+     there's nothing on screen hinting that a swipe reveals more, so this
+     one container keeps its slim themed scrollbar instead of hiding it. */
+  .table-container {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-300) transparent;
+  }
+  .table-container::-webkit-scrollbar {
+    display: block;
+    height: 6px;
+  }
+
+  .form-section-card {
+    padding: 20px;
+  }
+
+  .form-section-fields {
+    /* minmax(0, 1fr), not plain 1fr — a bare `1fr` track's implicit minimum width is its
+       content's un-shrunk natural size, so a field holding long nowrap text (a long patient/
+       doctor name) could still force this column wider than the screen even with the
+       column count already down to 1, overriding every truncation/ellipsis fix on the field
+       itself since the box never actually got squeezed down to viewport width to begin with. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .form-section-header,
+  .field.span-2 {
+    grid-column: span 1 !important;
+  }
+
+  /* Header component: stack vertically and align */
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    gap: 16px;
+  }
+  .header-title h1 {
+    font-size: 20px;
+  }
+  .header-title p {
+    font-size: 13px;
+  }
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .header-actions .btn {
+    width: 100%;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .badge {
+    font-size: 10.5px;
+    padding: 5px 12px;
+  }
+
+  .bottom-actions-card {
+    flex-direction: column;
+    padding: 18px;
+    gap: 10px;
+  }
+  .bottom-actions-card button {
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Small Phones (480px) */
+@media (max-width: 480px) {
+  .app-main {
+    padding: 8px;
+  }
+  .form-section-card {
+    padding: 16px;
+    border-radius: var(--radius-md);
+  }
+  .form-section-header {
+    font-size: 14px;
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+  .header-title h1 {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .header-title h1 i {
+    font-size: 16px;
+  }
+  .header-title p {
+    font-size: 12px;
+  }
+  .records-table tr {
+    padding: 12px;
+    margin: 10px 0;
+  }
+  .content-card {
+    border-radius: var(--radius-md);
+  }
+  .bottom-actions-card {
+    flex-direction: column;
+    padding: 16px;
+    gap: 10px;
+  }
+  .bottom-actions-card button {
+    width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* iOS safe-area support for notched devices. Only relevant on desktop/tablet
+   now — on mobile, .app-main sits between the (non-fixed, flex-positioned)
+   top bar and bottom nav bar rather than touching the screen edges itself,
+   so those bars carry their own safe-area padding instead (see the 900px
+   block above/below) and .app-main needs none here. */
+@supports (padding: max(0px)) {
+  .app-main {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+  /* Bottom safe-area only applies where .app-main is itself the bottom-most
+     edge of the screen (desktop/tablet) — on mobile that's now the bottom
+     nav bar's job (see its own env(safe-area-inset-bottom) padding above),
+     so .app-main keeps its ordinary breakpoint padding-bottom there instead
+     of this override. */
+  @media (min-width: 901px) {
+    .app-main {
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+  }
+  @media (max-width: 768px) {
+    .app-main {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+  }
+}
+
+
+/* ═══════════════════════════════════════════════
+   CUSTOM SEARCHABLE DROPDOWN
+═══════════════════════════════════════════════ */
+.custom-select-container { position: relative; width: 100%; }
+.custom-select-trigger { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 14px; background: var(--card-bg); color: var(--text-main); cursor: pointer; transition: all .18s; user-select: none; box-sizing: border-box; min-height: 44px; }
+/* min-width: 0 overrides the flex item default of `min-width: auto`, which otherwise refuses to
+   shrink this span below its full unwrapped text width — without it, a long selected value (a
+   long patient name here) overflows/clips raggedly instead of actually truncating with the
+   text-overflow: ellipsis already set below. */
+.custom-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; min-width: 0; text-align: left; margin-right: 8px; }
+.custom-select-trigger:hover { border-color: var(--primary); }
+.custom-select-trigger:active { transform: scale(0.98); }
+.custom-select-container.active .custom-select-trigger { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+.custom-select-trigger i { font-size: 10px; color: var(--text-muted); transition: transform .2s ease; }
+.custom-select-container.active .custom-select-trigger i { transform: rotate(180deg); }
+.custom-select-container.is-disabled { pointer-events: none; opacity: 0.65; }
+.custom-select-container.is-disabled .custom-select-trigger { background: var(--gold-50); color: var(--text-muted); cursor: not-allowed; border-color: var(--border) !important; }
+.custom-select-container.is-disabled .custom-select-trigger i { display: none; }
+.custom-dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 1000; margin-top: 5px; display: none; flex-direction: column; overflow: hidden; animation: selectFadeIn .15s ease; }
+.custom-select-container.active .custom-dropdown-menu { display: flex; }
+.custom-search-wrap { position: relative; padding: 8px; border-bottom: 1px solid var(--border); background: #faf6f0; }
+.custom-select-search { width: 100%; padding: 8px 12px 8px 34px !important; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; outline: none; box-sizing: border-box; background: white; min-height: unset !important; }
+.custom-select-search:focus { border-color: var(--primary); }
+.select-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--text-muted); pointer-events: none; }
+.custom-options-list { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.custom-option { padding: 9px 12px; font-size: 12px; cursor: pointer; transition: background .12s; color: var(--text-main); }
+.custom-option:hover { background: #faf6f0; color: var(--primary); }
+.custom-option.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+.custom-option.no-results { color: var(--text-muted); text-align: center; padding: 14px; cursor: default; }
+@keyframes selectFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 768px) {
+  .custom-option { padding: 12px 14px; font-size: 13px; }
+}
+
+/* ═══════════════════════════════════════════════
+   IN-PAGE DATE / DATE-TIME PICKER
+   Replaces <input type="date"> so the calendar is drawn inside the app instead
+   of by the browser at OS level — the native popup ignores the host iframe and
+   spills outside it on small embedded surfaces. Rendered as a centered dialog
+   (portaled to document.body, not anchored to the field) so it is never clipped
+   by a scrolling ancestor and always fits the viewport at any screen size.
+═══════════════════════════════════════════════ */
+.dtf-container { position: relative; width: 100%; }
+.dtf-trigger { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 14px; background: var(--card-bg); color: var(--text-main); cursor: pointer; transition: border-color .18s var(--ds-ease), box-shadow .18s var(--ds-ease), background .18s var(--ds-ease); user-select: none; box-sizing: border-box; min-height: 44px; }
+.dtf-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; text-align: left; }
+/* A selected date/time gets the brand gold color and extra weight — makes an
+   editable, filled-in field pop rather than reading as plain dark text next
+   to a disabled field's muted gray. */
+.dtf-trigger:not(.is-empty) span {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.dtf-trigger.is-empty span { color: var(--text-muted); }
+.dtf-trigger i { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+.dtf-trigger:hover { border-color: var(--primary); }
+.dtf-trigger.active { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+.dtf-container.is-disabled { pointer-events: none; opacity: 0.65; }
+.dtf-container.is-disabled .dtf-trigger { background: var(--gold-50); color: var(--text-muted); cursor: not-allowed; border-color: var(--border) !important; }
+.dtf-container.is-disabled .dtf-trigger span { color: var(--text-muted); }
+.dtf-container.is-disabled .dtf-trigger i { display: none; }
+
+.dtf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 36, 30, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: pp-modalFadeIn 0.2s var(--ds-ease);
+}
+.dtf-popup {
+  /* Scales to the viewport instead of the field, so it can never overflow the
+     screen on a small phone — and never gets stretched full-width on desktop. */
+  width: min(94vw, 336px);
+  max-height: min(88vh, 480px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--grad-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: pp-modalPopIn 0.25s var(--ds-ease);
+}
+
+.dtf-head { display: flex; align-items: center; gap: 2px; margin-bottom: 8px; }
+.dtf-title { flex: 1; text-align: center; font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dtf-nav { flex-shrink: 0; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font-size: 11px; cursor: pointer; transition: background .12s, color .12s; }
+.dtf-nav:hover { background: var(--gold-50); color: var(--primary); }
+
+.dtf-weekdays, .dtf-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dtf-weekdays { margin-bottom: 4px; }
+.dtf-weekdays span { text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.dtf-day { aspect-ratio: 1 / 1; min-height: 30px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-main); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: background .12s, color .12s; }
+.dtf-day:hover:not(:disabled) { background: var(--gold-50); color: var(--primary); }
+.dtf-day.outside { color: var(--text-muted); opacity: .55; }
+.dtf-day.today { box-shadow: inset 0 0 0 1.5px var(--gold-300); font-weight: 700; }
+.dtf-day.selected { background: var(--gold-gradient); color: white; font-weight: 700; box-shadow: var(--shadow-sm); }
+.dtf-day:disabled { opacity: .3; cursor: not-allowed; }
+
+.dtf-time { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.dtf-time-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.dtf-time-controls { display: flex; align-items: center; gap: 4px; }
+.dtf-spin { display: flex; flex-direction: column; align-items: center; }
+.dtf-time-input {
+  width: 46px;
+  min-height: unset !important;
+  padding: 4px 0 !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fdfaf6;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.dtf-time-input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 3px var(--primary-light); }
+.dtf-colon { font-weight: 700; color: var(--text-muted); }
+.dtf-period { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-left: 4px; }
+.dtf-period-btn { padding: 3px 10px; border: none; background: #fdfaf6; color: var(--text-muted); font-family: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; cursor: pointer; transition: background .12s, color .12s; }
+.dtf-period-btn + .dtf-period-btn { border-top: 1px solid var(--border); }
+.dtf-period-btn:hover { background: var(--gold-50); }
+.dtf-period-btn.selected { background: var(--gold-gradient); color: white; }
+
+.dtf-foot { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.dtf-link { padding: 5px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background .12s, color .12s; }
+.dtf-link:hover { background: var(--gold-50); color: var(--primary); }
+.dtf-link + .dtf-done { margin-left: auto; }
+.dtf-done { padding: 6px 16px; border: none; border-radius: var(--radius-sm); background: var(--gold-gradient); color: white; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-sm); }
+
+@media (max-width: 420px) {
+  .dtf-popup { width: min(96vw, 336px); padding: 12px; }
+  .dtf-day { min-height: 34px; font-size: 12.5px; }
+  .dtf-time { justify-content: center; }
+}
+
+/* ═══════════════════════════════════════════════
+   ACCESSIBILITY / MOTION POLISH
+═══════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, .custom-select-trigger:focus-visible, .dtf-trigger:focus-visible, tr:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}

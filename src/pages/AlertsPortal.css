@@ -1,0 +1,1302 @@
+/*
+ * Page-scoped styles for AlertsPortal — visual patterns that don't already
+ * exist in the shared theme.css (stats grid, alert card feed, priority/patient
+ * badges, the clinical-review drawer and the patient-details drawer). Ported
+ * almost verbatim from "Home Care - AlertsWeb.txt"'s inline <style> block.
+ * Buttons/forms/tables/`.custom-select-*`/`.skel` primitives are reused from
+ * theme.css and are intentionally NOT redefined here.
+ *
+ * Wrapped in @scope(.ap) — page CSS files are loaded globally (not CSS
+ * modules), and several class names here (.drawer, .info-section-card,
+ * .patient-info-grid, .form-group, .empty-state, etc.) also appear in
+ * VitalsPortal.css with different rules. @scope keeps them from leaking
+ * onto sibling pages without having to prefix every selector by hand.
+ */
+
+@scope (.ap) {
+
+/* --- Header stats (clickable quick filters, translucent glass on the gold
+   gradient header — the original look, plus an .active state for whichever
+   filter is currently selected) --- */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.stat-badge {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  min-width: 72px;
+  flex: 0 1 auto;
+  cursor: pointer;
+  font: inherit;
+  color: white;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.stat-badge:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+.stat-badge.active {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.92);
+}
+.stat-badge.active span,
+.stat-badge.active strong {
+  color: var(--primary-dark);
+}
+.stat-badge span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+  font-weight: 600;
+}
+.stat-badge span i {
+  font-size: 9px;
+  opacity: .9;
+}
+.stat-badge strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Controls bar: search + filter dropdowns + refresh --- */
+.ap-notice {
+  background: var(--gold-50);
+  color: var(--gold-600);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--gold-100);
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  height: 48px;
+}
+
+.search-box {
+  /* Both this and each dropdown (.filter-row .custom-select-container, flex: 1 1
+     160px below) grow at the same rate, but the dropdowns start with a 160px
+     head start from their own flex-basis while this had none — so it ended up
+     visibly narrower than each of them despite "growing equally". Growing at
+     2x the rate and starting from a real basis of its own closes that gap and
+     gives the search field the priority it should have as the primary control. */
+  flex: 2 1 240px;
+  position: relative;
+}
+.search-box > i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 14px;
+  z-index: 5;
+}
+.search-box input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+}
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
+  min-width: 30px;
+  min-height: 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.search-clear-btn:hover {
+  background: var(--gold-50);
+  color: var(--text-main);
+}
+
+/* On desktop/tablet the filter wrapper stays transparent to layout so each
+   dropdown is a direct flex item of .controls; on mobile it becomes its own
+   2-column grid — see the mobile media query below. */
+.filter-row {
+  display: contents;
+}
+.filter-row .custom-select-container {
+  flex: 1 1 160px;
+}
+.filter-row .custom-select-trigger {
+  height: 44px;
+  min-width: 160px;
+}
+
+.btn-refresh {
+  background: var(--gold-gradient);
+  color: white;
+  border: none;
+  padding: 0 24px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(160, 133, 97, .28);
+}
+.btn-refresh:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(160, 133, 97, .35);
+}
+.btn-refresh:active {
+  transform: translateY(0) scale(.98);
+  box-shadow: 0 2px 6px rgba(160, 133, 97, .3);
+}
+.btn-refresh[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* One-click reset for when any of the type/patient-type/status dropdowns,
+   quick-filter chips, or search box are narrowing the feed — only rendered
+   when a filter is actually active. */
+.btn-clear-filters {
+  background: white;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  padding: 0 18px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.btn-clear-filters:hover {
+  background: var(--gold-50);
+  color: var(--text-main);
+  border-color: var(--gold-300);
+}
+.btn-clear-filters:active {
+  transform: scale(.97);
+}
+
+/* --- Alert Feed --- */
+@keyframes cardFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.alert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  /* Each row is exactly as tall as its own content and cards never stretch —
+     so a collapsed card next to an expanded one stays its own short height
+     instead of blowing up to fill the row. */
+  grid-auto-rows: min-content;
+  align-items: start;
+  align-content: start;
+  animation: contentFadeIn 0.4s ease-out;
+}
+/* Column count matches the Vitals dashboard grid exactly (3 → 2 → 1). */
+@media (max-width: 1200px) {
+  .alert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .alert-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Collapsible alert card: a single header row by default, expanding to reveal
+   the full timestamp, vital-sign chips, doctor note and actions. */
+.alert-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: box-shadow .18s var(--ds-ease), border-color .18s var(--ds-ease);
+  animation: cardFadeUp .32s var(--ds-ease) both;
+  overflow: hidden;
+  align-self: start;
+}
+.alert-card:hover {
+  box-shadow: var(--shadow-md);
+}
+/* No coloured card border any more — the state is shown by a short colour bar
+   next to the patient name: gold = cash, green = credit. */
+.alert-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.alert-name-bar {
+  flex-shrink: 0;
+  width: 3px;
+  align-self: stretch;
+  min-height: 15px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.alert-card.credit .alert-name-bar {
+  background: var(--secondary);
+}
+.alert-card.resolved .alert-name-bar {
+  background: var(--success);
+}
+.alert-card.resolved {
+  opacity: 0.9;
+  background: #f8faf8;
+}
+
+/* --- Header row (always visible, toggles expand) --- */
+.alert-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.alert-card-head:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+.alert-head-main {
+  min-width: 0;
+  flex: 1;
+}
+.alert-head-main h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.alert-head-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Clinical Review drawer: the patient-name mini card is a toggle that reveals
+   the patient details. The panel is absolutely positioned so it floats *over*
+   the Triggering Message / Doctor's Comment / Priority fields below instead of
+   pushing them down. */
+.review-patient-block {
+  position: relative;
+  z-index: 5;
+}
+.patient-card-mini-toggle {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.review-patient-detail {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-lg);
+  z-index: 30;
+  max-height: 60vh;
+  overflow-y: auto;
+  animation: contentFadeIn .18s var(--ds-ease);
+}
+.review-patient-detail.muted {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+.review-patient-detail .info-section-card {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.review-patient-detail .info-section-card:last-child {
+  margin-bottom: 0;
+}
+.review-patient-detail .info-section-title {
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+.review-patient-detail .patient-info-grid {
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+.review-patient-detail .patient-info-item .value {
+  font-size: 12px;
+}
+.alert-head-sub i {
+  margin-right: 3px;
+  opacity: 0.7;
+  font-size: 9px;
+}
+.alert-head-code {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--gold-50);
+  color: var(--primary-dark);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.alert-head-ago {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--gold-50);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+.alert-head-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.alert-flag-pill {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--alert-red);
+  background: var(--alert-red-light);
+  border: 1px solid #fecdd3;
+  padding: 3px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.alert-expand-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.alert-expand-btn:hover {
+  background: var(--gold-50);
+  color: var(--primary-dark);
+  border-color: var(--gold-300);
+}
+
+/* --- Expanded body --- */
+.alert-card-body {
+  padding: 0 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: contentFadeIn .2s var(--ds-ease);
+}
+.alert-full-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.alert-full-meta i {
+  margin-right: 3px;
+  opacity: 0.7;
+  font-size: 9px;
+}
+
+/* --- Vital-sign chips --- */
+.alert-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Collapsed-card variant: one compact row (up to 6 readings + "+N"), sized so
+   every collapsed card is the same height and nothing clips — mirrors the
+   Vitals dashboard cards. */
+.alert-chip-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding: 0 14px 12px;
+  overflow: hidden;
+}
+.alert-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 1;
+}
+.alert-chip-strip .alert-chip {
+  gap: 3px;
+  padding: 3px 7px;
+  font-size: 10px;
+}
+.alert-chip-label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  font-size: 9.5px;
+}
+.alert-chip-strip .alert-chip-label {
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+}
+.alert-chip-value {
+  font-family: var(--mono);
+  font-weight: 800;
+  color: var(--text-main);
+}
+.alert-chip-strip .alert-chip-value {
+  font-size: 10px;
+}
+.alert-chip-dir {
+  font-size: 8px;
+  color: var(--text-muted);
+}
+.alert-chip-strip .alert-chip-dir {
+  font-size: 7px;
+}
+.alert-chip.more {
+  font-weight: 800;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+.alert-chip.breach {
+  background: var(--alert-red-light);
+  border-color: #fecdd3;
+}
+.alert-chip.breach .alert-chip-label,
+.alert-chip.breach .alert-chip-value,
+.alert-chip.breach .alert-chip-dir {
+  color: var(--alert-red);
+}
+
+/* --- Doctor note --- */
+.alert-note-box {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--secondary);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.alert-note-label {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+.alert-card.shimmer {
+  background: linear-gradient(90deg, var(--card-bg) 25%, var(--gold-50) 50%, var(--card-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  pointer-events: none;
+  /* Matches a collapsed card's header-row height. */
+  height: 72px;
+  cursor: default;
+}
+
+.dimmed {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* --- Card identity row: avatar + name + meta, replacing the old plain
+   text-only header --- */
+.alert-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.alert-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold-100);
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.alert-card.credit .alert-avatar {
+  background: var(--green-100);
+  color: var(--green-600);
+}
+.alert-identity-body {
+  min-width: 0;
+  flex: 1;
+}
+.alert-identity-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0 0 2px 0;
+}
+.alert-meta-dot {
+  opacity: 0.6;
+}
+
+/* --- Vitals-out-of-range box, parsed from the alert message for
+   auto-generated vital-breach alerts --- */
+.alert-vitals-box {
+  background: var(--alert-red-light);
+  border: 1.5px solid #fecdd3;
+  border-left: 4px solid var(--alert-red);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.alert-vitals-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--alert-red);
+  margin-bottom: 6px;
+}
+.alert-vitals-count {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--alert-red);
+  background: white;
+  border: 1px solid #fecdd3;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+.alert-vitals-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--alert-red);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+.alert-vitals-grid {
+  display: grid;
+  /* Fixed 4 columns so the parsed vitals (usually 5–7: SBP/DBP/HR/RR/SpO2,
+     sometimes +RBG/Temp) wrap onto 2 rows instead of one long strip. */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.alert-vital-cell {
+  text-align: center;
+  border-radius: var(--radius-sm);
+  padding: 2px 1px;
+}
+.avc-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 1px;
+}
+/* Readings within normal range read as plain data — only the specific
+   value(s) actually driving the alert (per the same clinical ranges
+   VitalsPortal uses) get the red "breach" treatment, so the eye goes
+   straight to what's actually wrong instead of five red numbers at once. */
+.avc-value {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+.alert-vital-cell.breach {
+  background: rgba(178, 58, 58, 0.08);
+}
+.alert-vital-cell.breach .avc-value {
+  color: var(--alert-red);
+}
+.alert-vital-cell.breach .avc-label {
+  color: var(--alert-red);
+  opacity: 0.85;
+}
+.avc-unit {
+  font-size: 8px;
+  color: var(--text-muted);
+}
+.avc-direction {
+  font-size: 8px;
+  margin-left: 2px;
+  vertical-align: super;
+}
+/* --- Meta row: quiet inline tags for secondary info (service type,
+   cash/credit), instead of pill-shaped badges competing with the status
+   pill for attention. Only the status pill (below) stays a true "pill" —
+   it's the one piece of information that actually needs to pop. --- */
+.alert-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.alert-meta-row.muted {
+  font-weight: 500;
+  margin-top: 1px;
+}
+.alert-meta-row i {
+  margin-right: 3px;
+  opacity: 0.7;
+  font-size: 9px;
+}
+/* At-a-glance recency next to the exact timestamp, without a second
+   standalone "time ago" line duplicating it elsewhere on the card. */
+.alert-relative-time {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--gold-50);
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 10px;
+}
+.alert-meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.alert-meta-tag.tag-credit {
+  color: var(--green-600);
+}
+
+/* Status pill: what needs attention should read at a glance, not just from
+   the resolved-card's border color. */
+.status-pill {
+  padding: 3px 9px 3px 7px;
+  border-radius: 99px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.status-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.status-pill-new { background: #dbeafe; color: #1e40af; }
+.status-pill-action { background: var(--warning-bg); color: var(--warning); }
+.status-pill-resolved { background: var(--green-100); color: var(--green-600); }
+
+/* --- Alert message body --- */
+.alert-body {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--secondary);
+  background: var(--bg);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alert-message-text {
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.doctor-note {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--success);
+  background: #f0fdf4;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  border: 1px solid #dcfce7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.doctor-note strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 2px;
+}
+.alert-card.credit .alert-body {
+  border-left-color: var(--secondary);
+}
+
+/* --- Footer / actions / timestamp --- */
+.alert-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.btn-action {
+  padding: 6px 10px;
+  min-height: 32px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1 1 88px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  background: white;
+  transition: background .16s ease, border-color .16s ease, transform .12s ease, box-shadow .16s ease;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.btn-action i {
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.btn-action:hover {
+  background: var(--gold-50);
+  color: var(--primary-dark);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.btn-action:active {
+  transform: scale(.96);
+}
+.btn-action[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+/* Take Action is the primary call-to-action on an unresolved alert — a
+   confident solid gold fill so it reads as the thing you're most likely to
+   do next, distinct from the neutral "View Patient" and the green "Resolve". */
+.btn-action-primary {
+  /* The shared --gold-gradient's darker stop (#A5845B) dominates at this button's
+     small size, especially next to a similarly-dark drop shadow around it — reads
+     as flat muddy brown rather than a vibrant gold call-to-action. A lighter,
+     tighter-range gradient (both stops from the lighter half of the gold palette)
+     keeps the same hue but stays visibly gold instead of leaning brown. */
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+  color: var(--gold-600);
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(240, 200, 147, .45);
+}
+.btn-action-primary:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 4px 12px rgba(240, 200, 147, .55);
+  transform: translateY(-1px);
+}
+
+/* Resolve is the one "this is done" action on the card — it gets a
+   confident solid-green fill instead of the neutral outline the other
+   footer buttons use, so completing an alert reads as a clear positive
+   action rather than looking the same weight as View Patient/Action. */
+.btn-settle {
+  background: var(--success);
+  color: white;
+  border-color: var(--success);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(73, 96, 76, .22);
+}
+.btn-settle:hover {
+  background: var(--green-600);
+  border-color: var(--green-600);
+  box-shadow: 0 4px 12px rgba(73, 96, 76, .32);
+  transform: translateY(-1px);
+}
+
+/* --- Drawer chrome (shared by the Clinical Review drawer and Patient drawer) --- */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(4px);    backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.drawer-overlay.is-open {
+  display: block;
+  opacity: 1;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -500px;
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  background: white;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+.drawer.open {
+  right: 0;
+}
+
+/* Mobile shell (<=900px): both drawers go full-bleed, pinned on both edges and
+   toggled with a transform so their off-screen state never depends on a pixel
+   width. Height is the DYNAMIC viewport (`100dvh`) so it tracks the visible area
+   as the mobile browser's URL bar slides in/out — with plain `100%`/`100vh` the
+   drawer runs taller than the screen and its footer button sits below the fold.
+   The footer also clears the home-indicator safe area. */
+@media (max-width: 900px) {
+  .drawer,
+  .patient-drawer {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .drawer.open,
+  .patient-drawer.open {
+    right: 0;
+    transform: translateX(0);
+  }
+  .drawer-body,
+  .patient-drawer-body {
+    overflow-x: hidden;
+  }
+  .drawer-footer {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.drawer-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+}
+.drawer-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+}
+.drawer-body {
+  padding: 20px 24px;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.drawer-body::-webkit-scrollbar { width: 6px; }
+.drawer-body::-webkit-scrollbar-track { background: transparent; }
+.drawer-body::-webkit-scrollbar-thumb { background: var(--gold-300); border-radius: 3px; }
+.drawer-footer {
+  padding: 12px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+}
+/* Both footer actions share the width equally, kept compact so the footer
+   doesn't eat the drawer's height. Mobile (<=768px) stacks them full-width via
+   the rule in the responsive section below. */
+.drawer-footer .btn {
+  flex: 1;
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  margin-left: 0;
+}
+
+.patient-card-mini {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.patient-card-mini:hover {
+  transform: scale(1.02);
+  background: var(--primary-light);
+  border-color: var(--gold-300);
+}
+.patient-avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--gold-gradient);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(160, 133, 97, 0.35);
+}
+
+/* --- Empty state --- */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 90px 0;
+  text-align: center;
+  color: var(--text-muted);
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 2px dashed var(--border);
+}
+.empty-state i {
+  font-size: 34px;
+  opacity: .25;
+  margin-bottom: 16px;
+  display: block;
+}
+.empty-state .empty-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.empty-state .empty-msg {
+  font-size: 13px;
+}
+
+/* --- Patient details drawer (wider than the clinical review drawer) --- */
+.patient-drawer {
+  position: fixed;
+  right: -600px;
+  top: 0;
+  width: 600px;
+  max-width: 100%;
+  height: 100vh;
+  background: white;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  transition: right 0.3s ease;
+  z-index: 1001;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.patient-drawer.open {
+  right: 0;
+}
+.patient-drawer-header {
+  background: var(--gold-gradient);
+  color: white;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: var(--shadow-md);
+}
+.patient-drawer-header h2 {
+  font-size: 17px;
+}
+.patient-drawer-header.credit {
+  background: var(--green-gradient);
+}
+.patient-drawer-body {
+  padding: 16px 20px;
+}
+
+.patient-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 10px;
+  margin-top: 8px;
+}
+.patient-info-item {
+  background: var(--bg);
+  padding: 8px 10px;
+  border-radius: 8px;
+  min-width: 0;
+  border: 1px solid transparent;
+  transition: background .16s ease, border-color .16s ease;
+}
+.patient-info-item.span-2 {
+  grid-column: span 2;
+}
+.patient-info-item:hover {
+  background: var(--gold-50);
+  border-color: var(--gold-200);
+}
+.patient-info-item label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 2px;
+  margin-left: 0;
+}
+.patient-info-item .value {
+  font-size: 12.5px;
+  color: var(--text-main);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.info-section-card {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .18s ease;
+}
+.info-section-card:hover {
+  box-shadow: var(--shadow-md);
+}
+.info-section-title {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.info-section-title i:first-child {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-100);
+  color: var(--primary-dark);
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  margin-right: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE STYLING
+═══════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .controls {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .search-box {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  /* .stat-badge's base rule sets min-width:84px for the desktop/tablet row;
+     4 of those plus the 16px gaps (384px total) don't fit in a 375px
+     viewport. A 2x2 grid (rather than a flex row that shrinks/wraps
+     unevenly — 3 badges then 1 alone) keeps all four the same size at any
+     narrow width. */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; gap: 8px; }
+  .stat-badge { min-width: 0; padding: 8px; }
+
+  .controls {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+  .search-box { flex: 1 1 auto; }
+
+  /* Filter dropdowns: tidy 2-column grid instead of 3 full-width stacked rows.
+     The odd one out (status) spans both columns so nothing looks lopsided. */
+  .filter-row {
+    display: grid;
+    /* minmax(0, 1fr), not plain 1fr — a bare 1fr track's automatic minimum
+       is its content's min-content size, so at very narrow widths (~320px)
+       the two side-by-side selects were forcing the row (and .app-main)
+       wider than the viewport instead of actually shrinking to fit. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+  .filter-row .custom-select-container { width: 100%; min-width: 0; }
+  .filter-row .custom-select-container:last-child { grid-column: 1 / -1; }
+  .filter-row .custom-select-trigger { width: 100%; min-width: 0; height: 48px; font-size: 13.5px; }
+
+  .btn-refresh, .btn-clear-filters { width: 100%; justify-content: center; height: 46px; }
+
+  .empty-state { padding: 60px 20px; border-radius: var(--radius-lg); }
+
+  .patient-info-grid { grid-template-columns: 1fr; }
+  .patient-info-item.span-2 { grid-column: span 1; }
+  .patient-drawer-header { padding: 16px; }
+  .patient-drawer-body { padding: 16px; }
+
+  .drawer-header { padding: 20px; }
+  .drawer-body { padding: 20px; }
+  .drawer-footer { flex-direction: column; padding: 20px; }
+  .drawer-footer button { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .stat-badge { padding: 6px; }
+  .stat-badge span { font-size: 9px; }
+  .stat-badge strong { font-size: 14px; }
+
+  .alert-head-main h3 { font-size: 13px; }
+  .alert-body { font-size: 12px; padding: 8px 10px; }
+
+  .filter-row { gap: 8px; }
+  .btn-refresh, .btn-clear-filters { height: 44px; font-size: 13.5px; }
+
+  .drawer-header, .patient-drawer-header { padding: 14px; }
+  .drawer-header h2, .patient-drawer-header h2 { font-size: 17px; }
+  .drawer-body, .drawer-footer { padding: 14px; }
+
+  .info-section-card { padding: 12px; }
+  .patient-info-item { padding: 10px; }
+
+  .empty-state { padding: 48px 16px; font-size: 14px; }
+}
+
+@supports (padding: max(0px)) {
+  .drawer-footer {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+} /* @scope (.ap) */

@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Nursing Shift Handover | Ultimate</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Ultimate Palette — matched to the Patient Portal's warm gold theme */
+            --primary: #A08561;
+            --primary-dark: #28170c;
+            --primary-light: #FBF8F5;
+            --secondary: #49604C;
+            --bg: #F4EFE8;
+            --card-bg: #ffffff;
+            --text-main: #2D241E;
+            --text-muted: #7A6F66;
+            --border: #E8E2D9;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(45, 36, 30, .06), 0 1px 8px rgba(45, 36, 30, .04);
+            --shadow-md: 0 12px 40px rgba(45, 36, 30, .14), 0 4px 8px rgba(45, 36, 30, .06);
+            --gold-gradient: linear-gradient(135deg, #8B6E44 0%, #A88254 40%, #C9A472 70%, #D4AE7A 100%);
+            --alert-red: #ef4444;
+            --alert-red-light: #fee2e2;
+        }
+
+        /* Mount Ultimate Design System to head */
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0;
+        }
+
+        .header {
+            background: var(--gold-gradient);
+            padding: 30px 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            color: white;
+            gap: 24px;
+        }
+
+        .header-title {
+            flex-shrink: 0;
+        }
+
+        .header-title h1 {
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .header-title p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        #search {
+            width: 100%;
+            padding: 10px 14px 10px 40px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            outline: none;
+            background: white;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        #search:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(160, 133, 97, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Content Sections */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #FBF8F5;
+            text-align: left;
+            padding: 13px 24px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            border-bottom: 2px solid #F8E5CA;
+        }
+
+        td {
+            padding: 17px 24px;
+            border-bottom: 1px solid #FBF8F5;
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .content-card {
+            border-radius: 20px;
+        }
+
+        .skel {
+            height: 13px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #f0ebe4 25%, #e6dfd6 50%, #f0ebe4 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        tr {
+            cursor: pointer;
+        }
+
+        tr:hover {
+            background: #FBF8F5;
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+        /* Form Styling */
+        #editView {
+            display: none;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 32px;
+        }
+
+        .form-section-header {
+            grid-column: span 3;
+            padding-bottom: 8px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            margin-top: 24px;
+        }
+
+        .form-section-header:first-child {
+            margin-top: 0;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.span-2 {
+            grid-column: span 2;
+        }
+
+        .field.span-3 {
+            grid-column: span 3;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-left: 4px;
+        }
+
+        .required-mark {
+            color: var(--alert-red);
+            margin-left: 2px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            background: #fdfaf6;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        input:disabled,
+        select:disabled,
+        textarea:disabled {
+            background: #FBF8F5;
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Doctor Orders Box */
+        .doctor-orders {
+            grid-column: span 3;
+            background: #fff7ed;
+            border: 1px solid #ffedd5;
+            border-left: 4px solid #f97316;
+            padding: 24px;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+        }
+
+        .doctor-orders h4 {
+            color: #9a3412;
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Vitals Table Redesign */
+        .vitals-card {
+            grid-column: span 3;
+            margin-top: 24px;
+        }
+
+        .vitals-table {
+            font-size: 12px;
+        }
+
+        .vitals-table th {
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .vitals-table td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .vitals-table input {
+            width: 100%;
+            min-width: 45px;
+            padding: 6px 4px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 11px;
+            border: 1px solid transparent;
+        }
+
+        .vitals-table input:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .alert-input {
+            background: var(--alert-red-light) !important;
+            color: var(--alert-red) !important;
+            border: 1px solid var(--alert-red) !important;
+            font-weight: 700;
+        }
+
+        /* Drawer UI */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+            z-index: 10001;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff5f5;
+        }
+
+        .drawer-body {
+            padding: 32px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .drawer-footer {
+            padding: 24px 32px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-alert-trigger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-alert-trigger:hover {
+            background: #fecaca;
+            transform: translateY(-1px);
+        }
+
+        /* Buttons & Badges */
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(160, 133, 97, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(160, 133, 97, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #FBF8F5;
+        }
+
+        .btn-purple {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .btn-purple:hover {
+            background: #6d28d9;
+        }
+
+        .badge {
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-id {
+            background: #F8E5CA;
+            color: #28170c;
+        }
+
+        .badge-care {
+            background: #F6F7F0;
+            color: #2E372D;
+            border: 1px solid rgba(46, 55, 45, 0.1);
+        }
+
+        .badge-nurse {
+            background: #F8E5CA;
+            color: #28170c;
+            border: 1px solid #efe2ce;
+        }
+
+        .badge-doctor {
+            background: #F6F7F0;
+            color: #2E372D;
+        }
+
+        .badge-alert {
+            background: var(--alert-red-light);
+            color: var(--alert-red);
+        }
+
+        /* Debug Panel */
+        #debugPanel {
+            display: none;
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            font-family: 'Fira Code', monospace;
+            font-size: 12px;
+            margin-top: 24px;
+            border: 1px solid #1e293b;
+        }
+
+        /* Version Indicator */
+        .version-tag {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #334155;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE STYLING (Tablets & Mobile)
+           Tailored specifically for Nursing Shift Handover
+        ═══════════════════════════════════════════════ */
+
+        /* Ensure smooth touch scrolling on mobile */
+        html, body {
+            -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
+        }
+
+        /* Prevent auto-zoom on inputs in iOS Safari */
+        input:not([type="date"]):not([type="datetime-local"]):not([type="time"]), select, textarea {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            border-radius: var(--radius-md, 8px);
+        }
+        input[type="date"], input[type="datetime-local"], input[type="time"] {
+            font-size: 16px !important;
+            -webkit-appearance: auto !important;
+            border-radius: var(--radius-md, 8px);
+        }
+
+        /* Date field card and wrapper styling */
+        /* Date field card styling */
+        .date-card-field {
+            background: #ffffff !important;
+            border: 1px solid var(--border) !important;
+            border-radius: var(--radius-md);
+            padding: 14px 16px 16px 16px !important;
+            box-shadow: var(--shadow-sm);
+            box-sizing: border-box;
+            max-width: 100%;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .custom-select-container.is-disabled {
+            pointer-events: none;
+        }
+        .custom-select-container.is-disabled .custom-select-trigger {
+            background: #FBF8F5;
+            color: var(--text-muted);
+            cursor: not-allowed;
+            border-color: var(--border) !important;
+        }
+
+        /* Touch-friendly target sizing for buttons */
+        button, .btn, .btn-primary, .btn-secondary, .btn-alert-trigger {
+            min-height: 44px;
+            min-width: 44px;
+            touch-action: manipulation;
+        }
+
+        /* Modern styled scrollbar for table containers */
+        .table-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-container::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #FBF8F5;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #D6C4A8;
+            border-radius: 3px;
+        }
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #B8A183;
+        }
+
+        /* Details View Modular Card Layout */
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .form-section-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: #efe2ce;
+        }
+
+        .form-section-header {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-section-fields {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        /* Clinical Access Groups inside grid */
+        .clinical-access-group {
+            grid-column: span 1;
+            background: #FBF8F5;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .clinical-access-group h5 {
+            margin: 0 0 4px 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary);
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .clinical-access-group.span-3 {
+            grid-column: span 3;
+        }
+
+        .extra-device-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        /* Bottom Actions Save/Discard Bar */
+        .bottom-actions-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .bottom-actions-card button {
+            padding-left: 48px;
+            padding-right: 48px;
+        }
+
+        /* Sticky first column in vitals table */
+        .vitals-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .vitals-table th:first-child,
+        .vitals-table td:first-child:not([colspan]) {
+            position: sticky;
+            left: 0;
+            background: #FBF8F5;
+            z-index: 10;
+            border-right: 1.5px solid var(--border);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .vitals-table td:first-child:not([colspan]) {
+            background: #ffffff;
+            font-weight: 600;
+        }
+
+        .vitals-table tr:hover td:first-child:not([colspan]) {
+            background: #FBF8F5 !important;
+        }
+
+        .vitals-table tr:has(.badge-alert) td:first-child:not([colspan]) {
+            background: #fee2e2; /* light red for flagged rows sticky cell */
+        }
+
+        /* Laptops / Mid-size screens (1024px) */
+        @media (max-width: 1024px) {
+            .form-section-fields {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .field.span-3,
+            .clinical-access-group.span-3 {
+                grid-column: span 2 !important;
+            }
+            .extra-device-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Tablets & Mobile (768px) */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-section-card {
+                padding: 20px;
+            }
+
+            .form-section-fields {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .field.span-2,
+            .field.span-3,
+            .clinical-access-group,
+            .clinical-access-group.span-3 {
+                grid-column: span 1 !important;
+            }
+
+            .extra-device-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            /* Transform Main Table into beautiful Mobile Cards */
+            #handoverTable, 
+            #handoverTable thead, 
+            #handoverTable tbody, 
+            #handoverTable th, 
+            #handoverTable td, 
+            #handoverTable tr {
+                display: block;
+            }
+            #handoverTable thead {
+                display: none; /* Hide header row */
+            }
+            #handoverTable tr {
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                margin: 10px 12px;
+                padding: 6px 14px;
+                background: var(--card-bg);
+                box-shadow: var(--shadow-sm);
+            }
+            #handoverTable td {
+                border-bottom: none;
+                padding: 8px 0;
+                font-size: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: right;
+            }
+            #handoverTable td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--text-muted);
+                font-size: 12px;
+                text-transform: uppercase;
+                margin-right: 16px;
+                text-align: left;
+            }
+            /* Reset status message rows (loading, errors) */
+            #handoverTable td[colspan] {
+                display: block;
+                text-align: center;
+                justify-content: center;
+                padding: 32px 16px;
+            }
+            #handoverTable td[colspan]::before {
+                display: none;
+            }
+
+            /* Vitals table horizontal scroll enhancement */
+            .vitals-section-card {
+                position: relative;
+            }
+            .vitals-section-card::after {
+                content: '← Scroll horizontally to view all vitals →';
+                display: block;
+                text-align: center;
+                font-size: 11px;
+                color: var(--text-muted);
+                padding: 10px 0 0 0;
+                margin-top: 12px;
+                border-top: 1px dashed var(--border);
+            }
+            .vitals-table th {
+                padding: 10px 8px !important;
+                font-size: 11px !important;
+            }
+            .vitals-table td {
+                padding: 8px 4px !important;
+            }
+            .vitals-table input {
+                min-width: 60px !important;
+                height: 38px;
+                font-size: 16px !important;
+                padding: 8px 4px !important;
+            }
+
+            /* Limit editor layout on mobile */
+            #vitalsData tr[id^="lim_"] > td > div {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 12px !important;
+            }
+            #vitalsData tr[id^="lim_"] > td > div span {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            #vitalsData tr[id^="lim_"] > td > div span input {
+                width: 70px !important;
+            }
+
+            /* Header component: stack vertically and align */
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 20px;
+                gap: 16px;
+            }
+            .header-title h1 {
+                font-size: 20px;
+            }
+            .header-title p {
+                font-size: 13px;
+            }
+            .header-actions {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                gap: 8px;
+            }
+            .header-actions button {
+                width: 100%;
+            }
+            .header > div[style*="display: flex"] {
+                flex-direction: column;
+                width: 100%;
+                gap: 8px !important;
+            }
+            .header > div[style*="display: flex"] button {
+                width: 100% !important;
+                justify-content: center;
+            }
+
+            .search-wrapper {
+                width: 100%;
+            }
+
+            #handoverResultCount { font-size: 11px; }
+            .content-card > div[style*="justify-content:space-between"] { padding: 10px 16px !important; }
+
+            /* Doctor orders box tightened for small viewports */
+            .doctor-orders {
+                padding: 16px;
+            }
+            .doctor-orders h4 {
+                font-size: 14px;
+            }
+
+            /* Bottom action bar stacks earlier for comfortable tap targets */
+            .bottom-actions-card {
+                flex-direction: column;
+                padding: 16px;
+                gap: 10px;
+            }
+            .bottom-actions-card button {
+                width: 100%;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            /* Alert drawer becomes a full-screen sheet from tablet size down */
+            .drawer {
+                max-width: 100%;
+            }
+            .drawer-header {
+                padding: 18px 20px;
+            }
+            .drawer-body {
+                padding: 20px;
+            }
+            .drawer-footer {
+                padding: 16px 20px;
+                flex-direction: column;
+            }
+            .drawer-footer button {
+                width: 100%;
+            }
+
+            /* Roomier touch targets on searchable dropdown lists */
+            .custom-option {
+                padding: 12px 14px;
+                font-size: 13px;
+            }
+            .custom-select-trigger {
+                min-height: 44px;
+            }
+        }
+
+        /* Small Phones (480px) */
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+            .form-section-card {
+                padding: 16px;
+                border-radius: var(--radius-md);
+            }
+            .form-section-header {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+            .bottom-actions-card {
+                flex-direction: column;
+                padding: 16px;
+                gap: 8px;
+            }
+            .bottom-actions-card button {
+                width: 100% !important;
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            /* Drawers and modals full-width */
+            .drawer {
+                width: 100% !important;
+                max-width: 100% !important;
+                right: -100% !important;
+            }
+            .drawer.open {
+                right: 0 !important;
+            }
+            .drawer-header {
+                padding: 16px !important;
+            }
+            .drawer-body {
+                padding: 16px !important;
+            }
+            .drawer-footer {
+                padding: 16px !important;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .drawer-footer button {
+                width: 100% !important;
+            }
+
+            /* Modal overlay adjustments */
+            .modal {
+                padding: 20px !important;
+                margin: 12px !important;
+                width: calc(100% - 24px) !important;
+                max-width: 100% !important;
+            }
+
+            .header-title h1 {
+                font-size: 18px;
+                gap: 8px;
+            }
+            .header-title h1 i {
+                font-size: 16px;
+            }
+            .clinical-access-group {
+                padding: 12px;
+            }
+
+            /* Alert Type (and any other dropdown inside a drawer) gets a more
+               compact trigger on small phones, with the label wrapping instead
+               of being cut off at a fixed desktop-sized box. */
+            .drawer-body .custom-select-trigger {
+                padding: 10px 12px;
+                font-size: 13px;
+                min-height: 40px;
+            }
+            .drawer-body .custom-select-trigger span {
+                white-space: normal;
+                line-height: 1.35;
+                word-break: break-word;
+            }
+            .drawer-body .custom-option {
+                white-space: normal;
+                line-height: 1.4;
+            }
+        }
+
+        /* iOS safe-area support for notched devices, since viewport-fit=cover is set */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+            @media (max-width: 768px) {
+                body {
+                    padding-left: max(12px, env(safe-area-inset-left));
+                    padding-right: max(12px, env(safe-area-inset-right));
+                }
+            }
+            .drawer-footer {
+                padding-bottom: max(24px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Alert Modal base styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            animation: modalIn 0.3s ease-out;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Custom searchable select container */
+        .custom-select-container { position: relative; width: 100%; }
+        .custom-select-trigger { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border); font-size: 14px; background: #fdfaf6; color: var(--text-main); cursor: pointer; transition: all .18s; user-select: none; box-sizing: border-box; }
+        .custom-select-trigger span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-grow: 1; text-align: left; margin-right: 8px; }
+        .custom-select-trigger:hover { border-color: var(--primary); }
+        .custom-select-container.active .custom-select-trigger { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); background: white; }
+        .custom-select-trigger i { font-size: 10px; color: var(--text-muted); transition: transform .2s ease; }
+        .custom-select-container.active .custom-select-trigger i { transform: rotate(180deg); }
+        .custom-dropdown-menu { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-md); z-index: 1000; margin-top: 5px; display: none; flex-direction: column; overflow: hidden; animation: selectFadeIn .15s ease; }
+        .custom-select-container.active .custom-dropdown-menu { display: flex; }
+        .custom-search-wrap { position: relative; padding: 8px; border-bottom: 1px solid var(--border); background: #faf6f0; }
+        .custom-select-search { width: 100%; padding: 8px 12px 8px 34px !important; border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 12px; outline: none; box-sizing: border-box; background: white; }
+        .custom-select-search:focus { border-color: var(--primary); }
+        .select-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--text-muted); pointer-events: none; }
+        .custom-options-list { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .custom-option { padding: 9px 12px; font-size: 12px; cursor: pointer; transition: background .12s; color: var(--text-main); }
+        .custom-option:hover { background: #faf6f0; color: var(--primary); }
+        .custom-option.selected { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+        .custom-option.no-results { color: var(--text-muted); text-align: center; padding: 14px; cursor: default; }
+        @keyframes selectFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ═══════════════════════════════════════════════
+           ACCESSIBILITY / MOTION POLISH
+        ═══════════════════════════════════════════════ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+        }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+        textarea:focus-visible, .custom-select-trigger:focus-visible, tr:focus-visible {
+            outline: 2.5px solid var(--primary);
+            outline-offset: 2px;
+            border-radius: var(--radius-md);
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <div class="app-container">
+        <!-- List View -->
+        <div id="listView">
+            <header class="header">
+                <div class="header-title">
+                    <h1><i class="fa-solid fa-hospital" style="color: #fff;"></i> Nursing Shift Handover</h1>
+                    <p>Clinical coordination & continuity of care</p>
+                </div>
+                <div class="search-wrapper">
+                    <input type="text" id="search" placeholder="Search by patient or shift ID..."
+                        onkeyup="filterHandovers()">
+                    <i class="fa-solid fa-magnifying-glass search-icon"
+                        style="color: rgba(255, 255, 255, 0.7); position: absolute; left: 16px; top: 50%; transform: translateY(-50%);"></i>
+                </div>
+                <div class="header-actions" style="display:flex; gap:12px; align-items:center;">
+                    <button class="btn"
+                        style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.3); color:white;"
+                        onclick="loadHandovers()"><i class="fa-solid fa-sync"></i> Refresh</button>
+                </div>
+            </header>
+
+            <div class="content-card">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 24px; border-bottom:1px solid var(--border);">
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;" id="handoverResultCount">Loading handovers…</div>
+                </div>
+                <div class="table-container">
+                    <table id="handoverTable">
+                        <thead>
+                            <tr>
+                                <th>Shift ID</th>
+                                <th>Care Team</th>
+                                <th>Patient</th>
+                                <th>Level of Care</th>
+                                <th>Timeline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="handoverData">
+                            <tr><td colspan="5" style="padding:20px 24px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:65%;"></div><div class="skel" style="width:42%;"></div></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="debugPanel"></div>
+        </div>
+
+        <!-- Edit View -->
+        <div id="editView">
+            <header class="header">
+                <div class="header-title">
+                    <h1 id="editHeader"><i class="fa-solid fa-file-medical" style="color: #fff;"></i> Handover Record
+                    </h1>
+                    <p id="editSub">Clinical Documentation & Transition</p>
+                </div>
+                <div class="header-actions" style="display: flex; gap: 12px;">
+                    <button class="btn-alert-trigger" onclick="openAlertModal()">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Initiate Alert
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleView(false)">Exit Portal</button>
+                </div>
+            </header>
+
+            <input type="hidden" id="recordId">
+
+            <!-- Doctor Orders (Separate Alert Card) -->
+            <div class="doctor-orders" id="doctorOrdersBox" style="display:none; margin-bottom: 24px;">
+                <h4><i class="fa-solid fa-user-doctor"></i> Active Medical Orders / Clinical Decision</h4>
+                <div id="doctorOrdersContent">No active doctor orders.</div>
+            </div>
+
+            <div class="form-container">
+                <!-- Card 1: Shift Identification -->
+                <div class="form-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-id-card"></i> Shift Identification
+                    </div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Shift Reference ID</label>
+                            <input type="text" id="hc_shiftid" readonly style="background: #FBF8F5; font-family: monospace;">
+                        </div>
+                        <div class="field date-card-field">
+                            <label>Documentation Date</label>
+                            <input type="date" id="hc_documentationdate">
+                        </div>
+                        <div class="field">
+                            <label>Patient Registry</label>
+                            <div class="custom-select-container" id="cs_hc_ipd_patient">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_ipd_patient')">
+                                    <span id="cs_val_hc_ipd_patient">-- Choose Patient --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_ipd_patient">
+                                    <div class="custom-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'hc_ipd_patient')" placeholder="Search patient...">
+                                    </div>
+                                    <div class="custom-options-list" id="cs_opts_hc_ipd_patient"></div>
+                                </div>
+                                <input type="hidden" id="hc_ipd_patient" value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Care Team -->
+                <div class="form-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-user-nurse"></i> Care Team
+                    </div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Assigned Nurse <span class="required-mark">*</span></label>
+                            <div class="custom-select-container" id="cs_hc_assignednurse">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_assignednurse')">
+                                    <span id="cs_val_hc_assignednurse">-- Select Nurse --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_assignednurse">
+                                    <div class="custom-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'hc_assignednurse')" placeholder="Search by name or email...">
+                                    </div>
+                                    <div class="custom-options-list" id="cs_opts_hc_assignednurse"></div>
+                                </div>
+                                <input type="hidden" id="hc_assignednurse" value="">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Handover From</label>
+                            <div class="custom-select-container" id="cs_hc_handoverfrom">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_handoverfrom')">
+                                    <span id="cs_val_hc_handoverfrom">-- Select Nurse --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_handoverfrom">
+                                    <div class="custom-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass select-search-icon"></i>
+                                        <input type="text" class="custom-select-search" oninput="filterCustomOptions(this, 'hc_handoverfrom')" placeholder="Search by name or email...">
+                                    </div>
+                                    <div class="custom-options-list" id="cs_opts_hc_handoverfrom"></div>
+                                </div>
+                                <input type="hidden" id="hc_handoverfrom" value="">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Level of Care <span class="required-mark">*</span></label>
+                            <div class="custom-select-container" id="cs_hc_levelofcare">
+                                <div class="custom-select-trigger" onclick="toggleCustomDropdown('hc_levelofcare')">
+                                    <span id="cs_val_hc_levelofcare">-- Select Level --</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="cs_menu_hc_levelofcare">
+                                    <div class="custom-options-list" id="cs_opts_hc_levelofcare"></div>
+                                </div>
+                                <input type="hidden" id="hc_levelofcare" value="">
+                            </div>
+                        </div>
+                        <div class="field span-3">
+                            <label>Latest Assigned Doctor</label>
+                            <input type="text" id="hc_latestassigneddoctor" readonly style="background: #FBF8F5; font-weight: 500;" placeholder="No assigned doctor">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Shift Timeline -->
+                <div class="form-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-timeline"></i> Operational Timeline
+                    </div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Shift Start <span class="required-mark">*</span></label>
+                            <input type="datetime-local" id="hc_shiststarttime">
+                        </div>
+                        <div class="field">
+                            <label>Shift End</label>
+                            <input type="datetime-local" id="hc_shiftendtime">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Clinical Access Sites -->
+                <div class="form-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-kit-medical"></i> Clinical Access & Invasive Lines
+                    </div>
+                    <div class="form-section-fields">
+                        <!-- IV -->
+                        <div class="clinical-access-group">
+                            <h5>IV Site / Access</h5>
+                            <div class="field"><label>IV Site</label><input type="text" id="hc_cvc_site"></div>
+                            <div class="field"><label>IV Date & Time</label><input type="datetime-local" id="hc_cvc_dateinserted"></div>
+                            <div class="field"><label>IV Status</label><input type="text" id="hc_cvc_status"></div>
+                        </div>
+                        <!-- SUC -->
+                        <div class="clinical-access-group">
+                            <h5>SUC Site / Access</h5>
+                            <div class="field"><label>SUC Site</label><input type="text" id="hc_suc_site"></div>
+                            <div class="field"><label>SUC Date & Time</label><input type="datetime-local" id="hc_suc_dateinserted"></div>
+                            <div class="field"><label>SUC Status</label><input type="text" id="hc_suc_status"></div>
+                        </div>
+                        <!-- TT -->
+                        <div class="clinical-access-group">
+                            <h5>TT Site / Access</h5>
+                            <div class="field"><label>TT Site</label><input type="text" id="hc_tt_site"></div>
+                            <div class="field"><label>TT Date & Time</label><input type="datetime-local" id="hc_tt_dateinserted"></div>
+                            <div class="field"><label>TT Status</label><input type="text" id="hc_tt_status"></div>
+                        </div>
+                        <!-- Extra Device -->
+                        <div class="clinical-access-group span-3">
+                            <h5>Extra Device</h5>
+                            <div class="extra-device-grid">
+                                <div class="field"><label>Device Name</label><input type="text" id="hc_extradevicename"></div>
+                                <div class="field"><label>Device Site</label><input type="text" id="hc_extradevicesite"></div>
+                                <div class="field"><label>Date & Time</label><input type="datetime-local" id="hc_extradevicedateinserted"></div>
+                                <div class="field"><label>Status</label><input type="text" id="hc_extradevicestatus"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Clinical Observations -->
+                <div class="form-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-notes-medical"></i> Clinical Data
+                    </div>
+                    <div class="form-section-fields">
+                        <div class="field">
+                            <label>Total Intake (ml)</label>
+                            <input type="text" id="hc_intake">
+                        </div>
+                        <div class="field">
+                            <label>Total Output (ml)</label>
+                            <input type="text" id="hc_output">
+                        </div>
+                        <div class="field">
+                            <label>Pain Score (0-10)</label>
+                            <input type="number" id="hc_painscore" min="0" max="10">
+                        </div>
+                        <div class="field span-3">
+                            <label>Observation Notes <span class="required-mark">*</span></label>
+                            <textarea id="hc_notes" rows="3" placeholder="General shift observations..."></textarea>
+                        </div>
+                        <div class="field span-3">
+                            <label>Clinical Care Plan</label>
+                            <textarea id="hc_plan" rows="3" placeholder="Care plan for next shift..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Vitals Monitoring -->
+                <div class="form-section-card vitals-section-card">
+                    <div class="form-section-header">
+                        <i class="fa-solid fa-chart-line"></i> Live Vitals Monitoring
+                        <span style="font-size: 11px; font-weight: normal; color: var(--text-muted); margin-left: 8px;">(Real-time Dataverse Sync)</span>
+                    </div>
+                    <div class="vitals-table-wrap">
+                        <div class="table-container">
+                            <table class="vitals-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>SBP</th>
+                                        <th>DBP</th>
+                                        <th>HR</th>
+                                        <th>RBG</th>
+                                        <th>RR</th>
+                                        <th>SPO2</th>
+                                        <th>TEMP</th>
+                                        <th>GCS-E</th>
+                                        <th>GCS-M</th>
+                                        <th>GCS-V</th>
+                                        <th>FLAG <i class="fa-solid fa-filter" id="vitalsFilterIcon" style="cursor:pointer; margin-left:4px; font-size:10px; color:var(--text-muted);" onclick="toggleVitalsFilter()" title="Filter Flagged Only"></i></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vitalsData">
+                                    <tr>
+                                        <td colspan="12" style="padding: 24px; text-align: center;">Initialize shift to load vitals...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Actions Save/Discard Bar -->
+            <div class="bottom-actions-card">
+                <button class="btn btn-primary" onclick="saveRecord()">
+                    <span>Save Handover Records</span>
+                </button>
+                <button class="btn btn-secondary" onclick="toggleView(false)">Discard Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Drawer Overlay -->
+    <div id="alertDrawerOverlay" class="drawer-overlay" onclick="closeAlertModal()"></div>
+    <!-- Alert Drawer -->
+    <div id="alertDrawer" class="drawer">
+        <div class="drawer-header">
+            <h2 style="color: var(--alert-red); margin:0;"><i class="fa-solid fa-triangle-exclamation"></i> Manual
+                Clinical Alert</h2>
+            <button class="btn-secondary" style="padding:4px 8px;" onclick="closeAlertModal()"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="drawer-body">
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 24px;">This will immediately notify the
+                clinical team via the central monitoring system.</p>
+
+            <div class="field" style="margin-bottom: 20px;">
+                <label>Alert Type</label>
+                <div class="custom-select-container" id="cs_alertType">
+                    <div class="custom-select-trigger" onclick="toggleCustomDropdown('alertType')">
+                        <span id="cs_val_alertType">🚑 Ambulance Request (Critical)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="custom-dropdown-menu" id="cs_menu_alertType">
+                        <div class="custom-options-list" id="cs_opts_alertType"></div>
+                    </div>
+                    <input type="hidden" id="alertType" value="122990001">
+                </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 20px;">
+                <label>Alert Message / Reason</label>
+                <textarea id="alertMessage" rows="6"
+                    style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--border);"
+                    placeholder="Type critical observation or reason for alert..."></textarea>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary" style="flex: 1; background: var(--alert-red);"
+                onclick="createManualAlert()">
+                Send Critical Alert
+            </button>
+            <button class="btn btn-secondary" style="flex: 1;" onclick="closeAlertModal()">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            const tbody = document.getElementById("handoverData");
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan='5' style='text-align:center;padding:40px;color:red;font-weight:bold;'>CRITICAL ERROR: ${msg} (Line ${line})</td></tr>`;
+            }
+            return false;
+        };
+        
+        window.addEventListener("unhandledrejection", function(event) {
+            const tbody = document.getElementById("handoverData");
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan='5' style='text-align:center;padding:40px;color:red;font-weight:bold;'>PROMISE REJECTION: ${event.reason}</td></tr>`;
+            }
+        });
+    </script>
+    <script>
+        const TABLE = "hc_nursingshifthandover";
+        const VITAL_TABLE = "hc_vitals";
+        let CURRENT_USER_ID = parent.Xrm.Utility.getGlobalContext().userSettings.userId.toLowerCase().replace(/[{}]/g, "");
+        let ASSIGNED_DOCTOR_ID = null;
+        let DOCTOR_SIMULATION = false;
+        let FILTER_FLAGGED_ONLY = false;
+
+        const VITAL_LIMITS = {
+            hc_sbpactual: { min: 90, max: 160 },
+            hc_dbpactual: { min: 60, max: 100 },
+            hc_hractual: { min: 50, max: 100 },
+            hc_tempactual: { min: 36, max: 38 },
+            hc_rractual: { min: 10, max: 25 },
+            hc_rbgactual: { min: 90, max: 200 },
+            hc_spo2actual: { min: 92, max: 100 }
+        };
+
+        const VITAL_NAMES = {
+            hc_sbpactual: "Systolic Blood Pressure",
+            hc_dbpactual: "Diastolic Blood Pressure",
+            hc_hractual: "Heart Rate",
+            hc_tempactual: "Temperature",
+            hc_rractual: "Respiratory Rate",
+            hc_rbgactual: "Blood Glucose",
+            hc_spo2actual: "SpO2",
+            hc_gcseyeactual: "GCS (Eye)",
+            hc_gcsmotoractual: "GCS (Motor)",
+            hc_gcsverbalactual: "GCS (Verbal)"
+        };
+
+        const NAV_PROPS = {
+            "hc_ipd_patient": "hc_ipd_Patient",
+            "hc_handoverfrom": "hc_HandoverFrom"
+        };
+        let ASSIGNED_NURSE_NAV_PROP = null;
+        const VISIT_PATIENT_CACHE = new Map();
+        let IS_AMBULANCE_RECORD = false;
+        let ALERT_AMB_LOOKUP = null;
+        let ALERT_AMB_LOOKUP_NAV = null;
+        let ALERT_FOLLOWUP_LOOKUP = null;
+        let ALERT_FOLLOWUP_LOOKUP_NAV = null;
+
+        const API_URL = (path) => `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/${path}`;
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            const patientHiddenInput = document.getElementById("hc_ipd_patient");
+            if (patientHiddenInput) {
+                patientHiddenInput.addEventListener("change", function () { handlePatientChange(this.value); });
+            }
+
+            // Static list, no fetch needed
+            initCustomDropdown("alertType", [
+                { value: "122990001", text: "🚑 Ambulance Request (Critical)" },
+                { value: "122990000", text: "👨‍⚕️ Doctor Visit Request (Urgent)" },
+                { value: "122990002", text: "📝 Note (Clinical)" }
+            ], "-- Select Alert Type --");
+            setSelectVal("alertType", "122990001");
+
+            const withTimeout = (promise, ms) => {
+                let timeoutId;
+                const timeoutPromise = new Promise((_, reject) => {
+                    timeoutId = setTimeout(() => reject(new Error(`Request timed out after ${ms}ms`)), ms);
+                });
+                return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timeoutId));
+            };
+
+            try {
+                // Check for deep-link data (Patient ID from Alerts portal)
+                let deepLinkPatientId = null;
+                try {
+                    const params = parent.Xrm.Utility.getGlobalContext().getQueryStringParameters();
+                    deepLinkPatientId = params["data"]; // Web Resource data parameter
+                } catch (paramErr) {
+                    console.warn("Could not read query string parameters:", paramErr);
+                }
+
+                await Promise.all([
+                    withTimeout(initPatientDropdown(), 10000),
+                    withTimeout(loadSystemUsers(), 15000),
+                    withTimeout(loadCarePicklist(), 10000)
+                ]);
+                await withTimeout(loadHandovers(), 15000);
+
+                if (deepLinkPatientId) {
+                    console.log("Deep link detected for patient:", deepLinkPatientId);
+                    // Open 'New' form for this patient
+                    openNewForm();
+                    const cleanDeepId = deepLinkPatientId.toLowerCase().replace(/[{}]/g, "");
+                    let deepLinkPatientName = cleanDeepId;
+                    try {
+                        const p = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", cleanDeepId, "?$select=ipd_patientname");
+                        deepLinkPatientName = p.ipd_patientname || cleanDeepId;
+                    } catch (e) { console.warn("Deep link patient name lookup failed:", e); }
+                    ensureSelectOption("hc_ipd_patient", cleanDeepId, deepLinkPatientName);
+                    setFieldDisabled("hc_ipd_patient", true);
+                    handlePatientChange(cleanDeepId);
+                }
+            } catch (initErr) {
+                console.error("Portal initialization error:", initErr);
+                const tbody = document.getElementById("handoverData");
+                if (tbody) tbody.innerHTML = `<tr><td colspan='5' style='text-align:center;padding:40px;color:#ef4444;'>Initialization Error: ${initErr.message || initErr}</td></tr>`;
+            }
+        });
+
+        // Loads only the first 30 patients (by name) instead of the entire patient
+        // table on every page open. Typing in the field searches the server for
+        // the rest, same pattern as the Nurse/Handover-From fields below.
+        let DEFAULT_PATIENT_OPTIONS = [];
+        async function initPatientDropdown() {
+            try {
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", "?$select=ipd_patientid,ipd_patientname&$orderby=ipd_patientname asc&$top=30");
+                DEFAULT_PATIENT_OPTIONS = res.entities.map(p => ({ value: p.ipd_patientid.toLowerCase().replace(/[{}]/g, ""), text: p.ipd_patientname }));
+            } catch (e) {
+                console.error("Patient dropdown init error:", e);
+                DEFAULT_PATIENT_OPTIONS = [];
+            }
+            initCustomDropdown("hc_ipd_patient", DEFAULT_PATIENT_OPTIONS, "-- Choose Patient --");
+        }
+
+        // Resets a custom dropdown to its already-loaded option list and clears the
+        // selection, without an extra network round trip (used when opening a blank
+        // "New Handover" form).
+        function clearCustomDropdown(id) {
+            const existing = CUSTOM_SELECT_DATA[id];
+            if (existing) initCustomDropdown(id, existing.options, existing.placeholder);
+        }
+
+        async function loadSystemUsers() {
+            try {
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("systemuser", "?$select=systemuserid,fullname,internalemailaddress&$orderby=fullname asc");
+                const users = res.entities.map(u => ({ value: u.systemuserid.toLowerCase().replace(/[{}]/g, ""), text: u.fullname, email: u.internalemailaddress || "" }));
+                initCustomDropdown("hc_assignednurse", users, "-- Select Nurse --");
+                initCustomDropdown("hc_handoverfrom", users, "-- Select Nurse --");
+            } catch (e) { console.error("User Load Error:", e); }
+        }
+
+        let AMB_FOLLOWUP_LOOKUP = null;
+        async function resolveFollowupAmbulanceVisitNavProp() {
+            if (AMB_FOLLOWUP_LOOKUP) return AMB_FOLLOWUP_LOOKUP;
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_doctorfollowuptreatmentplan')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === "vrt_visitmgtvisit");
+                if (rel) {
+                    AMB_FOLLOWUP_LOOKUP = rel.ReferencingAttribute;
+                }
+            } catch (e) {
+                console.warn("Could not resolve followup ambulance lookup metadata:", e);
+            } finally {
+                if (!AMB_FOLLOWUP_LOOKUP) AMB_FOLLOWUP_LOOKUP = "hc_ambulancevisit";
+            }
+            return AMB_FOLLOWUP_LOOKUP;
+        }
+
+        async function loadLatestAssignedDoctor(patientId = "", visitId = "", ambulanceVisitId = "") {
+            const doctorField = document.getElementById("hc_latestassigneddoctor");
+            if (!doctorField) return;
+
+            doctorField.value = "";
+            const cleanVisitId = (visitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanPatientId = (patientId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanAmbId = (ambulanceVisitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+
+            if (!cleanVisitId && !cleanPatientId && !cleanAmbId) {
+                doctorField.placeholder = "No assigned doctor";
+                return;
+            }
+
+            try {
+                let query = "";
+                if (cleanAmbId) {
+                    const ambLookupField = await resolveFollowupAmbulanceVisitNavProp();
+                    query = `?$select=_hc_assigneddoctor_value,createdon&$filter=_${ambLookupField}_value eq ${cleanAmbId}&$orderby=createdon desc&$top=1`;
+                } else if (cleanVisitId) {
+                    query = `?$select=_hc_assigneddoctor_value,createdon&$filter=_hc_ipd_visit_value eq ${cleanVisitId}&$orderby=createdon desc&$top=1`;
+                } else {
+                    query = `?$select=_hc_assigneddoctor_value,createdon&$filter=_hc_ipd_patient_value eq ${cleanPatientId}&$orderby=createdon desc&$top=1`;
+                }
+
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("hc_doctorfollowuptreatmentplan", query);
+                const latest = res.entities?.[0];
+
+                if (!latest?._hc_assigneddoctor_value) {
+                    doctorField.placeholder = "No assigned doctor";
+                    return;
+                }
+
+                let doctorName = latest["_hc_assigneddoctor_value@OData.Community.Display.V1.FormattedValue"] || "";
+                if (!doctorName) {
+                    try {
+                        const doctor = await parent.Xrm.WebApi.retrieveRecord(
+                             "systemuser",
+                             latest._hc_assigneddoctor_value.toLowerCase().replace(/[{}]/g, ""),
+                             "?$select=fullname"
+                        );
+                        doctorName = doctor.fullname || "";
+                    } catch (doctorError) {
+                        console.warn("Doctor name lookup failed:", doctorError);
+                    }
+                }
+
+                doctorField.value = doctorName || "No assigned doctor";
+            } catch (e) {
+                console.warn("Latest assigned doctor lookup failed:", e);
+                doctorField.value = "No assigned doctor";
+            }
+        }
+
+        async function handlePatientChange(patientId, visitId = "", ambulanceVisitId = "") {
+            await loadDoctorOrders(patientId, visitId, ambulanceVisitId);
+            await loadLatestAssignedDoctor(patientId, visitId, ambulanceVisitId);
+        }
+
+        function setLookupBind(payload, navProp, entitySetName, id) {
+            if (!navProp || !id) return;
+            payload[`${navProp}@odata.bind`] = `/${entitySetName}(${id.toLowerCase().replace(/[{}]/g, "")})`;
+        }
+
+        async function resolveAssignedNurseNavProp(recordId = null) {
+            if (ASSIGNED_NURSE_NAV_PROP) return ASSIGNED_NURSE_NAV_PROP;
+
+            const candidates = ["hc_AssignedNurse", "hc_assignednurse"];
+
+            if (recordId) {
+                try {
+                    const response = await fetch(
+                        API_URL(`${TABLE}s(${recordId.toLowerCase().replace(/[{}]/g, "")})?$select=_hc_assignednurse_value`),
+                        { headers: { "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } }
+                    );
+                    const data = await response.json();
+                    const navKey = "_hc_assignednurse_value@Microsoft.Dynamics.CRM.associatednavigationproperty";
+                    if (data[navKey]) {
+                        ASSIGNED_NURSE_NAV_PROP = data[navKey];
+                        return ASSIGNED_NURSE_NAV_PROP;
+                    }
+                } catch (e) {
+                    console.warn("Assigned nurse nav property lookup failed:", e);
+                }
+            }
+
+            ASSIGNED_NURSE_NAV_PROP = candidates[0];
+            return ASSIGNED_NURSE_NAV_PROP;
+        }
+
+        async function resolveAlertAmbulanceVisitNavProp() {
+            if (ALERT_AMB_LOOKUP) return { field: ALERT_AMB_LOOKUP, nav: ALERT_AMB_LOOKUP_NAV };
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_alerts')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === "vrt_visitmgtvisit");
+                if (rel) {
+                    ALERT_AMB_LOOKUP = rel.ReferencingAttribute;
+                    ALERT_AMB_LOOKUP_NAV = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute;
+                }
+            } catch (e) {
+                console.warn("Could not resolve alert ambulance lookup metadata:", e);
+            } finally {
+                if (!ALERT_AMB_LOOKUP) ALERT_AMB_LOOKUP = "hc_ambulancevisit";
+                if (!ALERT_AMB_LOOKUP_NAV) ALERT_AMB_LOOKUP_NAV = "hc_vrt_visitmgtvisits";
+            }
+            return { field: ALERT_AMB_LOOKUP, nav: ALERT_AMB_LOOKUP_NAV };
+        }
+
+        // Resolves the navigation property on hc_alerts that points to
+        // hc_doctorfollowuptreatmentplan, using entity relationship metadata
+        // instead of a hardcoded guess (same pattern as the ambulance lookup above).
+        async function resolveAlertFollowupNavProp() {
+            if (ALERT_FOLLOWUP_LOOKUP) return { field: ALERT_FOLLOWUP_LOOKUP, nav: ALERT_FOLLOWUP_LOOKUP_NAV };
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_alerts')/ManyToOneRelationships?$select=ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName`;
+                const response = await fetch(url, { headers: { "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" } });
+                const json = await response.json();
+                const rel = (json.value || []).find(r => (r.ReferencedEntity || "").toLowerCase() === "hc_doctorfollowuptreatmentplan");
+                if (rel) {
+                    ALERT_FOLLOWUP_LOOKUP = rel.ReferencingAttribute;
+                    ALERT_FOLLOWUP_LOOKUP_NAV = rel.ReferencingEntityNavigationPropertyName || rel.ReferencingAttribute;
+                }
+            } catch (e) {
+                console.warn("Could not resolve alert doctor-followup lookup metadata:", e);
+            } finally {
+                // Fallback guesses used only if the metadata call above fails or
+                // no such lookup exists yet on hc_alerts. Adjust if your schema differs.
+                if (!ALERT_FOLLOWUP_LOOKUP) ALERT_FOLLOWUP_LOOKUP = "hc_doctorfollowuptreatmentplan";
+                if (!ALERT_FOLLOWUP_LOOKUP_NAV) ALERT_FOLLOWUP_LOOKUP_NAV = "hc_DoctorFollowupTreatmentPlan";
+            }
+            return { field: ALERT_FOLLOWUP_LOOKUP, nav: ALERT_FOLLOWUP_LOOKUP_NAV };
+        }
+
+        // Finds the most recent Doctor Follow-up & Treatment Plan record tied
+        // to the given ambulance visit, visit, or patient (checked in that order).
+        async function findLatestFollowupId(patientId = "", visitId = "", ambulanceVisitId = "") {
+            const cleanPatientId = (patientId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanVisitId = (visitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            const cleanAmbId = (ambulanceVisitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+
+            if (!cleanPatientId && !cleanVisitId && !cleanAmbId) return null;
+
+            try {
+                let query = "";
+                if (cleanAmbId) {
+                    const ambLookupField = await resolveFollowupAmbulanceVisitNavProp();
+                    query = `?$select=hc_doctorfollowuptreatmentplanid&$filter=_${ambLookupField}_value eq ${cleanAmbId}&$orderby=createdon desc&$top=1`;
+                } else if (cleanVisitId) {
+                    query = `?$select=hc_doctorfollowuptreatmentplanid&$filter=_hc_ipd_visit_value eq ${cleanVisitId}&$orderby=createdon desc&$top=1`;
+                } else {
+                    query = `?$select=hc_doctorfollowuptreatmentplanid&$filter=_hc_ipd_patient_value eq ${cleanPatientId}&$orderby=createdon desc&$top=1`;
+                }
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("hc_doctorfollowuptreatmentplan", query);
+                return res.entities?.[0]?.hc_doctorfollowuptreatmentplanid || null;
+            } catch (e) {
+                console.warn("Latest follow-up plan lookup failed:", e);
+                return null;
+            }
+        }
+
+        async function loadCarePicklist() {
+            try {
+                const url = `${parent.Xrm.Utility.getGlobalContext().getClientUrl()}/api/data/v9.2/EntityDefinitions(LogicalName='hc_nursingshifthandover')/Attributes(LogicalName='hc_levelofcare')/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?$expand=OptionSet`;
+                const res = await fetch(url, { headers: { "OData-MaxVersion": "4.0", "OData-Version": "4.0", "Accept": "application/json", "Prefer": 'odata.include-annotations="*"' } });
+                const json = await res.json();
+                const opts = (json.OptionSet?.Options || []).map(o => ({ value: String(o.Value), text: o.Label?.UserLocalizedLabel?.Label || "Option" }));
+                initCustomDropdown("hc_levelofcare", opts, "-- Select Level --");
+            } catch (e) {
+                console.warn("Care picklist load failed:", e);
+                initCustomDropdown("hc_levelofcare", [], "-- Select Level --");
+            }
+        }
+
+        // Batch-resolves patient display names for a page of handover records using
+        // a handful of parallel OR-chunked queries instead of up to 2 sequential
+        // single-record fetches PER ROW (which is what made the list slow to open).
+        // Also trusts the @OData...FormattedValue annotations already present on the
+        // bulk fetch (since it requests odata.include-annotations) instead of
+        // re-fetching a record just to get a name we already have.
+        function skeletonRows(colspan, rows) {
+            let html = "";
+            for (let i = 0; i < rows; i++) {
+                html += `<tr><td colspan="${colspan}" style="padding:16px 24px;"><div style="display:flex;flex-direction:column;gap:9px;"><div class="skel" style="width:${60+Math.random()*20|0}%;"></div><div class="skel" style="width:${30+Math.random()*20|0}%;"></div></div></td></tr>`;
+            }
+            return html;
+        }
+
+        async function resolvePatientNamesBatch(records) {
+            const info = new Map(); // pk -> { type, key } | { type: 'resolved', name }
+            const ambIds = new Set();
+            const patientIds = new Set();
+            const visitIds = new Set();
+
+            records.forEach(r => {
+                const pk = r[`${TABLE}id`];
+                const ambId = (r["_hc_ambulancevisit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (ambId) { ambIds.add(ambId); info.set(pk, { type: "amb", key: ambId }); return; }
+
+                // NOTE: deliberately not reading the "@OData...FormattedValue" annotation
+                // for these lookups. In this environment that annotation resolves to the
+                // Patient table's configured primary display attribute, which is set to
+                // the patient CODE rather than the name — using it here is what caused
+                // "cash" (direct-patient) rows to show a code instead of a name. Always
+                // resolve the name explicitly via a real ipd_patientname fetch instead.
+                const directPatientId = (
+                    r["_hc_ipdpatient_value"] || r["_hc_ipd_patient_value"] ||
+                    r["_hc_vrt_patient1_value"] || r["_ipd_patient_value"] || ""
+                ).toString().toLowerCase().replace(/[{}]/g, "");
+                if (directPatientId) {
+                    patientIds.add(directPatientId);
+                    info.set(pk, { type: "patient", key: directPatientId });
+                    return;
+                }
+
+                const visitId = (r["_hc_ipd_visit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (visitId) { visitIds.add(visitId); info.set(pk, { type: "visit", key: visitId }); }
+                else { info.set(pk, { type: "resolved", name: "Not Set" }); }
+            });
+
+            const chunk = (arr, size) => { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; };
+            const CH = 40;
+
+            const ambNameMap = new Map();
+            if (ambIds.size) {
+                const results = await Promise.all(chunk([...ambIds], CH).map(ids => {
+                    const filter = ids.map(id => `vrt_visitmgtvisitid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("vrt_visitmgtvisit", `?$select=vrt_visitmgtvisitid,vrt_patientenname&$filter=${filter}`)
+                        .catch(e => { console.warn("Ambulance name batch fetch failed:", e); return { entities: [] }; });
+                }));
+                results.forEach(res => (res.entities || []).forEach(v => ambNameMap.set(v.vrt_visitmgtvisitid.toLowerCase(), v.vrt_patientenname || v.vrt_visitmgtvisitid)));
+            }
+
+            const patientNameMap = new Map();
+            const fetchPatientNames = async (ids) => {
+                const uniq = [...new Set(ids)].filter(id => id && !patientNameMap.has(id));
+                if (!uniq.length) return;
+                const results = await Promise.all(chunk(uniq, CH).map(c => {
+                    const filter = c.map(id => `ipd_patientid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_patient", `?$select=ipd_patientid,ipd_patientname&$filter=${filter}`)
+                        .catch(e => { console.warn("Patient name batch fetch failed:", e); return { entities: [] }; });
+                }));
+                results.forEach(res => (res.entities || []).forEach(p => patientNameMap.set(p.ipd_patientid.toLowerCase(), p.ipd_patientname || p.ipd_patientid)));
+            };
+            await fetchPatientNames([...patientIds]);
+
+            // For visit-linked rows, resolve the patient GUID from the visit, then
+            // ALWAYS fetch its real name explicitly — never the lookup's formatted
+            // value — for the same reason noted above.
+            const visitPatientMap = new Map();
+            if (visitIds.size) {
+                const results = await Promise.all(chunk([...visitIds], CH).map(ids => {
+                    const filter = ids.map(id => `ipd_visitid eq ${id}`).join(' or ');
+                    return parent.Xrm.WebApi.retrieveMultipleRecords("ipd_visit", `?$select=ipd_visitid,_ipd_patient_value&$filter=${filter}`)
+                        .catch(e => { console.warn("Visit batch fetch failed:", e); return { entities: [] }; });
+                }));
+                const visitPatientIds = [];
+                results.forEach(res => (res.entities || []).forEach(v => {
+                    const pid = (v._ipd_patient_value || "").toLowerCase().replace(/[{}]/g, "");
+                    visitPatientMap.set(v.ipd_visitid.toLowerCase(), pid);
+                    if (pid) visitPatientIds.push(pid);
+                }));
+                await fetchPatientNames(visitPatientIds);
+            }
+
+            const nameById = new Map();
+            info.forEach((entry, pk) => {
+                if (entry.type === 'resolved') { nameById.set(pk, entry.name); return; }
+                if (entry.type === 'amb') { nameById.set(pk, ambNameMap.get(entry.key) || "Unknown Patient"); return; }
+                if (entry.type === 'patient') { nameById.set(pk, patientNameMap.get(entry.key) || "Unknown Patient"); return; }
+                if (entry.type === 'visit') {
+                    const patientId = visitPatientMap.get(entry.key);
+                    if (!patientId) { nameById.set(pk, "Not Set"); return; }
+                    nameById.set(pk, patientNameMap.get(patientId) || "Unknown Patient");
+                }
+            });
+            return nameById;
+        }
+
+        async function loadHandovers() {
+            try {
+                const tbody = document.getElementById("handoverData");
+                tbody.innerHTML = skeletonRows(5, 5);
+                // Simplified query to avoid crashing on deleted fields. Fetching last 50 handovers.
+                const filter = `?$top=50&$orderby=createdon desc`;
+                const url = API_URL(`${TABLE}s${filter}`);
+                const t0 = performance.now();
+                const response = await fetch(url, { headers: { "Prefer": 'odata.include-annotations="*"' } });
+                const data = await response.json();
+
+                if (!data.value || data.value.length === 0) {
+                    tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; padding:40px;'>No handovers found.</td></tr>";
+                    const cnt0 = document.getElementById("handoverResultCount");
+                    if (cnt0) cnt0.textContent = "No handovers found";
+                    return;
+                }
+
+                // One batched pass resolves all row patient names via a handful of
+                // parallel OR-chunked queries, instead of up to 2 sequential
+                // single-record fetches per row.
+                const nameById = await resolvePatientNamesBatch(data.value);
+
+                tbody.innerHTML = data.value.map(r => {
+                    const pk = r[`${TABLE}id`];
+                    const patient = nameById.get(pk) || "Not Set";
+                    const nurse = r["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] || r["hc_nurse@OData.Community.Display.V1.FormattedValue"] || r["_hc_nurse_value@OData.Community.Display.V1.FormattedValue"] || r["_hc_handoverfrom_value@OData.Community.Display.V1.FormattedValue"] || r["hc_nurse"] || "---";
+                    const care = r["hc_levelofcare@OData.Community.Display.V1.FormattedValue"] || "---";
+                    const start = r["hc_shiststarttime"] ? new Date(r["hc_shiststarttime"]).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : "---";
+                    const end = r["hc_shiftendtime"] ? new Date(r["hc_shiftendtime"]).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) : "---";
+
+                    return `<tr data-record-id="${pk}">
+                        <td data-label="Shift ID" style="font-family: monospace; font-weight: 600;">${r.hc_shiftid || '---'}</td>
+                        <td data-label="Care Team" style="font-size: 13px;">
+                            <span class="badge badge-id">Nurse: ${nurse}</span>
+                        </td>
+                        <td data-label="Patient" style="font-weight: 600;">${patient}</td>
+                        <td data-label="Level of Care">
+                            <span class="badge badge-care">${care}</span>
+                        </td>
+                        <td data-label="Timeline" style="font-size: 12px; color: var(--text-muted);">
+                            ${start} → ${end}
+                        </td>
+                    </tr>`;
+                }).join('');
+
+                document.querySelectorAll("#handoverData tr[data-record-id]").forEach(tr => {
+                    tr.onclick = () => openForm(tr.getAttribute("data-record-id"));
+                });
+
+                const cnt = document.getElementById("handoverResultCount");
+                if (cnt) cnt.textContent = `${data.value.length} handover${data.value.length !== 1 ? 's' : ''} shown`;
+
+                console.log(`Handovers loaded in ${Math.round(performance.now() - t0)}ms for ${data.value.length} rows`);
+            } catch (e) {
+                console.error("Load Error:", e);
+                document.getElementById("handoverData").innerHTML = "<tr><td colspan='5' style='text-align:center; padding:40px; color:var(--alert-red);'>Critical Sync Error: " + (e.message || "Unknown error") + "</td></tr>";
+            }
+        }
+
+        function openNewForm() {
+            openForm(null);
+        }
+
+        function setSelectValueById(elementId, value) {
+            const el = document.getElementById(elementId);
+            if (!el || !value) return false;
+            const cleanVal = value.toString().toLowerCase().replace(/[{}]/g, "");
+            for (let opt of el.options) {
+                if (opt.value.toLowerCase().replace(/[{}]/g, "") === cleanVal) {
+                    el.value = opt.value;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function ensureSelectOption(elementId, value, label = null) {
+            if (typeof CUSTOM_SELECT_DATA !== 'undefined' && CUSTOM_SELECT_DATA[elementId]) {
+                const cleanedVal = (value || "").toString().toLowerCase().replace(/[{}]/g, "");
+                let existingOpt = CUSTOM_SELECT_DATA[elementId].options.find(o => o.value.toString().toLowerCase() === cleanedVal);
+                if (!existingOpt && cleanedVal) {
+                    CUSTOM_SELECT_DATA[elementId].options.push({ value: cleanedVal, text: label || value });
+                    rebuildCustomOptions(elementId, CUSTOM_SELECT_DATA[elementId].options);
+                }
+                setSelectVal(elementId, value);
+                return true;
+            }
+            const el = document.getElementById(elementId);
+            if (!el || value === undefined || value === null || value === "") return false;
+
+            if (setSelectValueById(elementId, value)) return true;
+
+            const option = document.createElement("option");
+            option.value = value.toString();
+            option.textContent = label || value.toString();
+            el.appendChild(option);
+            el.value = option.value;
+            return true;
+        }
+
+        function setDateInputValue(elementId, iso) {
+            const el = document.getElementById(elementId);
+            if (!el || !iso) return;
+            el.value = iso.split("T")[0];
+        }
+
+        function setDateTimeInputValue(elementId, iso) {
+            const el = document.getElementById(elementId);
+            if (!el || !iso) return;
+            const d = new Date(iso);
+            if (!isNaN(d)) el.value = new Date(d.getTime() - (d.getTimezoneOffset() * 60000)).toISOString().substring(0, 16);
+        }
+
+        async function resolvePatientFromRecord(record) {
+            const ambId = (record["_hc_ambulancevisit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (ambId) {
+                try {
+                    const res = await parent.Xrm.WebApi.retrieveMultipleRecords("vrt_visitmgtvisit", `?$select=vrt_patientenname&$filter=vrt_visitmgtvisitid eq ${ambId}`);
+                    const ambVisit = res.entities[0];
+                    return { id: ambId, name: ambVisit ? (ambVisit.vrt_patientenname || ambId) : ambId };
+                } catch (e) {
+                    console.warn("Ambulance patient name lookup failed:", e);
+                    const formatted = record["_hc_ambulancevisit_value@OData.Community.Display.V1.FormattedValue"];
+                    return { id: ambId, name: formatted || ambId };
+                }
+            }
+
+            const directPatientId = (
+                record["_hc_ipdpatient_value"] ||
+                record["_hc_ipd_patient_value"] ||
+                record["_hc_vrt_patient1_value"] ||
+                record["_ipd_patient_value"] ||
+                ""
+            ).toString().toLowerCase().replace(/[{}]/g, "");
+
+            const directPatientName = (
+                record["_hc_ipdpatient_value@OData.Community.Display.V1.FormattedValue"] ||
+                record["_hc_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                record["_hc_vrt_patient1_value@OData.Community.Display.V1.FormattedValue"] ||
+                record["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] ||
+                ""
+            );
+
+            if (directPatientId) {
+                try {
+                    const patient = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", directPatientId, "?$select=ipd_patientname");
+                    return { id: directPatientId, name: patient.ipd_patientname || directPatientName || directPatientId };
+                } catch (e) {
+                    console.warn("Direct patient name lookup failed:", e);
+                    return { id: directPatientId, name: directPatientName || directPatientId };
+                }
+            }
+
+            const visitId = (record["_hc_ipd_visit_value"] || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (!visitId) return null;
+
+            if (VISIT_PATIENT_CACHE.has(visitId)) {
+                return VISIT_PATIENT_CACHE.get(visitId);
+            }
+
+            try {
+                const visit = await parent.Xrm.WebApi.retrieveRecord(
+                    "ipd_visit",
+                    visitId,
+                    "?$select=_ipd_patient_value,ipd_name"
+                );
+                const patientId = (visit._ipd_patient_value || "").toString().toLowerCase().replace(/[{}]/g, "");
+                if (!patientId) return null;
+
+                let patientName = visit["_ipd_patient_value@OData.Community.Display.V1.FormattedValue"] || "";
+                try {
+                    const patient = await parent.Xrm.WebApi.retrieveRecord("ipd_patient", patientId, "?$select=ipd_patientname");
+                    patientName = patient.ipd_patientname || patientName || patientId;
+                } catch (pErr) {
+                    console.warn("Patient name lookup failed:", pErr);
+                    patientName = patientName || patientId;
+                }
+
+                const result = { id: patientId, name: patientName };
+                VISIT_PATIENT_CACHE.set(visitId, result);
+                return result;
+            } catch (vErr) {
+                console.warn("Visit lookup failed for visitId:", visitId, vErr);
+                return null;
+            }
+        }
+
+        async function resolveSystemUserName(userId) {
+            const cleanId = (userId || "").toString().toLowerCase().replace(/[{}]/g, "");
+            if (!cleanId) return "";
+
+            try {
+                const user = await parent.Xrm.WebApi.retrieveRecord("systemuser", cleanId, "?$select=fullname");
+                return user.fullname || "";
+            } catch (e) {
+                console.warn("Assigned nurse name lookup failed:", e);
+                return "";
+            }
+        }
+
+        async function populatePatientRegistry(record) {
+            const patDropdown = document.getElementById("hc_ipd_patient");
+            if (!patDropdown) return;
+            try {
+                const patientInfo = await resolvePatientFromRecord(record);
+                if (!patientInfo?.id) return;
+                ensureSelectOption("hc_ipd_patient", patientInfo.id, patientInfo.name || "Unknown");
+            } catch (e) {
+                console.warn("Patient registry fallback from visit failed:", e);
+            }
+        }
+
+        function setFieldDisabled(id, disabled) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            
+            const customContainer = document.getElementById(`cs_${id}`);
+            if (customContainer) {
+                customContainer.classList.toggle("is-disabled", !!disabled);
+                customContainer.setAttribute("aria-disabled", disabled ? "true" : "false");
+                if (disabled) customContainer.classList.remove("active");
+            }
+            
+            el.disabled = !!disabled;
+        }
+
+        function applyAssignmentLocks(isExistingRecord) {
+            const patientField = document.getElementById("hc_ipd_patient");
+            setFieldDisabled("hc_ipd_patient", isExistingRecord || (patientField && patientField.disabled));
+            setFieldDisabled("hc_assignednurse", isExistingRecord);
+            setFieldDisabled("hc_levelofcare", isExistingRecord);
+            setFieldDisabled("hc_shiststarttime", isExistingRecord);
+        }
+
+        async function openForm(id) {
+            toggleView(true);
+            document.getElementById("recordId").value = id || "";
+            IS_AMBULANCE_RECORD = false;
+
+            if (!id) {
+                document.getElementById("editHeader").innerText = "New Handover";
+                document.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(e => e.value = "");
+                document.getElementById("hc_latestassigneddoctor").value = "";
+                ["hc_ipd_patient", "hc_assignednurse", "hc_handoverfrom", "hc_levelofcare"].forEach(clearCustomDropdown);
+                unlockForm();
+                applyAssignmentLocks(false);
+                return;
+            }
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Opening Portal...");
+                await Promise.all([loadSystemUsers(), loadCarePicklist()]);
+                const select = [
+                    "hc_shiftid", "hc_documentationdate", "hc_shiststarttime", "hc_shiftendtime", "hc_levelofcare",
+                    "hc_notes", "hc_plan", "hc_intake", "hc_output", "hc_painscore",
+                    "hc_cvc_site", "hc_cvc_dateinserted", "hc_cvc_status",
+                    "hc_suc_site", "hc_suc_dateinserted", "hc_suc_status",
+                    "hc_tt_site", "hc_tt_dateinserted", "hc_tt_status",
+                    "hc_extradevicename", "hc_extradevicesite", "hc_extradevicedateinserted", "hc_extradevicestatus",
+                    "hc_signature",
+                    "_hc_assignednurse_value", "_hc_handoverfrom_value",
+                    "_hc_ipd_patient_value", "_hc_ipd_visit_value",
+                    "_hc_ambulancevisit_value"
+                ].join(",");
+                const r = await parent.Xrm.WebApi.retrieveRecord(TABLE, id, `?$select=${select}`);
+                parent.Xrm.Utility.closeProgressIndicator();
+
+                const ambId = (r._hc_ambulancevisit_value || "").toLowerCase().replace(/[{}]/g, "");
+                if (ambId) {
+                    IS_AMBULANCE_RECORD = true;
+                }
+
+                document.getElementById("editHeader").innerText = `Shift: ${r.hc_shiftid || 'H-000'}`;
+                document.querySelectorAll("input:not([type=hidden]), textarea, select").forEach(e => {
+                    if (e.id !== "hc_shiftid") e.value = "";
+                });
+
+                document.getElementById("hc_shiftid").value = r.hc_shiftid || "";
+                const assignedNurseId = r._hc_assignednurse_value || "";
+                const handoverFromId = r._hc_handoverfrom_value || "";
+                let assignedNurseName =
+                    r["_hc_assignednurse_value@OData.Community.Display.V1.FormattedValue"] ||
+                    "";
+                let handoverFromName =
+                    r["_hc_handoverfrom_value@OData.Community.Display.V1.FormattedValue"] ||
+                    "";
+
+                if (assignedNurseId && !assignedNurseName) {
+                    assignedNurseName = await resolveSystemUserName(assignedNurseId);
+                }
+                if (handoverFromId && !handoverFromName) {
+                    handoverFromName = await resolveSystemUserName(handoverFromId);
+                }
+
+                setDateInputValue("hc_documentationdate", r.hc_documentationdate);
+                setDateTimeInputValue("hc_shiststarttime", r.hc_shiststarttime);
+                setDateTimeInputValue("hc_shiftendtime", r.hc_shiftendtime);
+
+                const textFields = [
+                    "hc_cvc_site", "hc_cvc_status", "hc_suc_site", "hc_suc_status", "hc_tt_site", "hc_tt_status",
+                    "hc_extradevicename", "hc_extradevicesite", "hc_extradevicestatus",
+                    "hc_intake", "hc_output", "hc_notes", "hc_plan"
+                ];
+                textFields.forEach(fid => {
+                    document.getElementById(fid).value = r[fid] ?? "";
+                });
+
+                document.getElementById("hc_painscore").value = r.hc_painscore ?? "";
+                setDateTimeInputValue("hc_cvc_dateinserted", r.hc_cvc_dateinserted);
+                setDateTimeInputValue("hc_suc_dateinserted", r.hc_suc_dateinserted);
+                setDateTimeInputValue("hc_tt_dateinserted", r.hc_tt_dateinserted);
+                setDateTimeInputValue("hc_extradevicedateinserted", r.hc_extradevicedateinserted);
+
+                ensureSelectOption("hc_assignednurse", assignedNurseId, assignedNurseName || "Assigned Nurse");
+                ensureSelectOption("hc_handoverfrom", handoverFromId, handoverFromName || "Handover From");
+                if (r.hc_levelofcare !== undefined && r.hc_levelofcare !== null) {
+                    ensureSelectOption("hc_levelofcare", String(r.hc_levelofcare), `Current Level (${r.hc_levelofcare})`);
+                }
+
+                await populatePatientRegistry(r);
+
+                const isSigned = (r.hc_signature || "").trim().length > 0;
+                if (isSigned) lockForm(); else unlockForm();
+                applyAssignmentLocks(true);
+
+                const patientId = document.getElementById("hc_ipd_patient").value;
+                if (patientId) await handlePatientChange(patientId, r._hc_ipd_visit_value || "", r._hc_ambulancevisit_value || "");
+                await loadVitals(id);
+
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Open Form Error:", e);
+            }
+        }
+
+        async function loadDoctorOrders(patientId, visitId = "", ambulanceVisitId = "") {
+            const box = document.getElementById("doctorOrdersBox");
+            const content = document.getElementById("doctorOrdersContent");
+            if (!patientId) { box.style.display = "none"; return; }
+
+            try {
+                const cleanVisitId = (visitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+                const cleanPatientId = (patientId || "").toString().toLowerCase().replace(/[{}]/g, "");
+                const cleanAmbId = (ambulanceVisitId || "").toString().toLowerCase().replace(/[{}]/g, "");
+                
+                let query = "";
+                if (cleanAmbId) {
+                    const ambLookupField = await resolveFollowupAmbulanceVisitNavProp();
+                    query = `?$filter=_${ambLookupField}_value eq ${cleanAmbId}&$orderby=createdon desc&$top=1`;
+                } else if (cleanVisitId) {
+                    query = `?$filter=_hc_ipd_visit_value eq ${cleanVisitId}&$orderby=createdon desc&$top=1`;
+                } else {
+                    query = `?$filter=_hc_ipd_patient_value eq ${cleanPatientId}&$orderby=createdon desc&$top=1`;
+                }
+                const res = await parent.Xrm.WebApi.retrieveMultipleRecords("hc_doctorfollowuptreatmentplan", query);
+                if (res.entities.length > 0) {
+                    const dr = res.entities[0];
+                    ASSIGNED_DOCTOR_ID = (dr._hc_assigneddoctor_value || dr._hc_doctor_value) ? (dr._hc_assigneddoctor_value || dr._hc_doctor_value).toLowerCase().replace(/[{}]/g, "") : null;
+                    content.innerHTML = `<div style="line-height:1.6"><strong>Diagnosis:</strong> ${dr.hc_diagnosis || 'Unspecified'}<br><strong>Orders:</strong> ${dr.hc_treatmentplan || 'No orders found.'}</div>`;
+                    if (ASSIGNED_DOCTOR_ID === CURRENT_USER_ID || DOCTOR_SIMULATION) {
+                        content.innerHTML += `<div style="margin-top:12px; font-weight:700; color: #7c3aed;">⚡ Doctor Mode Active: Range limits unlocked.</div>`;
+                    }
+                    box.style.display = "block";
+                } else {
+                    content.innerHTML = "No recent treatment plan for this patient.";
+                    box.style.display = "block";
+                }
+            } catch (e) { console.error("Dr Orders Error:", e); }
+        }
+
+        let LAST_LOADED_VITALS = [];
+        let PENDING_VITALS = {};
+
+        async function loadVitals(handoverId, skipApi = false) {
+            const tbody = document.getElementById("vitalsData");
+            if (!handoverId) { tbody.innerHTML = "<tr><td colspan='12'>Save shift to start monitoring.</td></tr>"; return; }
+
+            try {
+                if (!skipApi) {
+                    const filter = `?$filter=_hc_nursingshifthandover_value eq ${handoverId.toLowerCase().replace(/[{}]/g, '')}&$orderby=modifiedon asc`;
+                    const res = await parent.Xrm.WebApi.retrieveMultipleRecords(VITAL_TABLE, filter);
+                    LAST_LOADED_VITALS = res.entities;
+                }
+
+                let filteredVitals = LAST_LOADED_VITALS;
+                if (FILTER_FLAGGED_ONLY) {
+                    filteredVitals = LAST_LOADED_VITALS.filter(v => v.hc_flag === true || v.hc_flag === "Yes" || v.hc_flag === 1);
+                }
+
+                if (filteredVitals.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan='12' style='padding: 24px; color: var(--text-muted); text-align:center;'>${FILTER_FLAGGED_ONLY ? 'No flagged vital entries found.' : 'No vital entries found for this shift.'}</td></tr>`;
+                    return;
+                }
+
+                const isDoctor = (CURRENT_USER_ID === ASSIGNED_DOCTOR_ID);
+
+                tbody.innerHTML = filteredVitals.map(v => {
+                    const time = v.modifiedon ? new Date(v.modifiedon).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '---';
+
+                    const getVal = (field) => (PENDING_VITALS[v.hc_vitalsid] && PENDING_VITALS[v.hc_vitalsid][field] !== undefined) ? PENDING_VITALS[v.hc_vitalsid][field] : (v[field] || '');
+
+                    const isAlert = (field, minC, maxC) => {
+                        const val = getVal(field);
+                        const n = parseFloat(val); if (isNaN(n)) return false;
+                        const pMin = parseFloat(minC), pMax = parseFloat(maxC);
+                        if (!isNaN(pMin) || !isNaN(pMax)) return (!isNaN(pMin) && n < pMin) || (!isNaN(pMax) && n > pMax);
+                        const s = VITAL_LIMITS[field]; return s ? (n < s.min || n > s.max) : false;
+                    };
+
+                    const getCell = (f, min, max) => {
+                        const val = getVal(f);
+                        const style = isAlert(f, min, max) ? "alert-input" : "";
+                        return `<td><input type="text" inputmode="decimal" class="${style}" value="${val}" onchange="updateVital('${v.hc_vitalsid}','${f}',this.value)"></td>`;
+                    };
+
+                    const flag = (v.hc_flag === true || v.hc_flag === "Yes") ? "Yes" : "No";
+                    const flagStyle = flag === "Yes" ? "badge badge-alert" : "badge badge-id";
+
+                    const doctorEditBtn = isDoctor ? `<i class="fa-solid fa-gear" style="cursor:pointer; margin-left:6px; color:var(--text-muted);" onclick="toggleLimitEditor('${v.hc_vitalsid}')" title="Edit Alarm Limits"></i>` : '';
+
+                    return `
+                        <tr>
+                            <td style="color: var(--text-muted); font-weight: 500; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                                <span>${time}</span>
+                                ${doctorEditBtn}
+                            </td>
+                            ${getCell('hc_sbpactual', v.hc_sbpmin, v.hc_sbpmax)}
+                            ${getCell('hc_dbpactual', v.hc_dbpmin, v.hc_dbpmax)}
+                            ${getCell('hc_hractual', v.hc_hrmin, v.hc_hrmax)}
+                            ${getCell('hc_rbgactual', v.hc_rbgmin, v.hc_rbgmax)}
+                            ${getCell('hc_rractual', v.hc_rrmin, v.hc_rrmax)}
+                            ${getCell('hc_spo2actual', v.hc_spo2min, v.hc_spo2max)}
+                            ${getCell('hc_tempactual', v.hc_tempmin, v.hc_tempmax)}
+                            ${getCell('hc_gcseyeactual', v.hc_gcseyemin, v.hc_gcseyemax)}
+                            ${getCell('hc_gcsmotoractual', v.hc_gcsmotormin, v.hc_gcsmotormax)}
+                            ${getCell('hc_gcsverbalactual', v.hc_gcsverbalmin, v.hc_gcsverbalmax)}
+                            <td><span class="${flagStyle}">${flag}</span></td>
+                        </tr>
+                        <tr id="lim_${v.hc_vitalsid}" style="display:none; background:#FBF8F5;">
+                            <td colspan="12" style="padding: 16px;">
+                                <div style="display:flex; gap:20px; font-size:11px; align-items:center;">
+                                    <strong>Doctor Override:</strong>
+                                    <span>SBP: <input style="width:50px" inputmode="numeric" value="${v.hc_sbpmin || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_sbpmin',this.value)"> - <input style="width:50px" inputmode="numeric" value="${v.hc_sbpmax || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_sbpmax',this.value)"></span>
+                                    <span>HR: <input style="width:50px" inputmode="numeric" value="${v.hc_hrmin || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_hrmin',this.value)"> - <input style="width:50px" inputmode="numeric" value="${v.hc_hrmax || ''}" onchange="updateVital('${v.hc_vitalsid}','hc_hrmax',this.value)"></span>
+                                    <button class="btn btn-primary" style="padding:4px 12px; font-size:10px" onclick="toggleLimitEditor('${v.hc_vitalsid}')">Close</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (e) { tbody.innerHTML = "<tr><td colspan='12'>Error loading vitals.</td></tr>"; }
+        }
+
+        function toggleVitalsFilter() {
+            FILTER_FLAGGED_ONLY = !FILTER_FLAGGED_ONLY;
+            const icon = document.getElementById("vitalsFilterIcon");
+            if (icon) {
+                icon.style.color = FILTER_FLAGGED_ONLY ? "var(--alert-red)" : "var(--text-muted)";
+                icon.title = FILTER_FLAGGED_ONLY ? "Show All Vitals" : "Filter Flagged Only";
+            }
+            loadVitals(document.getElementById("recordId").value, true);
+        }
+
+        async function updateVital(id, field, value) {
+            // Buffer locally - DO NOT SYNC ON CHANGE
+            if (!PENDING_VITALS[id]) PENDING_VITALS[id] = {};
+            PENDING_VITALS[id][field] = value;
+
+            // Refresh UI locally (no API call)
+            loadVitals(document.getElementById("recordId").value, true);
+        }
+
+        async function saveAllVitals() {
+            const entries = Object.entries(PENDING_VITALS);
+            if (entries.length === 0) return;
+
+            for (const [id, fields] of entries) {
+                try {
+                    // Force numeric conversion for known vital fields
+                    const numericFields = {};
+                    for (const [key, val] of Object.entries(fields)) {
+                        const n = parseFloat(val);
+                        numericFields[key] = isNaN(n) ? val : n;
+                    }
+                    await parent.Xrm.WebApi.updateRecord(VITAL_TABLE, id, numericFields);
+                } catch (e) { console.error("Batch Vital Update Error:", e); }
+            }
+            PENDING_VITALS = {}; // Clear buffer
+        }
+
+
+        function toggleLimitEditor(id) {
+            const el = document.getElementById("lim_" + id);
+            el.style.display = el.style.display === "none" ? "table-row" : "none";
+        }
+
+        function lockForm() {
+            const fieldsToLock = ["hc_documentationdate", "hc_ipd_patient", "hc_assignednurse", "hc_levelofcare", "hc_shiststarttime", "hc_shiftendtime"];
+            fieldsToLock.forEach(f => setFieldDisabled(f, true));
+        }
+
+        function unlockForm() {
+            document.querySelectorAll("input, select, textarea").forEach(el => {
+                if (!el.id) return;
+                const isSystemField = ["hc_shiftid"].includes(el.id);
+                const isLockedAssignmentField = ["hc_ipd_patient", "hc_assignednurse", "hc_levelofcare", "hc_shiststarttime"].includes(el.id) && el.value !== "";
+                if (isSystemField || isLockedAssignmentField) setFieldDisabled(el.id, true);
+                else setFieldDisabled(el.id, false);
+            });
+        }
+
+
+        async function saveRecord() {
+            let id = document.getElementById("recordId").value;
+            const payload = {};
+
+            const req = { "hc_assignednurse": "Assigned Nurse", "hc_shiststarttime": "Shift Start", "hc_notes": "Observation Notes", "hc_levelofcare": "Level of Care" };
+            for (const [f, n] of Object.entries(req)) if (!document.getElementById(f).value) { alert(n + " missing."); return; }
+
+            const fields = ["hc_shiftid", "hc_documentationdate", "hc_shiststarttime", "hc_shiftendtime", "hc_cvc_site", "hc_cvc_dateinserted", "hc_cvc_status", "hc_suc_site", "hc_suc_dateinserted", "hc_suc_status", "hc_tt_site", "hc_tt_dateinserted", "hc_tt_status", "hc_extradevicename", "hc_extradevicesite", "hc_extradevicedateinserted", "hc_extradevicestatus", "hc_intake", "hc_output", "hc_painscore", "hc_notes", "hc_plan", "hc_levelofcare"];
+            const dateOnlyFields = new Set(["hc_documentationdate"]);
+            const dateTimeFields = new Set(["hc_shiststarttime", "hc_shiftendtime", "hc_cvc_dateinserted", "hc_suc_dateinserted", "hc_tt_dateinserted"]);
+            const numericFields = new Set(["hc_levelofcare"]);
+            const stringFields = new Set([
+                "hc_shiftid", "hc_cvc_site", "hc_cvc_status", "hc_suc_site", "hc_suc_status",
+                "hc_tt_site", "hc_tt_status", "hc_extradevicename", "hc_extradevicesite",
+                "hc_extradevicedateinserted", "hc_extradevicestatus", "hc_intake", "hc_output",
+                "hc_painscore", "hc_notes", "hc_plan"
+            ]);
+
+            fields.forEach(f => {
+                const el = document.getElementById(f);
+                if (el && el.value) {
+                    if (dateOnlyFields.has(f)) payload[f] = el.value;
+                    else if (dateTimeFields.has(f)) payload[f] = new Date(el.value).toISOString();
+                    else if (numericFields.has(f)) payload[f] = parseInt(el.value, 10);
+                    else if (stringFields.has(f)) payload[f] = String(el.value).trim();
+                    else payload[f] = el.value.toString();
+                }
+            });
+
+            const bind = (fid, coll) => {
+                const v = document.getElementById(fid).value;
+                if (v) payload[`${NAV_PROPS[fid.toLowerCase()] || fid}@odata.bind`] = `/${coll}(${v.toLowerCase().replace(/[{}]/g, "")})`;
+            };
+
+            if (!IS_AMBULANCE_RECORD) {
+                bind("hc_ipd_patient", "ipd_patients");
+            }
+            bind("hc_handoverfrom", "systemusers");
+            const nurseId = document.getElementById("hc_assignednurse").value;
+            const nurseNavProp = await resolveAssignedNurseNavProp(id);
+            setLookupBind(payload, nurseNavProp, "systemusers", nurseId);
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Syncing Handover...");
+                console.log("Saving records with payload:", payload);
+                if (id) await parent.Xrm.WebApi.updateRecord(TABLE, id, payload);
+                else {
+                    const created = await parent.Xrm.WebApi.createRecord(TABLE, payload);
+                    id = created.id;
+                    document.getElementById("recordId").value = id;
+
+                    // Fetch generated Shift ID
+                    const fresh = await parent.Xrm.WebApi.retrieveRecord(TABLE, id, "?$select=hc_shiftid");
+                    if (fresh && fresh.hc_shiftid) {
+                        document.getElementById("hc_shiftid").value = fresh.hc_shiftid;
+                    }
+                }
+
+                // Sync Vitals First
+                await saveAllVitals();
+
+
+                parent.Xrm.Utility.closeProgressIndicator();
+                toggleView(false);
+                loadHandovers();
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Clinical Sync Failure Details:", e);
+                const errorDetails = e.message || JSON.stringify(e);
+                alert("Clinical Sync Failure: " + errorDetails);
+            }
+        }
+
+        function toggleView(isEdit) {
+            document.getElementById("listView").style.display = isEdit ? "none" : "block";
+            document.getElementById("editView").style.display = isEdit ? "block" : "none";
+        }
+
+        function viewPatient(id) {
+            if (!id) return;
+            parent.Xrm.Navigation.openForm({
+                entityName: "ipd_patient",
+                entityId: id
+            });
+        }
+
+
+        function filterHandovers() {
+            const f = document.getElementById("search").value.toUpperCase();
+            let visibleCount = 0;
+            document.querySelectorAll("#handoverData tr").forEach(r => {
+                const match = r.innerText.toUpperCase().includes(f);
+                r.style.display = match ? "" : "none";
+                if (match) visibleCount++;
+            });
+            const cnt = document.getElementById("handoverResultCount");
+            if (cnt) cnt.textContent = `${visibleCount} handover${visibleCount !== 1 ? 's' : ''} shown`;
+        }
+
+        // --- Alert Trigger Logic ---
+        function openAlertModal() {
+            const patient = document.getElementById("hc_ipd_patient").value;
+            if (!patient) {
+                alert("Please select a patient first.");
+                return;
+            }
+            document.getElementById("alertDrawerOverlay").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("alertDrawerOverlay").style.opacity = "1";
+                document.getElementById("alertDrawer").classList.add("open");
+                setSelectVal("alertType", "122990001");
+                document.getElementById("alertMessage").focus();
+            }, 10);
+        }
+
+        function closeAlertModal() {
+            document.getElementById("alertDrawer").classList.remove("open");
+            document.getElementById("alertDrawerOverlay").style.opacity = "0";
+            setTimeout(() => {
+                document.getElementById("alertDrawerOverlay").style.display = "none";
+                document.getElementById("alertMessage").value = "";
+            }, 300);
+        }
+
+        async function createManualAlert() {
+            const handoverId = (document.getElementById("recordId").value || "").toLowerCase().replace(/[{}]/g, "");
+            const message = document.getElementById("alertMessage").value.trim();
+            const type = document.getElementById("alertType").value;
+
+            if (!message) {
+                alert("Please enter an alert message.");
+                return;
+            }
+            if (!handoverId) {
+                alert("Please save the shift first before sending a manual alert.");
+                return;
+            }
+
+            try {
+                parent.Xrm.Utility.showProgressIndicator("Initiating Critical Alert...");
+                const handover = await parent.Xrm.WebApi.retrieveRecord(
+                    TABLE,
+                    handoverId,
+                    "?$select=hc_shiftid,_hc_ipd_patient_value,_hc_ipd_visit_value,_hc_ambulancevisit_value"
+                );
+                const visitId = (handover._hc_ipd_visit_value || "").toLowerCase().replace(/[{}]/g, "");
+                const patientInfo = await resolvePatientFromRecord(handover);
+                const patientId = (patientInfo?.id || "").toLowerCase().replace(/[{}]/g, "");
+                const ambId = (handover._hc_ambulancevisit_value || "").toLowerCase().replace(/[{}]/g, "");
+
+                if (!patientId && !ambId) {
+                    throw new Error("This shift is not linked to a patient.");
+                }
+                if (!visitId && !ambId) {
+                    throw new Error("This shift is not linked to a visit.");
+                }
+
+                const shiftId = handover.hc_shiftid || document.getElementById("hc_shiftid").value || "---";
+                // Dataverse Web API is case-sensitive for custom column names.
+                // Use the logical names from the table metadata, not the display/schema casing.
+                const payload = {
+                    "hc_message": `[Shift: ${shiftId}] ${message}`,
+                    "hc_alerttype": parseInt(type, 10),
+                    "hc_alertstatus": 122990000
+                };
+
+                if (patientId && patientId !== ambId) {
+                    payload["hc_ipd_Patient@odata.bind"] = `/ipd_patients(${patientId})`;
+                }
+                if (visitId) {
+                    payload["hc_ipd_Visit@odata.bind"] = `/ipd_visits(${visitId})`;
+                }
+                if (ambId) {
+                    const alertAmbMeta = await resolveAlertAmbulanceVisitNavProp();
+                    payload[`${alertAmbMeta.nav}@odata.bind`] = `/vrt_visitmgtvisits(${ambId})`;
+                }
+                payload["hc_NursingShiftHandover@odata.bind"] = `/hc_nursingshifthandovers(${handoverId})`;
+
+                // Link the latest Doctor Follow-up & Treatment Plan for this patient/visit,
+                // so the "Doctor Follow-up & Tr..." column on the alerts grid is populated.
+                const followupId = await findLatestFollowupId(patientId, visitId, ambId);
+                if (followupId) {
+                    const followupMeta = await resolveAlertFollowupNavProp();
+                    payload[`${followupMeta.nav}@odata.bind`] = `/hc_doctorfollowuptreatmentplans(${followupId})`;
+                }
+
+                await parent.Xrm.WebApi.createRecord("hc_alerts", payload);
+                parent.Xrm.Utility.closeProgressIndicator();
+
+                closeAlertModal();
+                alert("🚨 Alert Sent Successfully! The clinical team has been notified.");
+            } catch (e) {
+                parent.Xrm.Utility.closeProgressIndicator();
+                console.error("Alert Error:", e);
+                alert("Failed to send alert: " + e.message);
+            }
+        }
+
+        // --- Custom Searchable Dropdown Helpers ---
+        const CUSTOM_SELECT_DATA = {};
+
+        function initCustomDropdown(id, options, placeholder) {
+            CUSTOM_SELECT_DATA[id] = {
+                options: options,
+                placeholder: placeholder,
+                selectedValue: ""
+            };
+            rebuildCustomOptions(id, options);
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = placeholder;
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) hiddenInput.value = "";
+        }
+
+        function rebuildCustomOptions(id, options) {
+            const list = document.getElementById(`cs_opts_${id}`);
+            if (!list) return;
+            
+            const placeholder = CUSTOM_SELECT_DATA[id]?.placeholder || "Select option";
+            const selectedVal = CUSTOM_SELECT_DATA[id]?.selectedValue;
+            
+            let html = `<div class="custom-option placeholder-option" data-val="" data-text="${placeholder}">${placeholder}</div>`;
+            
+            if (options.length === 0) {
+                html += `<div class="custom-option no-results">No results found</div>`;
+            } else {
+                // To prevent browser freeze, render max 150 options
+                let displayOptions = options.slice(0, 150);
+                
+                // Ensure selected option is visible if it exists
+                if (selectedVal && !displayOptions.find(o => o.value === selectedVal)) {
+                    const selOpt = options.find(o => o.value === selectedVal);
+                    if (selOpt) {
+                        displayOptions.pop();
+                        displayOptions.unshift(selOpt);
+                    }
+                }
+                
+                html += displayOptions.map(opt => {
+                    const isSel = opt.value === selectedVal;
+                    const css = `custom-option${isSel ? ' selected' : ''}`;
+                    // Escape quotes in text
+                    const safeText = opt.text.replace(/"/g, '&quot;');
+                    return `<div class="${css}" data-val="${opt.value}" data-text="${safeText}">${safeText}</div>`;
+                }).join('');
+                
+                if (options.length > 150) {
+                    html += `<div class="custom-option no-results" style="font-size:11px;">+ ${options.length - 150} more. Type to search...</div>`;
+                }
+            }
+            
+            list.innerHTML = html;
+            
+            // Attach event delegation if not already attached
+            if (!list.dataset.delegated) {
+                list.dataset.delegated = "true";
+                list.addEventListener("click", (e) => {
+                    const optDiv = e.target.closest(".custom-option");
+                    if (!optDiv) return;
+                    if (optDiv.classList.contains("no-results")) return;
+                    
+                    const val = optDiv.getAttribute("data-val") || "";
+                    const txt = optDiv.getAttribute("data-text") || placeholder;
+                    selectCustomOption(id, val, txt);
+                });
+            }
+        }
+
+        function selectCustomOption(id, value, text) {
+            if (CUSTOM_SELECT_DATA[id]) {
+                CUSTOM_SELECT_DATA[id].selectedValue = value;
+                // Ensure the selected option is added to the local cache if not present
+                if (value && !CUSTOM_SELECT_DATA[id].options.some(o => o.value === value)) {
+                    CUSTOM_SELECT_DATA[id].options.push({ value: value, text: text });
+                }
+            }
+            const hiddenInput = document.getElementById(id);
+            if (hiddenInput) {
+                hiddenInput.value = value;
+                hiddenInput.dispatchEvent(new Event("change"));
+            }
+            const valSpan = document.getElementById(`cs_val_${id}`);
+            if (valSpan) valSpan.textContent = text;
+            
+            closeCustomDropdown(id);
+        }
+
+        function toggleCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (!container) return;
+            const isActive = container.classList.contains("active");
+            
+            closeAllCustomDropdowns();
+            
+            if (!isActive) {
+                container.classList.add("active");
+                const searchInput = container.querySelector(".custom-select-search");
+                if (searchInput) {
+                    searchInput.value = "";
+                    filterCustomOptions(searchInput, id);
+                    setTimeout(() => searchInput.focus(), 50);
+                }
+            }
+        }
+
+        function closeCustomDropdown(id) {
+            const container = document.getElementById(`cs_${id}`);
+            if (container) container.classList.remove("active");
+        }
+
+        function closeAllCustomDropdowns() {
+            document.querySelectorAll(".custom-select-container").forEach(el => el.classList.remove("active"));
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".custom-select-container")) {
+                closeAllCustomDropdowns();
+            }
+        });
+
+        let userSearchTimeout = null;
+
+        // Config for dropdowns that search the server as the person types,
+        // instead of only filtering the small locally-cached option list.
+        // emailField (optional) enables name-OR-email search, same as the
+        // Assigned Nurse field in the Patient Portal.
+        const SEARCHABLE_DROPDOWNS = {
+            hc_assignednurse: { entity: "systemuser", idField: "systemuserid", nameField: "fullname", emailField: "internalemailaddress" },
+            hc_handoverfrom:  { entity: "systemuser", idField: "systemuserid", nameField: "fullname", emailField: "internalemailaddress" },
+            hc_ipd_patient:   { entity: "ipd_patient", idField: "ipd_patientid", nameField: "ipd_patientname" }
+        };
+
+        function filterCustomOptions(searchInput, id) {
+            const query = searchInput.value.trim();
+            const queryUpper = query.toUpperCase();
+
+            const cfg = SEARCHABLE_DROPDOWNS[id];
+            if (cfg) {
+                if (userSearchTimeout) clearTimeout(userSearchTimeout);
+
+                // Show local search results instantly first to be responsive.
+                // Matches on both name and email when the dropdown supports email search.
+                const allOptions = CUSTOM_SELECT_DATA[id]?.options || [];
+                const localFiltered = allOptions.filter(opt =>
+                    opt.text.toUpperCase().includes(queryUpper) ||
+                    (opt.email || "").toUpperCase().includes(queryUpper)
+                );
+                rebuildCustomOptions(id, localFiltered);
+
+                if (query) {
+                    userSearchTimeout = setTimeout(async () => {
+                        try {
+                            const escaped = query.replace(/'/g, "''");
+                            const selectFields = cfg.emailField ? `${cfg.idField},${cfg.nameField},${cfg.emailField}` : `${cfg.idField},${cfg.nameField}`;
+                            const filterExpr = cfg.emailField
+                                ? `contains(${cfg.nameField}, '${escaped}') or contains(${cfg.emailField}, '${escaped}')`
+                                : `contains(${cfg.nameField}, '${escaped}')`;
+                            const odataQuery = `?$select=${selectFields}&$filter=${filterExpr}&$orderby=${cfg.nameField} asc&$top=50`;
+                            const res = await parent.Xrm.WebApi.retrieveMultipleRecords(cfg.entity, odataQuery);
+                            const items = res.entities.map(u => {
+                                const email = cfg.emailField ? (u[cfg.emailField] || "") : "";
+                                return {
+                                    value: u[cfg.idField].toLowerCase().replace(/[{}]/g, ""),
+                                    text: email ? `${u[cfg.nameField]} (${email})` : u[cfg.nameField],
+                                    email
+                                };
+                            });
+
+                            const selectedVal = CUSTOM_SELECT_DATA[id]?.selectedValue;
+                            if (selectedVal) {
+                                const hasSelected = items.some(u => u.value === selectedVal);
+                                if (!hasSelected) {
+                                    const matchedOpt = CUSTOM_SELECT_DATA[id]?.options.find(o => o.value === selectedVal);
+                                    if (matchedOpt) {
+                                        items.push(matchedOpt);
+                                    }
+                                }
+                            }
+
+                            rebuildCustomOptions(id, items);
+                        } catch (e) {
+                            console.error(`Error searching ${cfg.entity} on server:`, e);
+                        }
+                    }, 300); // 300ms debounce
+                } else {
+                    rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id]?.options || []);
+                }
+            } else {
+                const allOptions = CUSTOM_SELECT_DATA[id]?.options || [];
+                const filtered = allOptions.filter(opt => opt.text.toUpperCase().includes(queryUpper));
+                rebuildCustomOptions(id, filtered);
+            }
+        }
+
+        function setSelectVal(id, val) {
+            const hiddenInput = document.getElementById(id); if (!hiddenInput) return;
+            const cleanedVal = (val || "").toString().toLowerCase().replace(/[{}]/g, "");
+            hiddenInput.value = cleanedVal;
+            
+            if (CUSTOM_SELECT_DATA[id]) {
+                CUSTOM_SELECT_DATA[id].selectedValue = cleanedVal;
+                const matchedOpt = CUSTOM_SELECT_DATA[id].options.find(o => o.value.toString().toLowerCase().replace(/[{}]/g, "") === cleanedVal);
+                const text = matchedOpt ? matchedOpt.text : (CUSTOM_SELECT_DATA[id].placeholder || "—");
+                const valSpan = document.getElementById(`cs_val_${id}`);
+                if (valSpan) valSpan.textContent = text;
+                rebuildCustomOptions(id, CUSTOM_SELECT_DATA[id].options);
+            }
+        }
+    </script>
+</body>
+
+</html>
